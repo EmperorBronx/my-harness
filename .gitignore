@@ -1,0 +1,64 @@
+# Racine du depot : secrets, certificats et artefacts de build ne sont JAMAIS versionnes (F-38).
+# (app/.gitignore ajoute les regles propres a l'application.)
+
+# Demandes de certificat, cles et certificats
+*.certSigningRequest
+*.csr
+*.key
+*.p12
+*.p8
+*.pem
+*.cer
+
+# Environnement et identifiants
+.env*
+.netrc
+AuthKey_*
+
+# Copies de build
+build-remote/
+build-local/
+
+.DS_Store
+
+# Fichiers temporaires et residus d'edition ou de fusion
+*.tmp
+*.tmp-*
+*.orig
+*.rej
+*~
+
+# Etat propre a la machine (assistant, analyse)
+.claude/settings.local.json
+.claude/worktrees/
+.claude/agent-memory-local/
+CLAUDE.local.md
+graphify-out/
+
+# Configuration locale de l'application (equipe de signature, hote SSH)
+app/Config/Local.xcconfig
+app/Config/Remote.local
+
+# Profils, trousseaux et cles SSH
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+id_rsa*
+id_ed25519*
+
+# Artefacts de build, de test et de diagnostic
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcresult
+*.xcarchive
+*.dSYM/
+*.app/
+*.ipa
+*.log
+
+# Journaux SQLite des magasins locaux
+*.store-wal
+*.store-shm

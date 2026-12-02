@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Fond Prune profond (macOS 26 squircle) -->
+    <linearGradient id="bg-plum" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3a2440"/>
+      <stop offset="55%" stop-color="#26172c"/>
+      <stop offset="100%" stop-color="#19121c"/>
+    </linearGradient>
+
+    <!-- Halo prune ambiant -->
+    <radialGradient id="ambient-plum" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#9e5a87" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#7d3f69" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#19121c" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Halo ambre central -->
+    <radialGradient id="ambient-amber" cx="50%" cy="50%" r="28%">
+      <stop offset="0%" stop-color="#f4c97e" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#e8a02c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e8a02c" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Matière Liquid Glass : arc supérieur / gauche -->
+    <linearGradient id="glass-arc-a" x1="120" y1="96" x2="368" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6eff5" stop-opacity="0.92"/>
+      <stop offset="28%" stop-color="#e8b0d2" stop-opacity="0.72"/>
+      <stop offset="72%" stop-color="#9e5a87" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#7d3f69" stop-opacity="0.38"/>
+    </linearGradient>
+
+    <!-- Matière Liquid Glass : arc inférieur / droit -->
+    <linearGradient id="glass-arc-b" x1="392" y1="416" x2="144" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8b0d2" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#9e5a87" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#6a3258" stop-opacity="0.36"/>
+    </linearGradient>
+
+    <!-- Spéculaire verre (bord lumineux) -->
+    <linearGradient id="glass-rim" x1="128" y1="88" x2="384" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#e8b0d2" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f4c97e" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <!-- Noyau Ambre lumineux -->
+    <radialGradient id="amber-core" cx="38%" cy="34%" r="64%">
+      <stop offset="0%" stop-color="#fff4db"/>
+      <stop offset="32%" stop-color="#f4c97e"/>
+      <stop offset="72%" stop-color="#e8a02c"/>
+      <stop offset="100%" stop-color="#b36a00"/>
+    </radialGradient>
+
+    <!-- Reflet spéculaire supérieur du squircle -->
+    <linearGradient id="squircle-rim" x1="256" y1="16" x2="256" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6eff5" stop-opacity="0.28"/>
+      <stop offset="18%" stop-color="#f6eff5" stop-opacity="0.06"/>
+      <stop offset="85%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0d0710" flood-opacity="0.48"/>
+    </filter>
+    <filter id="amber-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="4" stdDeviation="16" flood-color="#e8a02c" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- Squircle macOS -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg-plum)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#ambient-plum)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#ambient-amber)"/>
+  <rect x="17" y="17" width="478" height="478" rx="111" stroke="url(#squircle-rim)" stroke-width="2"/>
+
+  <!-- Harnais orbital : deux arcs lunaires entrelacés -->
+  <g filter="url(#soft-shadow)">
+    <!-- Arc 1 : croissant supérieur-gauche (forme un L/croissant subtil) -->
+    <path
+      d="M 278 106
+         C 188 94, 108 164, 108 256
+         C 108 338, 174 404, 256 404
+         C 286 404, 314 395, 338 379
+         C 314 385, 290 385, 266 379
+         C 202 364, 158 308, 162 242
+         C 166 178, 214 128, 278 106 Z"
+      fill="url(#glass-arc-a)"
+      stroke="url(#glass-rim)"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+
+    <!-- Arc 2 : contre-arc orbital inférieur-droit -->
+    <path
+      d="M 234 406
+         C 324 418, 404 348, 404 256
+         C 404 174, 338 108, 256 108
+         C 226 108, 198 117, 174 133
+         C 198 127, 222 127, 246 133
+         C 310 148, 354 204, 350 270
+         C 346 334, 298 384, 234 406 Z"
+      fill="url(#glass-arc-b)"
+      stroke="url(#glass-rim)"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- Anneau fin de convergence (harnais) -->
+  <circle cx="256" cy="256" r="108" stroke="#f6eff5" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Noyau Ambre (intelligence orchestrée) -->
+  <g filter="url(#amber-glow)">
+    <circle cx="256" cy="256" r="46" fill="url(#amber-core)"/>
+    <!-- Reflet spéculaire du joyau ambre -->
+    <ellipse cx="242" cy="240" rx="16" ry="11" transform="rotate(-28 242 240)" fill="#ffffff" fill-opacity="0.48"/>
+  </g>
+</svg>

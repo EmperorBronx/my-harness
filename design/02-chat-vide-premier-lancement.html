@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : état vide, aucune clé d’API configurée</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>02 - Chat : premier lancement, aucune clé d’API</h1>
+    <p>État vide n°1. La liste est vide et la zone de conversation guide vers Réglages &gt; Comptes IA. Pas d’inspecteur.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation" aria-disabled="true" title="Ajoutez d’abord une clé d’API"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher" disabled></label>
+        </div>
+        <div class="empty" style="padding:var(--s-4)">
+          <h2 style="font-size:var(--t-body)">Aucune conversation</h2>
+          <p style="font-size:var(--t-callout)">Vos conversations apparaîtront ici.</p>
+        </div>
+      </section>
+
+      <section class="conv-pane" aria-label="Conversation">
+        <div class="pane-head conv-head"><h1 class="truncate">Chat</h1></div>
+        <div class="empty">
+          <i class="big" aria-hidden="true" style="font-style:normal">❝</i>
+          <h2>Connectez un modèle d’IA pour commencer</h2>
+          <p>Ajoutez une clé d’API Anthropic ou Gemini. Elle est enregistrée sur ce Mac, dans le Trousseau, et n’est jamais affichée en entier.</p>
+          <button class="btn btn-primary" type="button">Ouvrir Réglages &gt; Comptes IA</button>
+          <p class="help">Raccourci : ⌘,</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Titre vide annoncé comme un groupe : « Connectez un modèle d’IA pour commencer. Bouton Ouvrir Réglages, Comptes IA ». Le focus initial est sur ce bouton.</li>
+      <li>« Nouvelle conversation » est atténué (<code>aria-disabled</code>) et son aide explique pourquoi : « Ajoutez d’abord une clé d’API ». Pas de bouton retiré, pour que ⌘N reste prévisible (⌘N ouvre alors Réglages &gt; Comptes IA, à confirmer).</li>
+      <li>Le bouton ouvre la scène Settings sur l’onglet Comptes IA (identique à ⌘,).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

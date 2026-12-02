@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness — Identité &amp; Logos</title>
+<style>
+  :root {
+    --bg: #fbf9fa;
+    --surface: #f4eff2;
+    --card: #ffffff;
+    --fg: #2a1c2d;
+    --fg-2: #5a465d;
+    --fg-3: #6b566e;
+    --accent: #7d3f69;
+    --amber: #b36a00;
+    --sep: rgba(42, 28, 45, 0.10);
+    --shadow: 0 18px 40px -14px rgba(42, 28, 45, 0.20), 0 2px 6px rgba(42, 28, 45, 0.06);
+    --dock-bg: rgba(246, 239, 245, 0.62);
+    --dock-border: rgba(255, 255, 255, 0.72);
+    --wallpaper: radial-gradient(120% 90% at 15% 15%, #ece1ea 0%, #f6efe9 55%, #e6dce8 100%);
+  }
+  [data-theme="dark"] {
+    --bg: #19121c;
+    --surface: #211826;
+    --card: #2a1f30;
+    --fg: #f6eff5;
+    --fg-2: #cdbccd;
+    --fg-3: #b7a3ba;
+    --accent: #9e5a87;
+    --amber: #e8a02c;
+    --sep: rgba(246, 239, 245, 0.10);
+    --shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(246, 239, 245, 0.08);
+    --dock-bg: rgba(42, 31, 48, 0.66);
+    --dock-border: rgba(246, 239, 245, 0.14);
+    --wallpaper: radial-gradient(120% 90% at 15% 15%, #34213a 0%, #19121c 55%, #231629 100%);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background 180ms ease, color 180ms ease;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 72px; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+  h1 { margin: 0 0 6px; font-size: 26px; font-weight: 650; letter-spacing: -0.4px; }
+  .subtitle { margin: 0; color: var(--fg-2); max-width: 620px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--amber); background: rgba(232, 160, 44, 0.14); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+
+  .toggle {
+    border: 1px solid var(--sep);
+    background: var(--card);
+    color: var(--fg);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .toggle:hover { border-color: var(--accent); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 32px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; margin-bottom: 32px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--sep);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 0 0 4px; font-size: 17px; font-weight: 650; }
+  .card p { margin: 0 0 20px; color: var(--fg-2); font-size: 13px; }
+
+  .hero-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+    border-radius: 16px;
+    background: var(--wallpaper);
+    margin-bottom: 20px;
+  }
+
+  /* Masque squircle macOS approximé */
+  .squircle {
+    display: block;
+    border-radius: 22.37%;
+    overflow: hidden;
+    box-shadow:
+      0 20px 42px -12px rgba(25, 18, 28, 0.45),
+      0 6px 14px -4px rgba(25, 18, 28, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .squircle img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .sizes {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 16px;
+    background: var(--surface);
+    border-radius: 14px;
+  }
+  .size-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .size-item span { font-size: 11px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+
+  .section-title { font-size: 16px; font-weight: 650; margin: 32px 0 14px; }
+
+  .dock-stage {
+    background: var(--wallpaper);
+    border: 1px solid var(--sep);
+    border-radius: 20px;
+    padding: 40px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+  .dock {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    border-radius: 22px;
+    background: var(--dock-bg);
+    backdrop-filter: blur(24px) saturate(1.6);
+    border: 1px solid var(--dock-border);
+    box-shadow: 0 18px 40px rgba(25, 18, 28, 0.22);
+  }
+  .dock-slot { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .dock-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--amber); }
+  .dock-placeholder {
+    width: 56px; height: 56px; border-radius: 13px;
+    background: linear-gradient(180deg, rgba(125,63,105,0.16), rgba(42,28,45,0.10));
+    border: 1px solid var(--sep);
+  }
+  .dock-sep { width: 1px; height: 42px; background: var(--sep); margin: 0 2px; }
+
+  .svg-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .svg-box {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    margin-bottom: 12px;
+  }
+  .mono-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--sep);
+    color: var(--fg);
+  }
+  code { font-family: ui-monospace, "SF Mono", monospace; font-size: 12px; color: var(--fg-2); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="pill">Palette Prune &amp; Ambre · macOS 26 Liquid Glass</div>
+        <h1>Luina Harness — Propositions de logo (Lettre L)</h1>
+        <p class="subtitle">Déclinaison <strong>Système solaire</strong> d’Orbite Ambre et pistes centrées sur la lettre <strong>L</strong> dans la palette Prune &amp; Ambre (macOS 26 Liquid Glass).</p>
+      </div>
+      <button class="toggle" id="theme-btn" type="button">Basculer Clair / Sombre</button>
+    </header>
+
+    <section class="card" style="margin-bottom:28px">
+      <div class="pill" style="margin-bottom:8px">Nouvelle déclinaison · Système solaire</div>
+      <h2>Orbite Solaire (évolution de la piste 2)</h2>
+      <p>Le « L » ambre rayonne comme un soleil au centre d’un double anneau orbital en verre dépoli prune, entouré de quatre planètes/lunes en Liquid Glass.</p>
+      <div class="hero-icon">
+        <div class="squircle" style="width:216px;height:216px">
+          <img src="luina-l-orbite-solaire.png" alt="Icône Luina Harness — Orbite Solaire">
+        </div>
+      </div>
+      <div class="sizes">
+        <div class="size-item"><div class="squircle" style="width:64px;height:64px"><img src="luina-l-orbite-solaire.png" alt=""></div><span>64 px</span></div>
+        <div class="size-item"><div class="squircle" style="width:48px;height:48px"><img src="luina-l-orbite-solaire.png" alt=""></div><span>48 px</span></div>
+        <div class="size-item"><div class="squircle" style="width:32px;height:32px"><img src="luina-l-orbite-solaire.png" alt=""></div><span>32 px</span></div>
+        <div class="size-item"><div class="squircle" style="width:20px;height:20px"><img src="luina-l-orbite-solaire.png" alt=""></div><span>20 px</span></div>
+        <div class="size-item"><div class="squircle" style="width:16px;height:16px"><img src="luina-l-orbite-solaire.png" alt=""></div><span>16 px</span></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1 — Ruban Plié</h2>
+        <p>Un « L » sculptural en verre dépoli prune, traversé à la pliure par une lueur ambre interne.</p>
+        <div class="hero-icon">
+          <div class="squircle" style="width:184px;height:184px">
+            <img src="luina-l-ruban.png" alt="Icône Luina Harness — 1 Ruban Plié">
+          </div>
+        </div>
+        <div class="sizes">
+          <div class="size-item"><div class="squircle" style="width:64px;height:64px"><img src="luina-l-ruban.png" alt=""></div><span>64 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:48px;height:48px"><img src="luina-l-ruban.png" alt=""></div><span>48 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:32px;height:32px"><img src="luina-l-ruban.png" alt=""></div><span>32 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:16px;height:16px"><img src="luina-l-ruban.png" alt=""></div><span>16 px</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2 — Orbite Ambre</h2>
+        <p>Un « L » en verre ambre doré au centre d’un anneau ouvert en verre prune, clin d’œil au harnais.</p>
+        <div class="hero-icon">
+          <div class="squircle" style="width:184px;height:184px">
+            <img src="luina-l-orbite-ambre.png" alt="Icône Luina Harness — 2 Orbite Ambre">
+          </div>
+        </div>
+        <div class="sizes">
+          <div class="size-item"><div class="squircle" style="width:64px;height:64px"><img src="luina-l-orbite-ambre.png" alt=""></div><span>64 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:48px;height:48px"><img src="luina-l-orbite-ambre.png" alt=""></div><span>48 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:32px;height:32px"><img src="luina-l-orbite-ambre.png" alt=""></div><span>32 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:16px;height:16px"><img src="luina-l-orbite-ambre.png" alt=""></div><span>16 px</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3 — Curseur L</h2>
+        <p>Un « L » en verre perle-prune accompagné du curseur vertical ambre de streaming de l’app.</p>
+        <div class="hero-icon">
+          <div class="squircle" style="width:184px;height:184px">
+            <img src="luina-l-curseur.png" alt="Icône Luina Harness — 3 Curseur L">
+          </div>
+        </div>
+        <div class="sizes">
+          <div class="size-item"><div class="squircle" style="width:64px;height:64px"><img src="luina-l-curseur.png" alt=""></div><span>64 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:48px;height:48px"><img src="luina-l-curseur.png" alt=""></div><span>48 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:32px;height:32px"><img src="luina-l-curseur.png" alt=""></div><span>32 px</span></div>
+          <div class="size-item"><div class="squircle" style="width:16px;height:16px"><img src="luina-l-curseur.png" alt=""></div><span>16 px</span></div>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="section-title">Mise en situation dans le Dock macOS</h2>
+    <div class="dock-stage">
+      <div class="dock">
+        <div class="dock-placeholder"></div>
+        <div class="dock-slot">
+          <div class="squircle" style="width:56px;height:56px"><img src="luina-l-orbite-solaire.png" alt="Orbite Solaire"></div>
+          <span class="dock-dot" title="Active"></span>
+        </div>
+        <div class="dock-slot">
+          <div class="squircle" style="width:56px;height:56px"><img src="luina-l-ruban.png" alt="1 Ruban Plié"></div>
+          <span class="dock-dot" title="Active"></span>
+        </div>
+        <div class="dock-slot">
+          <div class="squircle" style="width:56px;height:56px"><img src="luina-l-orbite-ambre.png" alt="2 Orbite Ambre"></div>
+          <span class="dock-dot" title="Active"></span>
+        </div>
+        <div class="dock-slot">
+          <div class="squircle" style="width:56px;height:56px"><img src="luina-l-curseur.png" alt="3 Curseur L"></div>
+          <span class="dock-dot" title="Active"></span>
+        </div>
+        <div class="dock-sep"></div>
+        <div class="dock-placeholder"></div>
+      </div>
+      <span style="font-size:12px;color:var(--fg-3)">Aperçu à 56 pt avec point d’activité ambre</span>
+    </div>
+
+    <h2 class="section-title">Pistes précédentes (pour comparaison)</h2>
+    <div class="grid-2">
+      <section class="card">
+        <h2>Piste A — Orbite (Harnais lunaire)</h2>
+        <p>Deux croissants en Liquid Glass prune s’entrelacent pour canaliser un noyau ambre lumineux.</p>
+        <div class="hero-icon">
+          <div class="squircle" style="width:168px;height:168px">
+            <img src="luina-icon-orbite.png" alt="Icône Luina Harness — Piste A Orbite">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Piste B — Monogramme « L » (Sphère)</h2>
+        <p>Deux plans de verre superposés formant un « L » qui abrite une sphère ambre.</p>
+        <div class="hero-icon">
+          <div class="squircle" style="width:168px;height:168px">
+            <img src="luina-icon-monogramme.png" alt="Icône Luina Harness — Piste B Monogramme L">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <h2 class="section-title">Déclinaisons vectorielles (SVG)</h2>
+    <div class="svg-row">
+      <div class="card">
+        <div class="svg-box">
+          <img src="luina-mark.svg" width="96" height="96" alt="Symbole SVG">
+        </div>
+        <code>luina-mark.svg</code>
+        <p style="margin:4px 0 0">Icône vectorielle complète (favicon, web, SwiftUI).</p>
+      </div>
+      <div class="card">
+        <div class="svg-box">
+          <div class="mono-bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M13.2 3.2C8.2 2.6 3.8 6.5 3.8 12c0 4.5 3.7 8.2 8.2 8.2 1.7 0 3.2-.5 4.5-1.4-1.3.3-2.6.3-3.9 0-3.5-.8-6-3.9-5.8-7.6.2-3.5 2.9-6.3 6.4-8Z" fill="currentColor"/>
+              <path d="M10.8 20.8c5 .6 9.4-3.3 9.4-8.8 0-4.5-3.7-8.2-8.2-8.2-1.7 0-3.2.5-4.5 1.4 1.3-.3 2.6-.3 3.9 0 3.5.8 6 3.9 5.8 7.6-.2 3.5-2.9 6.3-6.4 8Z" fill="currentColor" fill-opacity="0.58"/>
+              <circle cx="12" cy="12" r="2.75" fill="currentColor"/>
+            </svg>
+            <span style="font-size:13px;font-weight:600">Luina Harness</span>
+          </div>
+        </div>
+        <code>luina-mark-mono.svg</code>
+        <p style="margin:4px 0 0">Gabarit monochrome (<code>currentColor</code>) pour barre de menus macOS ou en-tête.</p>
+      </div>
+      <div class="card">
+        <div class="svg-box" style="background:#fbf9fa">
+          <img src="luina-wordmark.svg" style="max-width:100%;height:auto" alt="Logo horizontal Luina Harness">
+        </div>
+        <code>luina-wordmark.svg</code>
+        <p style="margin:4px 0 0">Bloc-marque horizontal pour documentation, écran d’accueil ou README.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('theme-btn');
+    btn.addEventListener('click', () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>

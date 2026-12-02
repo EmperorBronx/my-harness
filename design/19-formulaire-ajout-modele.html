@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Formulaire d’ajout et de modification d’un modèle</title>
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage wide">
+  <div class="stage-head" style="max-width:1320px">
+    <h1>19 - Feuille « Ajouter un modèle » : saisie, erreur vide, doublon, modification</h1>
+    <p>Feuille attachée à la fenêtre Réglages. Trois champs : fournisseur (liste), identifiant exact (obligatoire), nom d’affichage (facultatif). Un identifiant inconnu du fournisseur n’est pas bloqué ici : l’erreur du fournisseur le signale au premier envoi (écran 21).</p>
+  </div>
+
+  <div class="duo">
+
+    <figure class="fig">
+      <figcaption><strong>A. Ouverture depuis le bloc OpenAI.</strong> Fournisseur présélectionné, focus dans « Identifiant du modèle ».</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, ajout d’un modèle" style="min-height:31rem">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body" aria-hidden="true"><section class="provider"><header><span class="logo">O</span><h2>OpenAI</h2><span class="badge badge-ok">Valide</span></header></section></div>
+        <div class="sheet-scrim">
+          <form class="sheet" role="dialog" aria-modal="true" aria-labelledby="a-t" novalidate>
+            <div><h2 id="a-t">Ajouter un modèle</h2><p class="intro">Le modèle s’ajoute à la liste récupérée auprès du fournisseur et apparaît dans le sélecteur du Chat.</p></div>
+            <div class="form-row">
+              <label for="a-prov">Fournisseur</label>
+              <div class="field"><select id="a-prov"><option>Anthropic (Claude)</option><option>Google Gemini</option><option selected>OpenAI</option></select><span class="glyph" aria-hidden="true">⌄</span></div>
+            </div>
+            <div class="form-row">
+              <label for="a-id">Identifiant du modèle</label>
+              <div class="field is-focus"><input id="a-id" class="mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Collez l’identifiant exact" aria-describedby="a-id-h" aria-required="true"></div>
+              <p class="help" id="a-id-h">Copiez l’identifiant depuis la documentation du fournisseur, sans le modifier : majuscules, tirets et points comptent.</p>
+            </div>
+            <div class="form-row">
+              <label for="a-name">Nom d’affichage <span class="opt">(facultatif)</span></label>
+              <div class="field"><input id="a-name" type="text" maxlength="60" placeholder="Identique à l’identifiant si vide" aria-describedby="a-name-h"></div>
+              <p class="help" id="a-name-h">Nom montré dans le sélecteur et la liste. 60 caractères au plus.</p>
+            </div>
+            <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="submit">Ajouter</button></div>
+          </form>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>B. Erreur : identifiant vide.</strong> Après « Ajouter » avec un champ vide : message sous le champ, le focus y retourne. Le bouton reste actif.</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, identifiant vide" style="min-height:31rem">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body" aria-hidden="true"><section class="provider"><header><span class="logo">O</span><h2>OpenAI</h2><span class="badge badge-ok">Valide</span></header></section></div>
+        <div class="sheet-scrim">
+          <form class="sheet" role="dialog" aria-modal="true" aria-labelledby="b-t" novalidate>
+            <div><h2 id="b-t">Ajouter un modèle</h2><p class="intro">Le modèle s’ajoute à la liste récupérée auprès du fournisseur et apparaît dans le sélecteur du Chat.</p></div>
+            <div class="form-row">
+              <label for="b-prov">Fournisseur</label>
+              <div class="field"><select id="b-prov"><option>Anthropic (Claude)</option><option>Google Gemini</option><option selected>OpenAI</option></select><span class="glyph" aria-hidden="true">⌄</span></div>
+            </div>
+            <div class="form-row">
+              <label for="b-id">Identifiant du modèle</label>
+              <div class="field is-focus is-error"><input id="b-id" class="mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-invalid="true" aria-required="true" aria-describedby="b-id-e b-id-h"></div>
+              <p class="field-error" id="b-id-e" role="alert"><i class="glyph" aria-hidden="true">⚠</i>Saisissez l’identifiant du modèle.</p>
+              <p class="help" id="b-id-h">Copiez l’identifiant depuis la documentation du fournisseur, sans le modifier.</p>
+            </div>
+            <div class="form-row">
+              <label for="b-name">Nom d’affichage <span class="opt">(facultatif)</span></label>
+              <div class="field"><input id="b-name" type="text" maxlength="60" placeholder="Identique à l’identifiant si vide"></div>
+            </div>
+            <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="submit">Ajouter</button></div>
+          </form>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>C. Erreur : identifiant en doublon.</strong> Même fournisseur, même identifiant (comparaison sans tenir compte des espaces en bordure ni de la casse).</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, identifiant en doublon" style="min-height:31rem">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body" aria-hidden="true"><section class="provider"><header><span class="logo">O</span><h2>OpenAI</h2><span class="badge badge-ok">Valide</span></header></section></div>
+        <div class="sheet-scrim">
+          <form class="sheet" role="dialog" aria-modal="true" aria-labelledby="c-t" novalidate>
+            <div><h2 id="c-t">Ajouter un modèle</h2><p class="intro">Le modèle s’ajoute à la liste récupérée auprès du fournisseur et apparaît dans le sélecteur du Chat.</p></div>
+            <div class="form-row">
+              <label for="c-prov">Fournisseur</label>
+              <div class="field"><select id="c-prov"><option>Anthropic (Claude)</option><option>Google Gemini</option><option selected>OpenAI</option></select><span class="glyph" aria-hidden="true">⌄</span></div>
+            </div>
+            <div class="form-row">
+              <label for="c-id">Identifiant du modèle</label>
+              <div class="field is-focus is-error"><input id="c-id" class="mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="gpt-exemple-mini" aria-invalid="true" aria-required="true" aria-describedby="c-id-e c-id-h"></div>
+              <p class="field-error" id="c-id-e" role="alert"><i class="glyph" aria-hidden="true">⚠</i>Ce modèle existe déjà dans la liste d’OpenAI. Saisissez un autre identifiant.</p>
+              <p class="help" id="c-id-h">Copiez l’identifiant depuis la documentation du fournisseur, sans le modifier.</p>
+            </div>
+            <div class="form-row">
+              <label for="c-name">Nom d’affichage <span class="opt">(facultatif)</span></label>
+              <div class="field"><input id="c-name" type="text" maxlength="60" placeholder="Identique à l’identifiant si vide"></div>
+            </div>
+            <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="submit">Ajouter</button></div>
+          </form>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>D. Modification d’un modèle ajouté manuellement.</strong> Fournisseur non modifiable ; mêmes règles de validation (le modèle édité n’est pas son propre doublon).</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, modification d’un modèle" style="min-height:31rem">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body" aria-hidden="true"><section class="provider"><header><span class="logo">O</span><h2>OpenAI</h2><span class="badge badge-ok">Valide</span></header></section></div>
+        <div class="sheet-scrim">
+          <form class="sheet" role="dialog" aria-modal="true" aria-labelledby="d-t" novalidate>
+            <div><h2 id="d-t">Modifier le modèle</h2><p class="intro">Les conversations existantes gardent l’identifiant qu’elles utilisaient au moment de l’envoi.</p></div>
+            <div class="form-row">
+              <label for="d-prov">Fournisseur</label>
+              <div class="field is-readonly"><select id="d-prov" disabled aria-describedby="d-prov-h"><option selected>OpenAI</option></select></div>
+              <p class="help" id="d-prov-h">Le fournisseur ne peut pas être changé. Supprimez le modèle puis ajoutez-le chez l’autre fournisseur.</p>
+            </div>
+            <div class="form-row">
+              <label for="d-id">Identifiant du modèle</label>
+              <div class="field is-focus"><input id="d-id" class="mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="ft-exemple-perso" aria-required="true"></div>
+            </div>
+            <div class="form-row">
+              <label for="d-name">Nom d’affichage <span class="opt">(facultatif)</span></label>
+              <div class="field"><input id="d-name" type="text" maxlength="60" value="Mon modèle affiné"></div>
+            </div>
+            <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+          </form>
+        </div>
+      </div>
+    </figure>
+
+  </div>
+
+  <div class="notes" style="max-width:1320px">
+    <h2>Règles, libellés accessibles et comportement</h2>
+    <ul>
+      <li><strong>Validation</strong> à la validation de la feuille (↩ ou « Ajouter »), puis en continu après la première erreur (le message disparaît dès que la saisie est corrigée). Le bouton principal n’est jamais désactivé, pour que le refus soit expliqué. L’identifiant est nettoyé des espaces en bordure avant comparaison.</li>
+      <li>Messages : vide « Saisissez l’identifiant du modèle. » ; contient un espace « L’identifiant ne doit pas contenir d’espace. » ; doublon présent dans la liste du fournisseur « Ce modèle existe déjà dans la liste d’{OpenAI}. Saisissez un autre identifiant. » ; doublon manuel « Vous avez déjà ajouté ce modèle chez {fournisseur}. » ; doublon masqué « Ce modèle existe déjà mais il est masqué. Affichez-le depuis la liste. » ; trop long (plus de 200 caractères) « L’identifiant est trop long. ».</li>
+      <li>Les erreurs sont du texte avec icône (jamais la couleur seule), liées au champ par <code>aria-describedby</code>, <code>aria-invalid</code> posé, rôle alerte : VoiceOver lit « Identifiant du modèle, champ de texte, invalide. Saisissez l’identifiant du modèle. ». Le focus revient dans le champ fautif.</li>
+      <li>Identifiant : champ en police à chasse fixe, correction automatique, majuscules automatiques, remplacement intelligent des tirets et guillemets désactivés (un tiret long casserait l’identifiant). Coller autorisé.</li>
+      <li>Ordre de focus : Fournisseur, Identifiant, Nom d’affichage, Annuler, Ajouter. ↩ valide (bouton par défaut, teinté), Échap annule. Si le fournisseur est présélectionné, le focus initial est sur l’identifiant ; sinon sur le fournisseur.</li>
+      <li>Succès : la feuille se ferme, la section du fournisseur se déplie si besoin, la nouvelle ligne reçoit le focus, annonce « Modèle {nom} ajouté à {fournisseur} ». Annuler avec saisie en cours : fermeture sans confirmation (rien de précieux n’est perdu).</li>
+      <li>Fournisseur sans clé : choix possible dans la liste, avec la mention « aucune clé » lue après le nom ; la feuille affiche alors « Ce modèle n’apparaîtra dans le Chat qu’après l’ajout d’une clé. » sous le champ fournisseur.</li>
+      <li>Texte agrandi : la feuille garde sa largeur (27 rem) et s’allonge ; si elle dépasse la fenêtre, son contenu défile et les boutons restent visibles en pied. Les libellés ne sont jamais tronqués.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

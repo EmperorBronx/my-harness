@@ -1,0 +1,644 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "Ajoutez d’abord une clé d’API.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an API key first."
+          }
+        }
+      }
+    },
+    "Aucun jeton GitHub n’est enregistré. Ajoutez-le dans les Réglages.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No GitHub token is saved. Add one in Settings."
+          }
+        }
+      }
+    },
+    "Aucune clé d’API n’est enregistrée pour ce fournisseur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No API key is saved for this provider."
+          }
+        }
+      }
+    },
+    "Ce dossier est déjà utilisé par le projet « %@ ».": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder is already used by the project “%@”."
+          }
+        }
+      }
+    },
+    "Ce dépôt est déjà dans vos projets sous le nom « %@ ».": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This repository is already in your projects as “%@”."
+          }
+        }
+      }
+    },
+    "Ce modèle existe déjà dans la liste du fournisseur. Saisissez un autre identifiant.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model is already in the provider's list. Enter a different identifier."
+          }
+        }
+      }
+    },
+    "Ce modèle existe déjà mais il est masqué. Affichez-le depuis la liste.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model already exists but is hidden. Show it from the list."
+          }
+        }
+      }
+    },
+    "Ce niveau de confiance envers la configuration du dépôt n’est pas disponible.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This level of trust in the repository configuration is not available."
+          }
+        }
+      }
+    },
+    "Clonage annulé.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clone cancelled."
+          }
+        }
+      }
+    },
+    "Clé d’API refusée par le fournisseur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider rejected the API key."
+          }
+        }
+      }
+    },
+    "Conversation introuvable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation not found."
+          }
+        }
+      }
+    },
+    "Créer une clé dans Google AI Studio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a key in Google AI Studio"
+          }
+        }
+      }
+    },
+    "Créer une clé dans la Console Anthropic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a key in the Anthropic Console"
+          }
+        }
+      }
+    },
+    "Créer une clé sur la plateforme OpenAI": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a key on the OpenAI platform"
+          }
+        }
+      }
+    },
+    "Enregistrement local impossible.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save locally."
+          }
+        }
+      }
+    },
+    "Erreur réseau : impossible de joindre le fournisseur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network error: the provider could not be reached."
+          }
+        }
+      }
+    },
+    "Fournisseur inconnu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown provider."
+          }
+        }
+      }
+    },
+    "La base locale est inaccessible.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local database is unavailable."
+          }
+        }
+      }
+    },
+    "La clé d’API est vide ou mal formée.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The API key is empty or malformed."
+          }
+        }
+      }
+    },
+    "La mise à jour de la base locale a échoué ; vos données ont été restaurées à l’identique.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating the local database failed; your data was restored exactly as it was."
+          }
+        }
+      }
+    },
+    "La mise à jour de la base locale a échoué et la restauration automatique aussi ; une sauvegarde est conservée à côté de la base.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating the local database failed and so did the automatic restore; a backup is kept next to the database."
+          }
+        }
+      }
+    },
+    "La sauvegarde de la base locale a échoué ; la mise à jour de vos données n’a pas été tentée.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backing up the local database failed; your data was not updated."
+          }
+        }
+      }
+    },
+    "Le Trousseau a refusé l’opération sur le jeton GitHub.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Keychain refused the operation on the GitHub token."
+          }
+        }
+      }
+    },
+    "Le Trousseau a refusé l’opération.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Keychain refused the operation."
+          }
+        }
+      }
+    },
+    "Le clonage n’a pas pu démarrer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The clone could not start."
+          }
+        }
+      }
+    },
+    "Le dossier de destination n’est pas valide.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The destination folder is not valid."
+          }
+        }
+      }
+    },
+    "Le fournisseur a refusé la requête.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider rejected the request."
+          }
+        }
+      }
+    },
+    "Le fournisseur est indisponible ou surchargé.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider is unavailable or overloaded."
+          }
+        }
+      }
+    },
+    "Le jeton GitHub est vide ou mal formé.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The GitHub token is empty or malformed."
+          }
+        }
+      }
+    },
+    "Le jeton GitHub n’a pas pu être lu dans le Trousseau.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The GitHub token could not be read from the Keychain."
+          }
+        }
+      }
+    },
+    "Le message est vide.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message is empty."
+          }
+        }
+      }
+    },
+    "Le nom d’affichage est trop long (60 caractères au plus).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The display name is too long (60 characters at most)."
+          }
+        }
+      }
+    },
+    "Le nom est trop long (%lld caractères, 60 au maximum).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name is too long (%lld characters, 60 at most)."
+          }
+        }
+      }
+    },
+    "Le nom ne doit pas contenir de saut de ligne ni de caractère de contrôle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name must not contain line breaks or control characters."
+          }
+        }
+      }
+    },
+    "Le service de clonage est injoignable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cloning service is unreachable."
+          }
+        }
+      }
+    },
+    "Le texte de l’accord a changé : relisez-le avant d’accepter.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agreement text has changed: read it again before accepting."
+          }
+        }
+      }
+    },
+    "Les outils en ligne de commande d’Apple sont nécessaires pour cloner un dépôt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple's command line tools are required to clone a repository."
+          }
+        }
+      }
+    },
+    "Limite de débit atteinte. Réessayez dans un instant.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate limit reached. Try again shortly."
+          }
+        }
+      }
+    },
+    "L’API Anthropic est facturée à l’usage, séparément de l’abonnement Claude (Pro, Max…). Luina Harness utilise uniquement une clé d’API : la connexion avec un abonnement n’est pas proposée.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Anthropic API is billed by usage, separately from a Claude subscription (Pro, Max…). Luina Harness only uses an API key: signing in with a subscription is not offered."
+          }
+        }
+      }
+    },
+    "L’API OpenAI est facturée à l’usage ; une clé d’API est distincte d’un abonnement ChatGPT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The OpenAI API is billed by usage; an API key is separate from a ChatGPT subscription."
+          }
+        }
+      }
+    },
+    "L’accord ne correspond pas à ce projet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agreement does not match this project."
+          }
+        }
+      }
+    },
+    "L’identifiant est trop long (200 caractères au plus).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The identifier is too long (200 characters at most)."
+          }
+        }
+      }
+    },
+    "L’identifiant ne doit pas contenir d’espace.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The identifier must not contain spaces."
+          }
+        }
+      }
+    },
+    "L’identité du dossier du projet est inconnue : vérifiez d’abord le dossier.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The project folder's identity is unknown: check the folder first."
+          }
+        }
+      }
+    },
+    "Message introuvable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message not found."
+          }
+        }
+      }
+    },
+    "Modèle introuvable chez le fournisseur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model not found at the provider."
+          }
+        }
+      }
+    },
+    "Modèle introuvable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model not found."
+          }
+        }
+      }
+    },
+    "Nouvelle conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New conversation"
+          }
+        }
+      }
+    },
+    "Opération annulée.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operation cancelled."
+          }
+        }
+      }
+    },
+    "Projet introuvable.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project not found."
+          }
+        }
+      }
+    },
+    "Quota ou plafond de dépense atteint chez le fournisseur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quota or spending cap reached at the provider."
+          }
+        }
+      }
+    },
+    "Rien à relancer dans cette conversation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to retry in this conversation."
+          }
+        }
+      }
+    },
+    "Réponse inattendue du fournisseur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected response from the provider."
+          }
+        }
+      }
+    },
+    "Saisissez l’identifiant du modèle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the model identifier."
+          }
+        }
+      }
+    },
+    "Saisissez un nom de 1 à 60 caractères.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a name of 1 to 60 characters."
+          }
+        }
+      }
+    },
+    "Un clonage est déjà en cours.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A clone is already in progress."
+          }
+        }
+      }
+    },
+    "Une réponse est déjà en cours pour cette conversation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A response is already in progress for this conversation."
+          }
+        }
+      }
+    },
+    "Vous avez déjà ajouté ce modèle chez ce fournisseur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have already added this model for this provider."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

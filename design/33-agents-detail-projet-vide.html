@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : détail d’un projet, section « Agents »</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>33 - Détail d’un projet : section « Agents », état vide</h1>
+    <p>Le détail du lot 4a (écran 24) reçoit une 3e carte, « Agents », entre « Informations » et « Conversations du projet ». Aucun agent n’a encore été lancé sur ce projet. La carte s’affiche depuis le cache local, sans lancer le CLI.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Projets, détail d’un projet sans agent">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head"><h2 id="h-list">Projets</h2>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="seg-bar">
+          <div class="seg" role="radiogroup" aria-label="Vue de la section Projets">
+            <button type="button" role="radio" aria-checked="true">Projets</button>
+            <button type="button" role="radio" aria-checked="false">Agents</button>
+          </div>
+        </div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les projets</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="proj-list" aria-label="Liste des projets">
+          <li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">atelier-web</span><span></span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li>
+          <li><button class="proj" type="button"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span><span class="proj-meta truncate">mon-compte/api-facturation · 1 conversation</span></button></li>
+          <li><button class="proj" type="button"><span class="proj-name truncate">scripts-maison</span><span></span><span class="proj-path truncate">~/Developer/scripts-maison</span><span class="proj-meta truncate">mon-compte/scripts-maison · aucune conversation</span></button></li>
+        </ul>
+        <p class="list-foot">3 projets</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead">
+          <h1 id="h-detail" class="truncate">atelier-web</h1>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour le projet atelier-web"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+        <div class="pbody"><div class="pcol">
+          <div class="pactions">
+            <button class="btn btn-primary" type="button">Nouvelle conversation dans ce projet</button>
+            <button class="btn" type="button">Afficher dans le Finder</button>
+          </div>
+
+          <section class="pcard" aria-labelledby="h-info">
+            <h2 id="h-info">Informations</h2>
+            <dl class="pinfo">
+              <div><dt>Dépôt d’origine</dt><dd>github.com/mon-compte/atelier-web</dd></div>
+              <div><dt>Dossier</dt><dd><span title="/Users/exemple/Developer/atelier-web">~/Developer/atelier-web</span></dd></div>
+              <div><dt>Branche courante</dt><dd>main</dd></div>
+              <div><dt>Conversations</dt><dd>3</dd></div>
+              <div><dt>Provenance du dépôt</dt><dd><span class="ptag"><i class="glyph" aria-hidden="true">✓</i>Votre dépôt</span><span class="sub">Utilisée pour proposer le mode isolé sur un dépôt tiers au lancement (mis à jour 2026-12-01).</span></dd></div>
+              <div><dt>Autonomie complète</dt><dd>Non autorisée pour ce projet<span class="sub">Votre accord est demandé la première fois qu’un agent y est lancé.</span></dd></div>
+            </dl>
+          </section>
+
+          <section class="pcard hl-box" aria-labelledby="h-agents">
+            <header>
+              <h2 id="h-agents">Agents</h2>
+              <span class="count">0 exécution</span>
+              <button class="btn btn-primary" type="button" style="margin-right:var(--s-3)" aria-keyshortcuts="Shift+Meta+A">Lancer un agent…</button>
+            </header>
+            <div class="pad" style="gap:var(--s-2)">
+              <p><strong>Aucun agent lancé sur ce projet.</strong></p>
+              <p class="help" style="margin:0;font-size:var(--t-callout)">Un agent est le CLI Claude Code, lancé par Luina Harness dans le dossier du projet. Vous lui donnez une consigne ; il lit, modifie et crée des fichiers et lance des commandes <strong>sans vous demander de confirmation à chaque action</strong>. Vous pouvez l’arrêter à tout moment.</p>
+              <p class="help" style="margin:0"><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span> <span style="margin-left:var(--s-1)">Luina Harness vous demande votre accord explicite, <strong>pour ce projet</strong>, avant le premier lancement. ⇧⌘A pour lancer, ⌥⌘4 pour voir tous les agents.</span></p>
+            </div>
+          </section>
+
+          <section class="pcard" aria-labelledby="h-convs">
+            <header><h2 id="h-convs">Conversations du projet</h2><span class="count">3</span></header>
+            <ul class="pconvs" aria-label="Conversations du projet atelier-web">
+              <li><button class="conv" type="button"><span class="conv-title truncate">Plan de migration SwiftData</span><time datetime="2026-11-30T10:42">10:42</time><span class="conv-snippet">Je commence par lister les modèles existants, puis…</span></button></li>
+            </ul>
+          </section>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Autres états de la carte « Agents » et menu Agent</h2>
+    <p>Le bouton « Lancer un agent… » reste visible : le motif d’une indisponibilité est écrit à côté, pas seulement dans l’infobulle.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B - Avec historique</strong> (cache local, affiché sans attente ; plus récent en haut)</figcaption>
+      <div class="pstatic"><section class="pcard" aria-labelledby="b-h">
+        <header><h2 id="b-h">Agents</h2><span class="count">3 exécutions</span><button class="btn btn-primary" type="button" style="margin-right:var(--s-3)">Lancer un agent…</button></header>
+        <ul class="aruns" aria-label="Exécutions d’agents du projet atelier-web">
+          <li><button class="arun" type="button"><span class="rs is-ok"><i class="glyph" aria-hidden="true">✓</i>Terminé</span><span class="brief truncate">Ajoute des tests unitaires pour le parseur Markdown</span><span class="when">Aujourd’hui 09:12 · 4 min 12 s</span></button></li>
+          <li><button class="arun" type="button"><span class="rs is-err"><i class="glyph" aria-hidden="true">⊗</i>Échoué</span><span class="brief truncate">Mets à jour les dépendances et corrige les avertissements de compilation</span><span class="when">Hier 17:40 · 1 min 03 s</span></button></li>
+          <li><button class="arun" type="button"><span class="rs is-stop"><i class="glyph" aria-hidden="true">■</i>Arrêté</span><span class="brief truncate">Renomme le module Export en Passerelle</span><span class="when">24 nov. · 2 min 40 s</span></button></li>
+        </ul>
+        <div class="pad" style="padding-top:0"><p class="help" style="margin:0"><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span> autorisée pour ce projet depuis le 30 nov. 2026 · <button class="btn btn-link" type="button">Retirer l’accord…</button></p></div></section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Un agent est déjà en cours</strong> (un seul agent actif par projet : [HYPOTHÈSE])</figcaption>
+      <div class="pstatic"><section class="pcard" aria-labelledby="c-h">
+        <header><h2 id="c-h">Agents</h2><span class="count">1 en cours</span><button class="btn btn-primary" type="button" disabled aria-disabled="true" style="margin-right:var(--s-3)" aria-label="Lancer un agent. Indisponible : un agent est déjà en cours sur ce projet">Lancer un agent…</button></header>
+        <ul class="aruns" aria-label="Exécutions d’agents du projet atelier-web">
+          <li><button class="arun" type="button" aria-current="true"><span class="rs is-run"><span class="dot" aria-hidden="true"></span>En cours</span><span class="brief truncate">Ajoute des tests unitaires pour le parseur Markdown</span><span class="when">Depuis 09:12 · 1 min 48 s</span><span class="sub"><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span></span></button></li>
+        </ul>
+        <div class="pad" style="padding-top:0"><p class="help" style="margin:0"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i> Un agent est déjà en cours sur ce projet. Attendez sa fin ou arrêtez-le pour en lancer un autre.</p></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Dossier introuvable</strong> (le cœur refuse le lancement ; l’historique reste lisible)</figcaption>
+      <div class="pstatic"><section class="pcard" aria-labelledby="d-h">
+        <header><h2 id="d-h">Agents</h2><span class="count">1 exécution</span><button class="btn btn-primary" type="button" disabled aria-disabled="true" style="margin-right:var(--s-3)" aria-label="Lancer un agent. Indisponible : le dossier du projet est introuvable">Lancer un agent…</button></header>
+        <ul class="aruns"><li><button class="arun" type="button"><span class="rs is-ok"><i class="glyph" aria-hidden="true">✓</i>Terminé</span><span class="brief truncate">Ajoute un fichier LICENSE</span><span class="when">20 nov. · 0 min 41 s</span></button></li></ul>
+        <div class="pad" style="padding-top:0"><p class="help" style="margin:0"><i class="glyph" aria-hidden="true" style="width:auto">⚠&#xFE0E;</i> Le dossier du projet est introuvable. Relocalisez-le (bandeau ci-dessus) pour lancer un agent.</p></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>F - Plafond de 3 agents simultanés atteint</strong> (message du cœur ; le motif est écrit, pas seulement en infobulle)</figcaption>
+      <div class="pstatic"><section class="pcard" aria-labelledby="f-h">
+        <header><h2 id="f-h">Agents</h2><span class="count">0 exécution</span><button class="btn btn-primary" type="button" disabled aria-disabled="true" style="margin-right:var(--s-3)" aria-label="Lancer un agent. Indisponible : 3 agents sont déjà en cours sur ce Mac">Lancer un agent…</button></header>
+        <div class="pad" style="padding-top:0"><p class="help" style="margin:0"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i> 3 agents sont déjà en cours, c’est le maximum. Attendez la fin de l’un d’eux ou arrêtez-en un pour en lancer un autre. <button class="btn btn-link" type="button">Voir les agents en cours</button></p></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Menu « Agent »</strong> (nouveau, inséré après « Projet » ; éléments hors contexte grisés)</figcaption>
+      <div class="pstatic"><div class="menu" role="menu" aria-label="Agent" style="max-width:25rem"><ul>
+        <li role="menuitem"><span>Lancer un agent…</span><kbd>⇧⌘A</kbd></li>
+        <li role="menuitem" class="off" aria-disabled="true"><span>Arrêter l’agent</span><kbd>⌥⌘.</kbd></li>
+        <li role="menuitem" class="off" aria-disabled="true"><span>Relancer… (consigne à redonner)</span><kbd></kbd></li>
+        <li role="separator"><hr></li>
+        <li role="menuitem"><span>Aller aux agents (tous les projets)</span><kbd>⌥⌘4</kbd></li>
+        <li role="menuitem" class="off" aria-disabled="true"><span>Copier la sortie de l’agent</span><kbd></kbd></li>
+        <li role="menuitem" class="off" aria-disabled="true"><span>Enregistrer la sortie…</span><kbd></kbd></li>
+        <li role="separator"><hr></li>
+        <li role="menuitem"><span>Retirer l’accord d’autonomie pour ce projet…</span><kbd></kbd></li>
+        <li role="menuitem"><span>Vérifier Claude Code</span><kbd></kbd></li>
+        <li role="menuitem"><span>Réglages des agents…</span><kbd></kbd></li>
+      </ul></div>
+      <p class="help" style="margin-top:var(--s-2)">« Aller aux agents » est aussi présent dans Présentation (⌥⌘4). « Arrêter l’agent » : ⌥⌘. et non ⌘. (réservé à « Arrêter la génération ») ; <strong>sans points de suspension, car l’arrêt est immédiat</strong> (aucune confirmation ensuite).</p></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Comportement et libellés accessibles</h2>
+    <ul>
+      <li>La carte est une région « Agents » (titre niveau 2). Bouton : « Lancer un agent » ; désactivé : « Lancer un agent. Indisponible : {motif} ». Le motif vient du cœur (<code>AgentLaunchAvailability</code>) ; l’interface l’affiche en texte, pas seulement en infobulle.</li>
+      <li>Le bouton n’appelle pas le CLI : il ouvre la feuille (34). C’est la feuille qui affiche le guidage du CLI absent / non connecté (35) si la détection en cache est défavorable.</li>
+      <li>Rappel d’autonomie dans l’état vide : texte + pastille « Autonomie complète » (icône, texte et contour : jamais la couleur seule ; fond ambre doux décoratif). Le consentement est <strong>par projet</strong> : la ligne « Autonomie complète » de la carte Informations dit « Non autorisée pour ce projet » ou « Autorisée depuis le … » ; « Retirer l’accord… » (variante B, menu Agent, Réglages > Agents) ouvre une confirmation et n’arrête pas un agent en cours.</li>
+      <li>Ordre de focus : titre du projet, ⋯, actions, Informations, carte « Agents » (bouton Lancer, puis chaque exécution), Conversations. Le focus ne bascule pas de lui-même sur « Agents ».</li>
+      <li>Sous-vue « Projets / Agents » : contrôle segmenté en tête de la liste (voir 39). Aucune 5e section dans la barre latérale.</li>
+      <li>Clic sur une exécution : le détail de l’exécution (36/37) remplace le détail du projet, avec un bouton retour « Projet atelier-web » en tête (focus sur le titre à l’arrivée).</li>
+      <li>Verre : barre latérale, barre d’outils, menu. Cartes et lignes = contenu, sans verre.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

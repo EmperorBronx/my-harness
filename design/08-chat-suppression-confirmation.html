@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : confirmation de suppression</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>08 - Chat : confirmer la suppression d’une conversation</h1>
+    <p>Déclenchée par ⌘⌫, le menu contextuel de la ligne ou le bouton de l’inspecteur. Alerte modale attachée à la fenêtre.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar" aria-hidden="true">
+      <div class="traffic"><i></i><i></i><i></i></div>
+      <nav class="side-nav">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page" tabindex="-1"><i class="glyph">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="main" aria-hidden="true">
+      <section class="list-pane">
+        <div class="pane-head"><h2>Conversations</h2></div>
+        <div class="search"><label class="field"><i class="glyph">⌕</i><input type="search" placeholder="Rechercher" tabindex="-1"></label></div>
+        <ul class="conv-list">
+          <li><button class="conv" type="button" aria-current="true" tabindex="-1"><span class="conv-title truncate">Brouillon de réponse au client</span><time>20 nov.</time><span class="conv-snippet">Bonjour, merci pour votre retour. Voici une proposition…</span><span class="conv-model"><i class="glyph">◆</i>Gemini Flash</span></button></li>
+          <li><button class="conv" type="button" tabindex="-1"><span class="conv-title truncate">Plan de migration SwiftData</span><time>10:42</time><span class="conv-snippet">Voici un plan en trois temps pour migrer sans…</span><span class="conv-model"><i class="glyph">◆</i>Claude Sonnet</span></button></li>
+        </ul>
+      </section>
+      <section class="conv-pane">
+        <div class="pane-head conv-head"><h1 class="truncate">Brouillon de réponse au client</h1></div>
+        <div class="transcript"><div class="thread"><article class="msg-user"><p>Aide-moi à répondre poliment à ce client.</p></article></div></div>
+      </section>
+    </div>
+
+    <div class="scrim">
+      <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d">
+        <span class="glyph" aria-hidden="true" style="font-size:2rem;color:var(--err)">⌫</span>
+        <h2 id="dlg-t">Supprimer « Brouillon de réponse au client » ?</h2>
+        <p id="dlg-d">Cette conversation et ses 6 messages seront supprimés de ce Mac. Cette action est irréversible.</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button" style="font-weight:600"><span>Supprimer</span></button>
+          <button class="btn is-focus" type="button">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Alerte : <code>alertdialog</code> annoncée « Supprimer Brouillon de réponse au client ? Cette conversation et ses 6 messages seront supprimés de ce Mac. Cette action est irréversible. ». Le titre reprend le titre tronqué à 40 caractères si long.</li>
+      <li>Bouton destructeur « Supprimer » (rôle destructif natif, jamais le bouton par défaut : le défaut et le focus initial sont sur Annuler, comme montré ; Échap = Annuler ; Tab atteint Supprimer, Espace l’active).</li>
+      <li>Après suppression : la sélection passe à la conversation suivante, sinon la précédente, sinon l’état vide ; annonce VoiceOver « Conversation supprimée ». Pas d’annulation (Undo) au lot 1 : point ouvert.</li>
+      <li>En cours de streaming : le titre devient « Supprimer et arrêter la génération ? » et la requête est annulée.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

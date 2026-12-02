@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- AUCUN entitlement, en particulier PAS `com.apple.security.app-sandbox` : le service est non sandboxe par conception
+	     (architecture §3, §10.1) pour lancer `git`/`claude` hors du conteneur de l'app. Aucune exception Hardened Runtime non plus :
+	     ni JIT, ni bibliotheque non signee, ni variables DYLD (F-28). `scripts/check-release-binary.sh` verifie cette absence. -->
+</dict>
+</plist>

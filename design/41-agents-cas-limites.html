@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : cas limites</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>41 - Agents : cas limites</h1>
+    <p>A : deux agents sur le même projet, ou plafond de 3 agents atteint. B : sortie très longue. C : consigne très longue. D : dossier disparu pendant l’exécution. E : agent silencieux. F : fenêtre 900 x 600 ; ajoutez <code>?scale=1.5</code> à l’URL pour simuler le texte agrandi. Toutes les limites chiffrées sont des valeurs de départ ([HYPOTHÈSE]) calculées par le cœur.</p>
+  </div>
+
+  <div class="pvariant" style="margin-top:0"><h2>A - Deux agents sur le même projet</h2>
+    <p>[HYPOTHÈSE] Un seul agent actif par projet : deux agents autonomes dans le même dossier modifieraient les mêmes fichiers en même temps. Règle calculée par le cœur (<code>AgentLaunchAvailability</code>), appliquée aussi aux dossiers imbriqués (un projet dans le dossier d’un autre). Aucune file d’attente : l’utilisateur décide. Des agents sur des projets différents peuvent tourner ensemble.</p></div>
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>A1 - Lancer pendant qu’un agent tourne</strong> : bouton et menu grisés, motif écrit</figcaption>
+      <div class="pstatic" style="display:grid;gap:var(--s-3)">
+        <div class="menu" role="menu" style="max-width:26rem"><ul>
+          <li role="menuitem" class="off" aria-disabled="true"><span>Un agent est déjà en cours sur ce projet</span><kbd>⇧⌘A</kbd></li>
+          <li role="menuitem"><span>Arrêter l’agent sur atelier-web</span><kbd>⌥⌘.</kbd></li></ul></div>
+        <p class="help" style="margin:0">Le titre de l’élément de menu devient le motif (VoiceOver : « Un agent est déjà en cours sur ce projet, grisé »). Dans la carte « Agents » du projet : bouton grisé + même phrase en texte (33, C).</p></div></figure>
+    <figure class="pcell"><figcaption><strong>A2 - Lancement refusé par le cœur</strong> (course : deux lancements presque simultanés, ou état périmé)</figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Un agent est déjà en cours sur ce projet</h3><p>Deux agents autonomes dans le même dossier modifieraient les mêmes fichiers en même temps. Attendez la fin de l’exécution en cours, ou arrêtez-la. Vous pouvez lancer un agent sur un autre projet.</p>
+        <div class="actions"><button class="btn btn-primary" type="button">Afficher l’exécution en cours</button><button class="btn btn-stop-agent" type="button"><span class="glyph" aria-hidden="true" style="width:auto">■</span>Arrêter l’agent</button><button class="btn" type="button">Fermer</button></div></div></div>
+        <p class="help" style="margin-top:var(--s-2)">La consigne saisie est conservée dans la feuille. « Arrêter l’agent » agit tout de suite (38) ; la feuille affiche « Arrêt en cours… », puis propose « Lancer » quand l’état est « Arrêté ».</p></div></figure>
+    <figure class="pcell"><figcaption><strong>A3 - Plafond global de 3 agents simultanés</strong> (tous projets confondus ; message du cœur)</figcaption>
+      <div class="pstatic"><div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><div><h3>Trois agents sont déjà en cours</h3><p>Luina Harness limite le nombre d’agents simultanés à 3 sur ce Mac. Attendez la fin de l’un d’eux, ou arrêtez-en un, puis relancez. Votre consigne est conservée.</p>
+        <div class="actions"><button class="btn btn-primary" type="button">Voir les agents en cours</button><button class="btn" type="button">Fermer</button></div></div></div>
+        <p class="help" style="margin-top:var(--s-2)">Bouton « Lancer un agent… » grisé avec le même motif en texte dans la carte « Agents » (33 F) ; élément de menu : « 3 agents sont déjà en cours ». Pas de file d’attente.</p></div></figure>
+  </div>
+
+  <div class="pvariant"><h2>B - Sortie très longue</h2>
+    <p>Le cœur conserve au plus <strong>1 Mio de texte par exécution</strong> (valeur de l’architecture ; au-delà, les entrées de texte et de résultat les plus anciennes sont supprimées, avec marqueur, les appels d’outils sont gardés en priorité). La vue ne charge que les <strong>1 000 dernières entrées</strong> ; les précédentes se chargent par pages de 500 sur demande, depuis le cache local. Une sortie de commande est repliée après 3 lignes.</p></div>
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B1 - Troncature explicite en tête de sortie</strong></figcaption>
+      <div class="pstatic"><div class="aout" style="max-height:20rem" tabindex="0" role="log" aria-label="Sortie de l’agent, 1 000 entrées affichées sur 9 412">
+        <div class="ev ev-sys is-warn"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><span>Sortie tronquée : les 8 412 premières entrées ne sont plus conservées (limite de 1 Mio de texte par exécution).</span></div>
+        <div class="ev ev-sys"><i class="glyph" aria-hidden="true">ⓘ</i><span>Affichées : les 1 000 dernières entrées sur 1 000 conservées. <button class="btn btn-link" type="button">Afficher les 500 précédentes</button></span></div>
+        <div class="ev ev-tool"><span class="ti" aria-hidden="true">❯</span><span class="what"><span class="verb">Commande</span> <span class="path">npm run build</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>Code de sortie 0</span></div>
+        <div class="ev ev-cmd-out">…ligne 1 sur 12 400<br>…ligne 2 sur 12 400<br>…ligne 3 sur 12 400<br><button class="btn btn-link" type="button" style="padding-left:0">Afficher 200 lignes de plus (12 397 masquées)</button></div>
+        <div class="ev ev-text"><span class="who">Agent</span><p>La compilation réussit. Je passe aux tests.</p></div>
+      </div></div>
+      <div class="out-foot"><span class="grow">Sortie conservée : 1 Mio sur 1 Mio.</span><button class="btn" type="button">Enregistrer la sortie…</button><button class="btn" type="button">Copier la sortie</button></div></figure>
+    <figure class="pcell"><figcaption><strong>B2 - Accès à la sortie complète</strong></figcaption>
+      <div class="pstatic"><ul style="list-style:disc;padding-left:var(--s-5);display:grid;gap:var(--s-2)">
+        <li><strong>Enregistrer la sortie…</strong> : écrit tout ce qui est conservé (jusqu’à 1 Mio) dans un fichier texte choisi par l’utilisateur, sans mise en forme. La mention « La sortie peut contenir des informations sensibles » est affichée dans le panneau d’enregistrement.</li>
+        <li><strong>Copier la sortie</strong> : copie ce qui est affiché et conservé (au plus 1 Mio, déjà débarrassé des clés de formes connues ; l’avertissement « un secret de forme inconnue n’est pas détecté » est affiché à côté du bouton).</li>
+        <li><strong>Au-delà de la limite</strong> : l’exécution continue, la sortie la plus ancienne est abandonnée. Luina Harness ne peut pas la restituer : le dire, jamais le cacher.</li>
+        <li>Annonce VoiceOver de la région : « Sortie de l’agent, 1 000 entrées affichées sur 9 412 ». Aucune annonce à chaque entrée.</li></ul></div></figure>
+  </div>
+
+  <div class="pvariant"><h2>C - Consigne très longue</h2>
+    <p>Limite : 20 000 caractères (validée par le cœur). Dans la feuille : compteur visible dès 90 %. Dans le détail : 4 lignes puis « Afficher toute la consigne ». Dans les listes : 1 ligne tronquée.</p></div>
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>C1 - Feuille proche de la limite</strong></figcaption>
+      <div class="pstatic"><div class="form-row"><label for="lg">Consigne pour l’agent</label>
+        <div class="field is-area"><textarea id="lg" aria-describedby="lg-c" style="min-height:5rem">Voici le cahier des charges détaillé du module d’export. Il doit gérer les formats CSV, JSON et PDF, avec pagination, reprise sur erreur et journalisation… (texte long)</textarea></div>
+        <p class="counter is-warn" id="lg-c">18 250 / 20 000 caractères</p></div>
+        <p class="help" style="margin:0">Le champ défile à partir de 15 rem de haut ; il n’agrandit pas la feuille au-delà de la fenêtre.</p></div></figure>
+    <figure class="pcell"><figcaption><strong>C2 - Détail d’une exécution à consigne longue</strong></figcaption>
+      <div class="pstatic"><div class="brief-box is-clamp"><span class="k">Consigne.</span> <span class="txt">Voici le cahier des charges détaillé du module d’export. Il doit gérer les formats CSV, JSON et PDF, avec pagination, reprise sur erreur et journalisation structurée. Chaque export doit être testable indépendamment, sans accès réseau, et documenté dans le README. Les noms de colonnes sont ceux de la base ; les dates sont au format ISO 8601 ; les montants conservent deux décimales et ne sont jamais arrondis à l’affichage…</span></div>
+        <button class="btn btn-link" type="button" aria-expanded="false" style="padding-left:0">Afficher toute la consigne</button></div></figure>
+  </div>
+
+  <div class="pvariant"><h2>D - Le dossier du projet disparaît pendant l’exécution</h2>
+    <p>Le cœur revérifie le dossier à chaque appel d’outil et au retour au premier plan (pas de surveillance continue). Il ne présume pas de l’état de l’agent : il le signale et propose d’arrêter.</p></div>
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>D1 - Pendant l’exécution</strong></figcaption>
+      <div class="pstatic"><div class="ahead" role="alert">
+        <div class="ahead-top"><span class="rs is-run"><span class="dot" aria-hidden="true"></span>En cours</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span></div>
+        <div class="banner banner-warn" style="padding:var(--s-3)"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><div><h3>Le dossier du projet est introuvable</h3><p>Il a peut-être été déplacé, renommé ou supprimé, ou un disque est déconnecté. L’agent continue peut-être de travailler. Arrêtez-le si ce n’est pas voulu.</p>
+          <div class="actions"><button class="btn btn-stop-agent" type="button"><span class="glyph" aria-hidden="true" style="width:auto">■</span>Arrêter l’agent</button><button class="btn" type="button">Vérifier à nouveau</button></div></div></div></div></figure>
+    <figure class="pcell"><figcaption><strong>D2 - Après la fin</strong></figcaption>
+      <div class="pstatic"><p>Voir 37, cellule G : état « Échoué » si l’agent a échoué, sinon l’issue réelle, <strong>toujours accompagnée</strong> de « Le dossier du projet est introuvable » ; « Ouvrir le dossier dans le Finder » et « Relancer… » grisés avec le motif ; « Relocaliser le projet… » proposé. La sortie reste lisible et copiable.</p></div></figure>
+  </div>
+
+  <div class="pvariant"><h2>E - Agent silencieux</h2>
+    <p>Une commande peut attendre une saisie que personne ne donnera (mode sans interaction). Le cœur signale l’absence d’entrée depuis 5 minutes [HYPOTHÈSE de durée]. Information seule : Luina Harness ne tue rien tout seul.</p></div>
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>E1 - Aucune activité depuis 5 minutes</strong></figcaption>
+      <div class="pstatic"><div class="ev-sys is-warn" role="status" style="padding:var(--s-2) var(--s-3)"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><span>Aucune activité depuis 5 min. L’agent attend peut-être quelque chose ou réfléchit longtemps. <button class="btn btn-link" type="button" style="color:inherit;text-decoration:underline">Arrêter l’agent</button></span></div></div></figure>
+  </div>
+
+  <div class="pvariant"><h2>F - Fenêtre 900 x 600</h2>
+    <p>Barre latérale 200, liste 260, détail 440 : le minimum. L’en-tête de l’exécution passe à la ligne, le bouton « Arrêter l’agent » reste dans la barre de titre. Seule la sortie défile ; l’en-tête et le bouton ne défilent jamais.</p></div>
+
+  <div class="window is-compact" style="--sidebar-w:200px" role="group" aria-label="Fenêtre Luina Harness 900 par 600, agent en cours">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page" aria-label="Projets, 1 agent en cours"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="side-run" aria-hidden="true"><span class="dot"></span>1</span></button></li>
+      </ul></nav>
+    </aside>
+    <div class="main">
+      <section class="list-pane"><div class="pane-head"><h2>Projets</h2></div>
+        <ul class="proj-list">
+          <li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">atelier-web</span><span class="proj-ind is-busy"><span class="dot" aria-hidden="true"></span>En cours</span><span class="proj-path truncate">~/Developer/atelier-web</span></button></li>
+          <li><button class="proj" type="button"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span></button></li></ul></section>
+      <section class="conv-pane" style="min-width:0">
+        <div class="pane-head conv-head phead"><h1>Agent sur atelier-web</h1><button class="btn btn-stop-agent" type="button"><span class="glyph" aria-hidden="true" style="width:auto">■</span>Arrêter l’agent</button><button class="btn btn-icon" type="button" aria-label="Actions pour cette exécution"><span class="glyph" aria-hidden="true">⋯</span></button></div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--s-2);padding:0 var(--s-4) var(--s-3)">
+          <div class="ahead" style="padding:var(--s-3)"><div class="ahead-top"><span class="rs is-run"><span class="dot" aria-hidden="true"></span>En cours</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span></div>
+            <div class="meta"><span>Durée <b>2 min 14 s</b></span><span>Début <b>09:12</b></span></div>
+            <p class="activity"><span class="k">Activité :</span> édition de Sources/Markdown/Parser.swift</p></div>
+          <div class="aout" style="flex:1;max-height:none" tabindex="0" role="log" aria-label="Sortie de l’agent">
+            <div class="ev ev-text"><span class="who">Agent</span><p>Je corrige l’aplatissement du troisième niveau de liste.</p></div>
+            <div class="ev ev-tool"><span class="ti" aria-hidden="true">✎</span><span class="what"><span class="verb">Édition</span> <span class="path">Sources/Markdown/Parser.swift</span></span><span class="res"><span class="spinner" aria-hidden="true" style="width:.8rem;height:.8rem"></span>en cours</span></div>
+            <div class="ev ev-now"><span class="dot" aria-hidden="true"></span>L’agent travaille…</div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Texte agrandi (jusqu’au plus grand réglage système) : tout est en rem ; en-tête, métadonnées, boutons et lignes passent à la ligne ; la barre de titre garde « Arrêter l’agent » (le titre passe à la ligne avant lui). Si le titre et le bouton ne tiennent plus ensemble, le titre se replie sur une 2e ligne et le bouton garde sa place. Le bouton ne devient jamais icône seule (nom visible requis).</li>
+      <li>La zone de sortie conserve au moins 6 lignes visibles ; au-delà de la place disponible, c’est l’en-tête qui se compacte (activité et consigne repliées), jamais la sortie ni le bouton Arrêter.</li>
+      <li>Troncature : chaque message de troncature est un texte visible, pas seulement une infobulle ; lu par VoiceOver à l’arrivée sur la région.</li>
+      <li>Fermer la fenêtre (⌘W) pendant une exécution ne l’arrête pas ; l’app reste ouverte ; le Dock affiche le nombre d’agents en cours (pastille, [HYPOTHÈSE], point ouvert P8). ⌘Q demande confirmation (36, E ; PA-2 TRANCHÉ 2026-12-01 : quitter l’app arrête l’agent). Après un arrêt brutal de l’app, l’agent peut survivre : arrêt automatique au relancement, état « Interrompu » (37 E).</li>
+      <li>Sommeil du Mac : non traité par cette conception (point ouvert).</li>
+      <li>Durée maximale : une exécution est arrêtée par Luina Harness après 2 h (« Durée maximale atteinte », 37 H). Aucun plafond de coût n’est exposé dans l’interface (PA-1 TRANCHÉ 2026-12-01 ; côté helper seulement).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

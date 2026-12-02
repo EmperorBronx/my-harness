@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Maquettes lot 4b : Agents</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<main class="stage" style="min-width:0;max-width:760px;margin:0 auto">
+  <h1>Luina Harness - Lot 4b : agents (CLI Claude Code)</h1>
+  <p class="help">Complète le lot 1, l’addendum modèles et l’addendum projets sans modifier leurs fichiers. Spécification : <a href="ADDENDUM-agents.md">ADDENDUM-agents.md</a>. Ajoutez <code>?theme=dark</code>, <code>?theme=light</code> ou <code>?scale=1.5</code> à l’URL (sans paramètre, le thème suit le réglage du système). Autres lots : <a href="index.html">index.html</a> · <a href="index-addendum.html">index-addendum.html</a> · <a href="index-projets.html">index-projets.html</a>. Palette <strong>Prune &amp; Ambre</strong>, clair et sombre : <code>hub-prune-ambre.css</code> (importe <code>redesign/hub-v2.css</code>, remplace <code>hub.css</code>), puis <code>hub-modeles.css</code>, <code>hub-projets.css</code> et <code>hub-agents.css</code>. Rendu non vérifié dans un navigateur par l’auteur.</p>
+  <p class="help"><strong>Autonomie complète :</strong> l’agent agit sans confirmation par action et n’est pas isolé du reste du Mac. Elle est <strong>accordée projet par projet</strong>, signalée partout (pastille « Autonomie complète ») et l’arrêt reste toujours accessible et <strong>immédiat, sans confirmation</strong>. Aucun jeton du CLI n’est lu, stocké, affiché ni transmis par Luina Harness.</p>
+
+  <p class="help"><strong>Mis à jour le 2026-12-01 (revue de sécurité) :</strong> protections de l’agent affichées sans promesse d’isolement, aperçu avant lancement, provenance du dépôt, mode isolé par projet, « confiance au dépôt » non livré, sortie en texte inerte, consigne réduite à un aperçu de 200 caractères, arrêt forcé après 5 s. Décisions et points encore ouverts : <a href="ADDENDUM-agents.md">ADDENDUM-agents.md</a> §15 et <a href="ADDENDUM-projets.md">ADDENDUM-projets.md</a> §12.</p>
+
+  <h2>Lancer</h2>
+  <ul style="list-style:disc;padding-left:1.5rem;line-height:1.9">
+    <li><a href="33-agents-detail-projet-vide.html">33 Détail d’un projet : section « Agents » (état vide, « Lancer un agent… », menu Agent)</a></li>
+    <li><a href="34-agents-feuille-lancer.html">34 Feuille « Lancer un agent » : provenance du dépôt, aperçu avant lancement, protections, consentement à l’autonomie complète (par projet, 13 points), « Relancer… », accord invalidé <em>(mis à jour 2026-12-01)</em></a></li>
+    <li><a href="35-agents-cli-absent-non-connecte.html">35 CLI Claude Code absent / non connecté / version incompatible / programme non reconnu</a></li>
+  </ul>
+  <h2>Suivre et terminer</h2>
+  <ul style="list-style:disc;padding-left:1.5rem;line-height:1.9">
+    <li><a href="36-agents-en-cours.html">36 Agent en cours : sortie en direct, Arrêter (immédiat)</a></li>
+    <li><a href="37-agents-termine-echec-arret-interrompu.html">37 Terminé, échoué (dont durée maximale), arrêté, interrompu, « processus restants » [HYPOTHÈSE]</a></li>
+    <li><a href="38-agents-arret-immediat.html">38 Arrêt immédiat (5 s puis arrêt forcé) : état « Agent arrêté » et ce que signifie arrêter</a></li>
+  </ul>
+  <h2>Vue d’ensemble, réglages, cas limites</h2>
+  <ul style="list-style:disc;padding-left:1.5rem;line-height:1.9">
+    <li><a href="39-agents-tableau-de-bord.html">39 Tableau de bord des agents (sous-vue de Projets)</a></li>
+    <li><a href="40-reglages-agents.html">40 Réglages &gt; Agents (accords et réglages par projet, protections, « confiance au dépôt » non disponible dans cette version)</a></li>
+    <li><a href="41-agents-cas-limites.html">41 Cas limites : deux agents, plafond de 3 agents, sortie longue, consigne longue, dossier disparu, 900 x 600</a></li>
+    <li><a href="42-agents-indicateurs-notification.html">42 Indicateurs d’agent en cours et notification de fin (icône « L » provisoire)</a></li>
+    <li><a href="43-agents-service-injoignable.html">43 Service d’assistance injoignable (PA-8, <code>helperLost</code>) : pendant un clonage, pendant un agent, « Reconnecté », version incompatible <em>(nouveau, 2026-12-01)</em></a></li>
+  </ul>
+  <p class="help"><strong>Aussi mis à jour le 2026-12-01 :</strong> PA-7 (autorisation des notifications demandée au premier lancement d’un agent : 34 H, 40 E), PA-20 (icônes distinctes : ⚠ avertissement, ⊗ erreur, ✓ réussite), PA-22, PA-25, PA-21 (voir <a href="ADDENDUM-agents.md">ADDENDUM-agents.md</a> §15).</p>
+</main>
+</body>
+</html>

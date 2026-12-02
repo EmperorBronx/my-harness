@@ -1,0 +1,8 @@
+// Signature et equipe : configuration de BUILD (jamais codee en dur dans les sources).
+// Par defaut : signature ad hoc, sans equipe. Dans ce cas l'exigence de signature XPC n'existe pas et le service REFUSE toute
+// connexion (echec ferme) ; l'app affiche « service injoignable ». Pour un build local fonctionnel, creer `Config/Local.xcconfig`
+// (non versionne) a partir de `Config/Local.xcconfig.example`.
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+HUB_TEAM_ID =
+#include? "Local.xcconfig"

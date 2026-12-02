@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : tableau de bord (tous projets)</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>39 - Tableau de bord des agents (tous projets)</h1>
+    <p><strong>Emplacement retenu (décision P2) : sous-vue de la section Projets</strong>, choisie par le contrôle segmenté « Projets | Agents » en tête de la section (⌥⌘4). Pas de 5e élément dans la barre latérale : un agent est toujours rattaché à un projet, le tableau de bord n’est qu’une autre lecture des projets. Justification et alternative dans l’addendum (point ouvert P2).</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Projets, vue Agents">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page" aria-label="Projets, 1 agent en cours"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="side-run" aria-hidden="true"><span class="dot"></span>1</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main single">
+      <section class="conv-pane" aria-labelledby="h-dash">
+        <div class="pane-head"><h1 id="h-dash">Agents</h1>
+          <div class="seg" role="radiogroup" aria-label="Vue de la section Projets"><button type="button" role="radio" aria-checked="false">Projets</button><button type="button" role="radio" aria-checked="true">Agents</button></div></div>
+        <div class="seg-bar">
+          <div class="seg" role="radiogroup" aria-label="Filtrer les exécutions">
+            <button type="button" role="radio" aria-checked="true">Toutes (14)</button>
+            <button type="button" role="radio" aria-checked="false">En cours (1)</button>
+            <button type="button" role="radio" aria-checked="false">Terminées (13)</button>
+          </div>
+          <span class="help" style="margin:0">« Terminées » regroupe terminé, échoué, arrêté et interrompu.</span>
+        </div>
+        <div class="dash-sum" role="status"><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span><span>1 agent en cours sur 3 possibles (plafond de Luina Harness) · 13 exécutions terminées</span></div>
+
+        <div class="pbody" style="padding-top:0"><div class="atable" role="table" aria-label="Exécutions d’agents, tous projets" aria-rowcount="14">
+          <div class="atable-head" role="row"><span role="columnheader">État</span><span role="columnheader">Projet</span><span role="columnheader">Consigne</span><span role="columnheader">Durée</span><span role="columnheader">Début</span></div>
+          <ul style="display:grid;gap:2px" role="rowgroup">
+            <li role="row"><button class="atr" type="button" aria-current="true" aria-label="atelier-web, en cours, autonomie complète, durée 2 minutes 14 secondes, début aujourd’hui 09:12. Consigne : Ajoute des tests unitaires pour le parseur Markdown, en particulier pour les listes imbriquées">
+              <span class="rs is-run"><span class="dot" aria-hidden="true"></span>En cours</span><span class="proj-n truncate">atelier-web</span><span class="brief truncate">Ajoute des tests unitaires pour le parseur Markdown, en particulier pour les listes imbriquées</span><span class="num">2 min 14 s</span><span class="when">Aujourd’hui 09:12</span></button></li>
+            <li role="row"><button class="atr" type="button" aria-label="api-facturation, terminé, durée 6 minutes 31 secondes, début aujourd’hui 08:02. Consigne : Corrige l’arrondi des montants dans le calcul de TVA"><span class="rs is-ok"><i class="glyph" aria-hidden="true">✓</i>Terminé</span><span class="proj-n truncate">api-facturation</span><span class="brief truncate">Corrige l’arrondi des montants dans le calcul de TVA</span><span class="num">6 min 31 s</span><span class="when">Aujourd’hui 08:02</span></button></li>
+            <li role="row"><button class="atr" type="button" aria-label="atelier-web, échoué, durée 1 minute 3 secondes, début hier 17:40. Consigne : Mets à jour les dépendances et corrige les avertissements de compilation"><span class="rs is-err"><i class="glyph" aria-hidden="true">⊗</i>Échoué</span><span class="proj-n truncate">atelier-web</span><span class="brief truncate">Mets à jour les dépendances et corrige les avertissements de compilation</span><span class="num">1 min 03 s</span><span class="when">Hier 17:40</span></button></li>
+            <li role="row"><button class="atr" type="button" aria-label="scripts-maison, arrêté, durée 2 minutes 40 secondes, début 24 novembre. Consigne : Renomme le module Export en Passerelle"><span class="rs is-stop"><i class="glyph" aria-hidden="true">■</i>Arrêté</span><span class="proj-n truncate">scripts-maison</span><span class="brief truncate">Renomme le module Export en Passerelle</span><span class="num">2 min 40 s</span><span class="when">24 nov.</span></button></li>
+            <li role="row"><button class="atr" type="button" aria-label="api-facturation, interrompu, durée 52 secondes, début 22 novembre. Consigne : Génère la documentation de l’API à partir des routes"><span class="rs is-warn"><i class="glyph" aria-hidden="true">⏸&#xFE0E;</i>Interrompu</span><span class="proj-n truncate">api-facturation</span><span class="brief truncate">Génère la documentation de l’API à partir des routes</span><span class="num">0 min 52 s</span><span class="when">22 nov.</span></button></li>
+            <li role="row"><button class="atr" type="button" aria-label="outil-de-migration-des-données-clients-version-longue, terminé, durée 12 minutes 5 secondes, début 20 novembre. Consigne : Ajoute un fichier LICENSE"><span class="rs is-ok"><i class="glyph" aria-hidden="true">✓</i>Terminé</span><span class="proj-n truncate" title="outil-de-migration-des-donnees-clients-version-longue">outil-de-migration-des-donnees-clients-version-longue</span><span class="brief truncate">Ajoute un fichier LICENSE</span><span class="num">12 min 05 s</span><span class="when">20 nov.</span></button></li>
+          </ul>
+        </div>
+        <p class="list-foot" style="border:0;text-align:center">Affichées : 6 sur 14 · le reste se charge en faisant défiler (liste paresseuse, tri : début décroissant)</p></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>États du tableau de bord</h2>
+    <p>Lecture depuis le cache local (immédiate). Seule la ligne « en cours » se met à jour en direct (durée, état). Filtres calculés par le cœur.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B - Aucune exécution</strong> (état vide)</figcaption>
+      <div class="pstatic"><div class="empty" style="padding:var(--s-4)"><i class="big" aria-hidden="true" style="font-style:normal">⚡&#xFE0E;</i>
+        <h2>Aucun agent lancé</h2>
+        <p>Les agents travaillent dans le dossier d’un projet. Ouvrez un projet et choisissez « Lancer un agent… » : ses exécutions apparaîtront ici, tous projets confondus.</p>
+        <button class="btn btn-primary" type="button">Aller aux projets</button>
+        <p class="help">⌘4 pour les projets · Les agents sont le CLI Claude Code, avec sa propre connexion.</p></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Filtre « En cours » sans résultat</strong></figcaption>
+      <div class="pstatic"><div class="seg-bar" style="padding-left:0"><div class="seg" role="radiogroup" aria-label="Filtrer les exécutions"><button type="button" role="radio" aria-checked="false">Toutes (13)</button><button type="button" role="radio" aria-checked="true">En cours (0)</button><button type="button" role="radio" aria-checked="false">Terminées (13)</button></div></div>
+        <p class="list-empty" role="status">Aucun agent en cours. <button class="btn btn-link" type="button">Afficher toutes les exécutions</button></p></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Largeur étroite ou texte agrandi</strong> (colonnes remplacées par des lignes à deux niveaux : état + durée, puis projet, puis consigne tronquée)</figcaption>
+      <div class="pstatic"><div class="atable" style="max-width:30rem"><ul style="display:grid;gap:2px">
+        <li><button class="atr" type="button" aria-current="true"><span class="rs is-run"><span class="dot" aria-hidden="true"></span>En cours</span><span class="num">2 min 14 s</span><span class="proj-n brief" style="grid-column:1/-1;color:var(--fg)">atelier-web · Aujourd’hui 09:12</span><span class="brief truncate" style="grid-column:1/-1">Ajoute des tests unitaires pour le parseur Markdown…</span></button></li>
+        <li><button class="atr" type="button"><span class="rs is-err"><i class="glyph" aria-hidden="true">⊗</i>Échoué</span><span class="num">1 min 03 s</span><span class="proj-n brief" style="grid-column:1/-1;color:var(--fg)">atelier-web · Hier 17:40</span><span class="brief truncate" style="grid-column:1/-1">Mets à jour les dépendances et corrige les avertissements…</span></button></li>
+      </ul></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Projet retiré</strong> ([HYPOTHÈSE] : les exécutions d’un projet sont supprimées avec lui, annoncé dans la confirmation de retrait ; cette ligne n’existe donc pas. Alternative non retenue ci-dessous.)</figcaption>
+      <div class="pstatic"><div class="banner banner-info"><i class="glyph" aria-hidden="true">ⓘ</i><div><h3>Retrait d’un projet et historique des agents</h3><p>L’historique est conservé 90 jours ou 50 exécutions par projet (la limite atteinte la première s’applique). Retirer un projet supprime aussi l’historique de ses exécutions (consignes et sorties) et son accord d’autonomie complète ; l’historique peut contenir des informations sensibles. Un projet dont un agent est en cours ne peut pas être retiré : arrêtez d’abord l’agent.</p></div></div></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Sous-vue : contrôle segmenté « Vue de la section Projets » (groupe de boutons radio : « Projets » / « Agents », sélection annoncée). ⌥⌘4 ouvre « Agents », ⌘4 revient à la sous-vue précédente. La sous-vue choisie est mémorisée au relancement.</li>
+      <li>Tableau : <code>role=table</code> « Exécutions d’agents, tous projets », 5 colonnes. Chaque ligne est <strong>une cellule de lecture</strong> : « {Projet}, {état}, {durée}, début {date}. Consigne : {consigne complète} ». L’état est dit en toutes lettres (icône masquée). Une ligne en cours ajoute « autonomie complète ».</li>
+      <li>Consigne abrégée : première ligne de la consigne, tronquée à 1 ligne (≈ 120 caractères) ; la consigne entière est dans le détail et dans l’étiquette VoiceOver. Nom de projet long : tronqué avec infobulle.</li>
+      <li>Tri : début décroissant (en cours toujours en tête). Pas de tri par colonne dans ce lot.</li>
+      <li>Filtres : « Toutes », « En cours », « Terminées » (compteurs fournis par le cœur). Le filtre n’est pas mémorisé au relancement (« Toutes »).</li>
+      <li>Durée d’une ligne en cours : mise à jour visuelle chaque seconde, jamais annoncée.</li>
+      <li>Entrée ouvre le détail de l’exécution (36 ou 37) dans la même colonne, avec « ‹ Agents » pour revenir ; le focus revient sur la ligne d’origine.</li>
+      <li>Texte agrandi / fenêtre étroite : la table passe en lignes (variante D, déclenchée par la largeur du conteneur, non par le type d’appareil).</li>
+      <li>Pas de menu contextuel destructif de masse. « Supprimer cette exécution de l’historique… » est dans le menu contextuel d’une ligne terminée (confirmation) ; absent pour une ligne en cours.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

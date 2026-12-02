@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Réglages : non configurée et suppression d’une clé</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>12 - Réglages &gt; Comptes IA : non configurée et suppression d’une clé</h1>
+    <p>Gemini : aucune clé. Anthropic : confirmation de suppression (feuille attachée à la fenêtre Réglages).</p>
+  </div>
+
+  <div class="settings" role="group" aria-label="Fenêtre Réglages" style="position:relative">
+    <div class="settings-bar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tabs" role="tablist" aria-label="Réglages">
+        <button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button>
+      </div>
+      <span></span>
+    </div>
+    <div class="settings-body" aria-hidden="true">
+      <p class="lead">Les clés d’API sont enregistrées dans le Trousseau de ce Mac. Luina Harness ne les affiche jamais en entier et ne les envoie qu’au fournisseur concerné.</p>
+      <section class="provider">
+        <header><span class="logo">A</span><h2>Anthropic (Claude)</h2><span class="badge badge-ok"><i class="glyph" style="width:auto">✓</i>Valide</span></header>
+        <div class="row"><span class="row-label">Clé d’API</span><span class="value">••••••••••••••••a9Qx</span></div>
+        <div class="row stack"><div class="actions"><button class="btn" type="button" tabindex="-1">Tester la connexion</button><button class="btn" type="button" tabindex="-1">Modifier la clé…</button><button class="btn btn-danger" type="button" tabindex="-1">Supprimer la clé…</button></div></div>
+      </section>
+      <section class="provider">
+        <header><span class="logo">G</span><h2>Google Gemini</h2><span class="badge">Non configurée</span></header>
+        <div class="row stack">
+          <p>Aucune clé enregistrée. Ajoutez une clé d’API Gemini pour utiliser les modèles Gemini dans le Chat.</p>
+          <div class="actions"><button class="btn btn-primary" type="button" tabindex="-1">Ajouter une clé…</button></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="scrim" style="padding-top:5.5rem">
+      <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dk-t" aria-describedby="dk-d">
+        <h2 id="dk-t">Supprimer la clé d’API Anthropic ?</h2>
+        <p id="dk-d">La clé se terminant par a9Qx sera retirée du Trousseau de ce Mac. Vos conversations sont conservées, mais les modèles Claude ne répondront plus tant qu’une nouvelle clé n’est pas ajoutée.</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button" style="font-weight:600">Supprimer la clé</button>
+          <button class="btn is-focus" type="button">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Non configurée : badge texte « Non configurée » (gris, sans icône d’alerte : ce n’est pas une erreur). Bouton « Ajouter une clé… » mène au formulaire de l’écran 11.</li>
+      <li>Alerte de suppression : <code>alertdialog</code>, focus initial sur Annuler, Échap annule. Rappelle les 4 derniers caractères pour identifier la clé sans l’exposer.</li>
+      <li>Après suppression : le bloc passe à « Non configurée », le focus va sur « Ajouter une clé… », annonce « Clé Anthropic supprimée ». Dans le Chat, les conversations utilisant Claude affichent l’erreur « Clé d’API manquante » avec action « Ouvrir Comptes IA ».</li>
+      <li>La suppression retire la clé du Trousseau ; l’app ne conserve aucune copie.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

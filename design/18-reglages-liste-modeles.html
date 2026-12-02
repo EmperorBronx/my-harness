@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Réglages : liste des modèles par fournisseur</title>
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage wide">
+  <div class="stage-head" style="max-width:1320px">
+    <h1>18 - Réglages &gt; Comptes IA : liste des modèles, ajout, modification, masquage, suppression</h1>
+    <p>Section « Modèles » dépliée dans chaque bloc fournisseur. Les modèles récupérés auprès du fournisseur peuvent être masqués ; seuls les modèles ajoutés manuellement peuvent être modifiés et supprimés. Identifiants : exemples fictifs.</p>
+  </div>
+
+  <div class="duo">
+
+    <figure class="fig">
+      <figcaption><strong>A. Liste dépliée avec menu d’actions ouvert</strong> sur un modèle ajouté manuellement (Anthropic, liste à jour).</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, liste dépliée">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body" style="padding-bottom:5.5rem">
+          <section class="provider" aria-labelledby="a-t">
+            <header><span class="logo" aria-hidden="true">A</span><h2 id="a-t">Anthropic (Claude)</h2><span class="badge badge-ok"><i class="glyph" aria-hidden="true" style="width:auto">✓</i>Valide</span></header>
+            <div class="row"><span class="row-label">Clé d’API</span><span class="value" role="text" aria-label="Clé d’API enregistrée, se terminant par a, 9, Q, x">••••••••••••••••a9Qx</span></div>
+            <div class="models">
+              <div class="models-head">
+                <div class="grow">
+                  <button class="disclosure" type="button" aria-expanded="true" aria-controls="a-list"><span class="chev" aria-hidden="true">▾</span>Modèles</button>
+                  <p class="meta">4 modèles dont 1 ajouté manuellement, 1 masqué. Liste actualisée aujourd’hui à 10:41.</p>
+                </div>
+                <div class="btns"><button class="btn" type="button">Actualiser la liste</button><button class="btn" type="button">Ajouter un modèle…</button></div>
+              </div>
+              <ul class="model-list" id="a-list" aria-label="Modèles Anthropic">
+                <li class="model-item">
+                  <div class="model-id"><span class="model-name">Claude Sonnet</span><span class="model-sub">claude-exemple-sonnet</span></div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher dans le sélecteur, Claude Sonnet"></button><span class="ctl-spacer"></span></div>
+                </li>
+                <li class="model-item">
+                  <div class="model-id"><span class="model-name">Claude Opus</span><span class="model-sub">claude-exemple-opus</span></div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher dans le sélecteur, Claude Opus"></button><span class="ctl-spacer"></span></div>
+                </li>
+                <li class="model-item is-focus">
+                  <div class="model-id">
+                    <span class="model-name">Claude préversion</span><span class="model-sub">claude-exemple-preview</span>
+                    <span class="model-tags"><span class="tag tag-manual"><i class="glyph" aria-hidden="true">✎</i>Ajouté manuellement</span></span>
+                  </div>
+                  <div class="model-ctl">
+                    <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher dans le sélecteur, Claude préversion"></button>
+                    <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-expanded="true" aria-label="Actions pour Claude préversion"><span class="glyph" aria-hidden="true">⋯</span></button>
+                  </div>
+                  <ul class="menu pop" role="menu" aria-label="Actions pour Claude préversion">
+                    <li role="menuitem" class="hl">Modifier le modèle…<kbd>↩</kbd></li>
+                    <li role="menuitem">Copier l’identifiant<kbd></kbd></li>
+                    <li role="separator" style="padding:0;margin:4px 0;border-top:1px solid var(--sep);border-radius:0"></li>
+                    <li role="menuitem" class="danger">Supprimer le modèle…<kbd>⌘⌫</kbd></li>
+                  </ul>
+                </li>
+                <li class="model-item is-hidden">
+                  <div class="model-id">
+                    <span class="model-name">Claude Opus (ancienne version)</span><span class="model-sub">claude-exemple-opus-ancien</span>
+                    <span class="model-tags"><span class="tag"><i class="glyph" aria-hidden="true">⊘</i>Masqué</span></span>
+                  </div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Afficher dans le sélecteur, Claude Opus (ancienne version)"></button><span class="ctl-spacer"></span></div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>B. Liste non actualisée et modèle rejeté.</strong> OpenAI hors ligne (dernière liste conservée) ; Gemini avec clé refusée.</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, listes dégradées">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body">
+          <section class="provider" aria-labelledby="b-t1">
+            <header><span class="logo" aria-hidden="true">O</span><h2 id="b-t1">OpenAI</h2><span class="badge badge-ok"><i class="glyph" aria-hidden="true" style="width:auto">✓</i>Valide</span></header>
+            <div class="models" style="border-top:0">
+              <div class="models-head">
+                <div class="grow">
+                  <button class="disclosure" type="button" aria-expanded="true"><span class="chev" aria-hidden="true">▾</span>Modèles</button>
+                  <p class="meta is-warn">Liste non actualisée depuis le 28 nov. : pas de connexion Internet. Dernière liste connue affichée.</p>
+                </div>
+                <div class="btns"><button class="btn" type="button">Actualiser la liste</button><button class="btn" type="button">Ajouter un modèle…</button></div>
+              </div>
+              <ul class="model-list" aria-label="Modèles OpenAI">
+                <li class="model-item">
+                  <div class="model-id"><span class="model-name">gpt-exemple-1</span></div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher dans le sélecteur, gpt-exemple-1"></button><span class="ctl-spacer"></span></div>
+                </li>
+                <li class="model-item">
+                  <div class="model-id"><span class="model-name">gpt-exemple-mini</span></div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher dans le sélecteur, gpt-exemple-mini"></button><span class="ctl-spacer"></span></div>
+                </li>
+                <li class="model-item">
+                  <div class="model-id">
+                    <span class="model-name">Mon modèle affiné</span><span class="model-sub">ft-exemple-perso</span>
+                    <span class="model-tags">
+                      <span class="tag tag-manual"><i class="glyph" aria-hidden="true">✎</i>Ajouté manuellement</span>
+                      <span class="tag tag-warn"><i class="glyph" aria-hidden="true">⚠</i>Rejeté par OpenAI au dernier envoi</span>
+                    </span>
+                  </div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher dans le sélecteur, Mon modèle affiné"></button><button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour Mon modèle affiné"><span class="glyph" aria-hidden="true">⋯</span></button></div>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="provider" aria-labelledby="b-t2">
+            <header><span class="logo" aria-hidden="true">G</span><h2 id="b-t2">Google Gemini</h2><span class="badge badge-err"><i class="glyph" aria-hidden="true" style="width:auto">⚠</i>Invalide</span></header>
+            <div class="models" style="border-top:0">
+              <div class="models-head">
+                <div class="grow">
+                  <button class="disclosure" type="button" aria-expanded="true"><span class="chev" aria-hidden="true">▾</span>Modèles</button>
+                  <p class="meta is-err">Liste indisponible : clé refusée par Google. Corrigez la clé pour actualiser la liste.</p>
+                </div>
+                <div class="btns"><button class="btn" type="button" aria-disabled="true" disabled>Actualiser la liste</button><button class="btn" type="button">Ajouter un modèle…</button></div>
+              </div>
+              <ul class="model-list" aria-label="Modèles Google Gemini">
+                <li class="model-item">
+                  <div class="model-id"><span class="model-name">Gemini Pro</span><span class="model-sub">gemini-exemple-pro</span></div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher dans le sélecteur, Gemini Pro"></button><span class="ctl-spacer"></span></div>
+                </li>
+                <li class="model-item">
+                  <div class="model-id"><span class="model-name">Gemini Flash</span><span class="model-sub">gemini-exemple-flash</span></div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher dans le sélecteur, Gemini Flash"></button><span class="ctl-spacer"></span></div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>C. Suppression d’un modèle ajouté manuellement.</strong> Fournisseur sans clé : le modèle manuel existe mais n’est pas proposé dans le Chat.</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, suppression d’un modèle" style="min-height:25rem">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body" aria-hidden="true">
+          <section class="provider">
+            <header><span class="logo">G</span><h2>Google Gemini</h2><span class="badge">Non configurée</span></header>
+            <div class="row stack"><p>Aucune clé enregistrée.</p><div class="actions"><button class="btn btn-primary" type="button" tabindex="-1">Ajouter une clé…</button></div></div>
+            <div class="models">
+              <div class="models-head"><div class="grow"><button class="disclosure" type="button" tabindex="-1"><span class="chev">▾</span>Modèles</button><p class="meta">Aucune liste : ajoutez une clé pour récupérer les modèles de Gemini.</p></div><div class="btns"><button class="btn" type="button" tabindex="-1">Ajouter un modèle…</button></div></div>
+              <ul class="model-list">
+                <li class="model-item">
+                  <div class="model-id"><span class="model-name">Gemini test</span><span class="model-sub">gemini-exemple-test</span><span class="model-tags"><span class="tag tag-manual">Ajouté manuellement</span><span class="tag">Non proposé dans le Chat : aucune clé</span></span></div>
+                  <div class="model-ctl"><button class="switch" type="button" role="switch" aria-checked="true" tabindex="-1"></button><button class="btn btn-icon" type="button" tabindex="-1"><span class="glyph">⋯</span></button></div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+        <div class="scrim" style="padding-top:8rem">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="c-dt" aria-describedby="c-dd">
+            <h2 id="c-dt">Supprimer le modèle « Gemini test » ?</h2>
+            <p id="c-dd">Le modèle gemini-exemple-test sera retiré de la liste et du sélecteur. Vos conversations sont conservées ; pour celles qui l’utilisent, vous pourrez choisir un autre modèle.</p>
+            <div class="actions">
+              <button class="btn btn-danger" type="button" style="font-weight:600">Supprimer le modèle</button>
+              <button class="btn is-focus" type="button">Annuler</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+  </div>
+
+  <div class="notes" style="max-width:1320px">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li><strong>Une ligne = un modèle.</strong> Contenu : nom d’affichage (ou identifiant s’il n’y a pas de nom), identifiant en police à chasse fixe quand il diffère du nom, étiquettes texte + icône (« Ajouté manuellement », « Masqué », « Rejeté par {fournisseur} au dernier envoi », « Non proposé dans le Chat : aucune clé »). Aucune information portée par la couleur seule.</li>
+      <li><strong>Masquer = interrupteur « Afficher dans le sélecteur »</strong> (rôle interrupteur, valeur activé/désactivé), disponible pour tous les modèles. Immédiat, réversible, sans confirmation. Annonce « Modèle Claude Opus (ancienne version) masqué » / « affiché ».</li>
+      <li><strong>Menu « … »</strong> (« Actions pour {modèle} ») uniquement sur les modèles ajoutés manuellement : Modifier le modèle… (↩), Copier l’identifiant, Supprimer le modèle… (⌘⌫, alerte de confirmation, défaut Annuler). Les modèles récupérés n’ont ni modification ni suppression (la liste vient du fournisseur) : l’espace du menu est réservé pour garder les interrupteurs alignés.</li>
+      <li><strong>Étiquette « Rejeté… au dernier envoi »</strong> : posée quand le fournisseur a répondu « modèle inconnu » (écran 21), retirée au premier envoi réussi ou à la modification de l’identifiant. Elle n’empêche rien.</li>
+      <li><strong>Liste de modèles longue</strong> (plus de 8 lignes) : un champ « Filtrer les modèles » apparaît sous l’en-tête de section ; le compteur annonce « 3 modèles sur 14 ». Le bloc ne défile pas séparément : c’est la fenêtre qui défile.</li>
+      <li><strong>Actualiser la liste</strong> : spinner dans le bouton (anneau fixe en Reduce Motion), nom « Actualiser la liste, OpenAI ». Échec : la dernière liste connue reste affichée avec la date et la cause (hors ligne, clé refusée). Les modèles ajoutés manuellement ne sont jamais perdus par une actualisation.</li>
+      <li><strong>Suppression de la clé du fournisseur</strong> (écran 12) : la liste récupérée est vidée, les modèles manuels sont conservés mais portent « Non proposé dans le Chat : aucune clé ».</li>
+      <li><strong>Focus</strong> : après suppression d’un modèle, le focus va sur la ligne suivante (ou précédente, ou sur « Ajouter un modèle… » si la liste devient vide) ; après la feuille d’édition, retour sur la ligne modifiée.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

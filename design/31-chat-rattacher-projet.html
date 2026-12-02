@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : rattacher ou détacher une conversation d’un projet</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>31 - Chat : rattacher / détacher une conversation d’un projet</h1>
+    <p>Deux accès équivalents : menu contextuel de la ligne (Rattacher à un projet) et ligne « Projet » de l’inspecteur. Une conversation appartient à zéro ou un projet. Le rattachement ne change rien à ce qui est envoyé au modèle.</p>
+  </div>
+
+  <div class="window has-inspector" role="group" aria-label="Fenêtre Luina Harness, Chat, menu contextuel de rattachement">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head"><h2 id="h-list">Conversations</h2><button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="conv-list" aria-label="Liste des conversations">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Plan de migration SwiftData</span><time datetime="2026-11-30T10:42">10:42</time><span class="conv-snippet">Je commence par lister les modèles existants, puis…</span><span class="conv-model" style="flex-wrap:wrap"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet<span class="ptag ptag-proj"><i class="glyph" aria-hidden="true">▤</i><span class="t truncate">atelier-web</span></span></span></button></li>
+          <li><button class="conv" type="button" style="background:var(--bg-hover)"><span class="conv-title truncate">Idées pour le second cerveau</span><time datetime="2026-11-29">Hier</time><span class="conv-snippet">Trois pistes : liens bidirectionnels, revue hebdomadaire et…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Pro</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Adapter une recette sans gluten</span><time datetime="2026-11-18">18 nov.</time><span class="conv-snippet">Remplacez la farine de blé par un mélange de…</span><span class="conv-model" style="flex-wrap:wrap"><i class="glyph" aria-hidden="true">◆</i>Gemini Flash<span class="ptag ptag-warn"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><span class="t truncate">carnet-recettes</span></span></span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Brouillon de réponse au client</span><time datetime="2026-11-20">20 nov.</time><span class="conv-snippet">Bonjour, merci pour votre retour. Voici une proposition…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Flash</span></button></li>
+        </ul>
+        <p class="list-foot">4 conversations</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv">
+        <div class="pane-head conv-head">
+          <h1 id="h-conv" class="truncate">Plan de migration SwiftData</h1>
+          <button class="btn model-btn" type="button" aria-haspopup="menu" aria-label="Modèle : Claude Sonnet. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Masquer l’inspecteur" aria-pressed="true"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+        <div class="transcript" role="log" aria-label="Messages de la conversation" aria-live="off"><div class="thread">
+          <article class="msg-user" aria-label="Vous, 10:40"><p>Propose-moi un plan de migration de mon stockage Core Data vers SwiftData.</p></article>
+          <article class="msg-ai" aria-label="Claude Sonnet, 10:42"><div class="who"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</div><p>Voici un plan en trois temps : inventaire, double lecture, puis bascule par lots.</p></article>
+        </div></div>
+      </section>
+
+      <aside class="inspector" aria-labelledby="h-insp">
+        <h2 id="h-insp">Inspecteur</h2>
+        <dl>
+          <dt>Fournisseur</dt><dd>Anthropic</dd>
+          <dt>Modèle</dt><dd>Claude Sonnet</dd>
+          <dt>Créée</dt><dd>30 nov. 2026, 10:40</dd>
+          <dt>Messages</dt><dd>2</dd>
+        </dl>
+        <div class="insp-proj" role="group" aria-label="Projet">
+          <span class="lbl" id="lbl-proj">Projet</span>
+          <button class="btn" type="button" aria-haspopup="menu" aria-labelledby="lbl-proj val-proj"><span id="val-proj" class="truncate">atelier-web</span><span aria-hidden="true">⌄</span></button>
+        </div>
+        <button class="btn btn-danger" type="button" style="width:100%"><span class="glyph" aria-hidden="true">⌫</span>Supprimer la conversation…</button>
+      </aside>
+    </div>
+
+    <!-- Menu contextuel de la ligne 2, puis sous-menu -->
+    <div class="menu pop abs" role="menu" aria-label="Actions pour Idées pour le second cerveau" style="left:330px;top:206px;min-width:15rem">
+      <ul>
+        <li role="menuitem" class="hl"><span>Rattacher à un projet</span><kbd>▸</kbd></li>
+        <li role="menuitem" class="off" aria-disabled="true"><span>Détacher du projet</span><kbd></kbd></li>
+        <li role="separator"><hr></li>
+        <li role="menuitem" class="danger"><span>Supprimer…</span><kbd>⌘⌫</kbd></li>
+      </ul>
+    </div>
+    <div class="menu pop abs" role="menu" aria-label="Rattacher à un projet" style="left:590px;top:206px;min-width:16rem">
+      <ul>
+        <li role="menuitem" class="chk"><span class="ck" aria-hidden="true"></span><span>atelier-web</span></li>
+        <li role="menuitem" class="chk"><span class="ck" aria-hidden="true"></span><span>api-facturation</span></li>
+        <li role="menuitem" class="chk"><span class="ck" aria-hidden="true"></span><span>carnet-recettes</span><kbd>⚠ introuvable</kbd></li>
+        <li role="menuitem" class="chk"><span class="ck" aria-hidden="true"></span><span>scripts-maison</span></li>
+        <li role="separator"><hr></li>
+        <li role="menuitem"><span>Choisir un autre projet…</span><kbd></kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>États de la ligne « Projet » de l’inspecteur et de l’indicateur dans la liste</h2>
+    <p>L’indicateur de la liste est une pastille texte + icône (jamais la couleur seule). Dans la liste réduite à 56 pt, aucun indicateur n’est ajouté : le projet est lu dans le nom accessible de la pastille et l’infobulle.</p></div>
+
+  <div class="pgrid three">
+    <figure class="pcell"><figcaption><strong>A - Sans projet</strong></figcaption>
+      <div class="insp-box"><h2>Inspecteur</h2><dl><dt>Fournisseur</dt><dd>Google</dd><dt>Modèle</dt><dd>Gemini Pro</dd></dl>
+        <div class="insp-proj" role="group" aria-label="Projet"><span class="lbl" id="a-l">Projet</span><button class="btn" type="button" aria-haspopup="menu" aria-labelledby="a-l a-v"><span id="a-v">Aucun</span><span aria-hidden="true">⌄</span></button></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>B - Menu « Projet » de l’inspecteur</strong> (projet courant coché)</figcaption>
+      <div class="pstatic"><div class="menu" role="menu" aria-label="Projet de la conversation"><ul>
+        <li role="menuitem" class="chk"><span class="ck" aria-hidden="true">✓</span><span>atelier-web</span></li>
+        <li role="menuitem" class="chk"><span class="ck" aria-hidden="true"></span><span>api-facturation</span></li>
+        <li role="menuitem" class="chk"><span class="ck" aria-hidden="true"></span><span>scripts-maison</span></li>
+        <li role="separator"><hr></li>
+        <li role="menuitem"><span>Choisir un autre projet…</span><kbd></kbd></li>
+        <li role="menuitem"><span>Détacher du projet</span><kbd></kbd></li></ul></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Dossier du projet introuvable</strong></figcaption>
+      <div class="insp-box"><h2>Inspecteur</h2><dl><dt>Fournisseur</dt><dd>Google</dd><dt>Modèle</dt><dd>Gemini Flash</dd></dl>
+        <div class="insp-proj" role="group" aria-label="Projet"><span class="lbl" id="c-l">Projet</span><button class="btn" type="button" aria-haspopup="menu" aria-labelledby="c-l c-v"><span id="c-v">carnet-recettes</span><span aria-hidden="true">⌄</span></button>
+          <p class="insp-note" role="note"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><span>Dossier du projet introuvable. La conversation reste utilisable.</span></p>
+          <button class="btn btn-link" type="button" style="justify-content:flex-start">Ouvrir le projet</button></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Projet retiré pendant que la conversation est ouverte</strong> (message ponctuel, non conservé ; au relancement : état A)</figcaption>
+      <div class="insp-box"><h2>Inspecteur</h2><dl><dt>Fournisseur</dt><dd>Anthropic</dd><dt>Modèle</dt><dd>Claude Sonnet</dd></dl>
+        <div class="insp-proj" role="group" aria-label="Projet"><span class="lbl" id="d-l">Projet</span><button class="btn" type="button" aria-haspopup="menu" aria-labelledby="d-l d-v"><span id="d-v">Aucun</span><span aria-hidden="true">⌄</span></button>
+          <p class="insp-note" role="status"><i class="glyph" aria-hidden="true">ⓘ</i><span>Le projet « atelier-web » a été retiré de Luina Harness. Cette conversation est conservée, sans projet.</span></p>
+          <button class="btn btn-link" type="button" style="justify-content:flex-start">Rattacher à un projet…</button></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Sélecteur « Choisir un autre projet… »</strong> (feuille avec recherche, utile à 500 projets)</figcaption>
+      <div class="pstatic"><div class="sheet" role="dialog" aria-label="Choisir un projet" style="gap:var(--s-3)">
+        <h2>Rattacher à un projet</h2>
+        <div class="field"><i class="glyph" aria-hidden="true">⌕</i><input type="search" placeholder="Rechercher un projet" aria-label="Rechercher un projet" value="fact"></div>
+        <ul class="pconvs" style="padding:0" aria-label="Projets">
+          <li><button class="proj" type="button" aria-current="true" style="background:var(--bg-sel)"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span></button></li></ul>
+        <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="button">Rattacher</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>F - Liste réduite</strong> : nom accessible et infobulle « {Titre}, projet {Nom} »</figcaption>
+      <div class="pstatic" style="display:flex;justify-content:center;gap:var(--s-5)">
+        <div class="list-pane is-rail" style="width:var(--rail-w);border-radius:var(--r-card)">
+          <div class="rail-head"><button class="btn btn-icon rail-btn" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button></div>
+          <ul class="rail-list" aria-label="Liste des conversations">
+            <li class="rail-item"><button class="chip is-hover" type="button" aria-label="Plan de migration SwiftData, projet atelier-web, Claude Sonnet, 10:42"><span aria-hidden="true">P</span></button>
+              <div class="tip" role="tooltip" aria-hidden="true">Plan de migration SwiftData<br><span style="font-weight:400">Projet : atelier-web</span></div></li>
+          </ul></div>
+        <span style="width:12rem"></span></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Ligne de conversation : « {Titre}, {modèle}, {date}, projet {Nom}. {aperçu} » (segment « projet » omis si aucun ; « projet {Nom}, dossier introuvable » si besoin). Rotor Actions : « Rattacher à un projet… », « Détacher du projet », « Supprimer ».</li>
+      <li>Menu contextuel : sous-menu limité aux 8 projets les plus récemment utilisés + « Choisir un autre projet… » (feuille de recherche, liste paresseuse). « Détacher du projet » est grisé si aucun projet. Chaque action est atteignable par le menu Conversation (« Rattacher à un projet », « Détacher du projet »), sans raccourci (voir addendum).</li>
+      <li>Inspecteur : bouton menu nommé « Projet : atelier-web. Changer de projet » (ou « Projet : aucun. Rattacher à un projet »). Annonces : « Conversation rattachée au projet atelier-web », « Conversation détachée du projet », « Projet atelier-web retiré, conversation conservée ».</li>
+      <li>Une conversation appartient à 0 ou 1 projet : rattacher à un autre projet remplace le premier, sans confirmation (réversible en un geste).</li>
+      <li>Cas « le projet n’existe plus » : le cœur détache les conversations à la suppression du projet (H5). Si, malgré tout, une référence orpheline est lue, elle est traitée comme « aucun projet » (état A), sans erreur visible.</li>
+      <li>Indicateur dans la liste : pastille texte + icône ▤ ; troncature du nom à 1 ligne avec <code>max-width:100%</code> ; avertissement ⚠ à la place de ▤ si le dossier est introuvable. Verre : aucun (contenu).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

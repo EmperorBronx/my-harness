@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Projets : état vide (aucun projet)</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>23 - Projets : état vide (aucun projet)</h1>
+    <p>Section Projets (⌘4). Même structure que le Chat : liste à gauche, détail à droite. Aucune dépendance au réseau pour s’afficher. Le menu « + » de la liste est montré ouvert dans la variante du bas.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Projets, aucun projet">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Projets</h2>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Ajouter un projet" title="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field is-disabled"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les projets</span><input type="search" placeholder="Rechercher" disabled></label>
+        </div>
+        <div class="proj-list" role="group" aria-label="Liste des projets">
+          <p class="list-empty">Aucun projet</p>
+        </div>
+        <p class="list-foot">0 projet</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head"><h1 id="h-detail">Projets</h1></div>
+        <div class="empty">
+          <i class="big" aria-hidden="true" style="font-style:normal">▤</i>
+          <h2>Aucun projet pour l’instant</h2>
+          <p>Un projet est un dépôt GitHub copié dans un dossier de ce Mac. Clonez un dépôt, ou ajoutez un dossier déjà présent, puis rattachez-y vos conversations.</p>
+          <div class="pactions" style="justify-content:center;margin-top:var(--s-2)">
+            <button class="btn btn-primary" type="button">Cloner un dépôt…</button>
+            <button class="btn" type="button">Ajouter un dossier existant…</button>
+          </div>
+          <p class="help">⇧⌘O pour cloner, ⌘O pour ajouter un dossier. Les dépôts privés demandent un compte GitHub : <button class="btn btn-link" type="button">Ouvrir Réglages &gt; GitHub</button></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pgrid">
+    <figure class="pcell">
+      <figcaption><strong>Variante : menu « + » ouvert</strong> (menu natif, verre système)</figcaption>
+      <div class="pstatic">
+        <div class="menu" role="menu" aria-label="Ajouter un projet" style="max-width:20rem">
+          <ul>
+            <li role="menuitem" class="hl"><span>Cloner un dépôt…</span><kbd>⇧⌘O</kbd></li>
+            <li role="menuitem"><span>Ajouter un dossier existant…</span><kbd>⌘O</kbd></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+    <figure class="pcell">
+      <figcaption><strong>Variante : liste réduite à 56 pt, 0 projet</strong> (bande : Ajouter + Rechercher désactivé)</figcaption>
+      <div class="pstatic" style="display:flex;justify-content:center">
+        <div class="list-pane is-rail" style="width:var(--rail-w);border-radius:var(--r-card);min-height:12rem">
+          <div class="rail-head"><button class="btn btn-icon rail-btn" type="button" aria-haspopup="menu" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+          <button class="btn btn-icon rail-btn" type="button" aria-label="Rechercher dans les projets" aria-disabled="true" disabled><span class="glyph" aria-hidden="true">⌕</span></button>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Le pill « Bientôt » disparaît de l’élément Projets de la barre latérale ; son nom accessible devient « Projets ». Mails et Notes gardent « bientôt disponible ».</li>
+      <li>Titre de zone (<code>h1</code> « Projets ») : le focus s’y place après ⌘4. Le bouton principal est « Cloner un dépôt… » (⇧⌘O) ; le second, « Ajouter un dossier existant… » (⌘O), ouvre directement le sélecteur de dossier système. « + » = menu avec les deux mêmes entrées.</li>
+      <li>Champ de recherche désactivé tant qu’il n’y a aucun projet (nom accessible « Rechercher dans les projets, indisponible : aucun projet »). Pied de liste : « 0 projet » (pluriel géré par le catalogue de chaînes).</li>
+      <li>Aucun élément n’attend le réseau : la liste vient du stockage local. Le lien « Ouvrir Réglages &gt; GitHub » n’apparaît que si aucun compte GitHub n’est configuré (état calculé par le cœur).</li>
+      <li>Rien ne parle d’agents, de commits ou de contexte envoyé à un modèle.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

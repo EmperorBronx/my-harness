@@ -1,0 +1,39 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "Cette adresse contient des identifiants. Retirez-les : le jeton GitHub se configure dans les Réglages.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This address contains credentials. Remove them: the GitHub token is set in Settings."
+          }
+        }
+      }
+    },
+    "Cette adresse de dépôt n’est pas valide. Exemple : https://github.com/propriétaire/dépôt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This repository address is not valid. Example: https://github.com/owner/repository"
+          }
+        }
+      }
+    },
+    "Cette adresse ne ressemble pas à un dépôt GitHub. Exemple : https://github.com/propriétaire/dépôt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This address doesn't look like a GitHub repository. Example: https://github.com/owner/repository"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

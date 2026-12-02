@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Coeur chaud de l'orbite</title>
+<defs>
+<radialGradient id="base" gradientUnits="userSpaceOnUse" cx="492" cy="528" r="332"><stop offset="0" stop-color="#6b4132"/><stop offset="0.28" stop-color="#57362e"/><stop offset="0.55" stop-color="#432b2d"/><stop offset="0.8" stop-color="#34232a"/><stop offset="1" stop-color="#2c1e28"/></radialGradient>
+<radialGradient id="halo1" gradientUnits="userSpaceOnUse" cx="441" cy="520" r="175"><stop offset="0" stop-color="#a2642a" stop-opacity="0.3"/><stop offset="0.35" stop-color="#935a2b" stop-opacity="0.2"/><stop offset="0.7" stop-color="#80502e" stop-opacity="0.07"/><stop offset="1" stop-color="#80502e" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo2" gradientUnits="userSpaceOnUse" cx="525" cy="655" r="185"><stop offset="0" stop-color="#9a5f29" stop-opacity="0.18"/><stop offset="0.4" stop-color="#86522a" stop-opacity="0.09"/><stop offset="1" stop-color="#70452c" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="512" cy="512" r="304" fill="url(#base)"/>
+<circle cx="512" cy="512" r="304" fill="url(#halo1)"/>
+<circle cx="512" cy="512" r="304" fill="url(#halo2)"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="90" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="83" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="76" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="70" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="64" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="58" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="53" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="48" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="43" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="38" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="34" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="30" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="26" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="23" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="20" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="17" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="14" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="12" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="10" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="8" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="6" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="none" stroke="#c98532" stroke-opacity="0.02" stroke-width="4" stroke-linejoin="round" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+</svg>

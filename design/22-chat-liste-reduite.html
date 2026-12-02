@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : liste des conversations réduite (bande de 56 pt)</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+<style>
+/* Écran 22 : styles propres à la bande réduite. Uniquement des jetons de hub.css (rem), donc
+   la pastille, la bande et l'infobulle suivent le texte agrandi (?scale=1.5). À promouvoir dans hub.css à l'intégration. */
+:root { --chip: var(--s-8); --rail-w: calc(var(--chip) + 2 * var(--s-3)); } /* 32 pt ; bande = 56 pt au corps de 13 px */
+.window.is-rail { --list-w: var(--rail-w); }
+
+/* Transition de largeur de la liste : 200 ms, instantanée en Reduce Motion (voir bas de page). */
+.window.is-rail .main { transition: grid-template-columns 200ms ease-out; }
+
+/* Bande = couche de contenu : fond bg-list, jamais de verre. */
+.list-pane.is-rail { position: relative; z-index: 3; align-items: center; gap: var(--s-2); padding: 0 var(--s-3) var(--s-3); }
+.rail-inset { height: 52px; flex: none; }
+.rail-head { display: flex; align-items: center; min-height: 52px; flex: none; }
+.rail-sep { width: var(--chip); border: 0; border-top: 1px solid var(--sep); margin: var(--s-1) 0; flex: none; }
+/* En réel : overflow-y:auto sur .rail-list (500 conversations). Omis ici pour que l'infobulle de la maquette ne soit pas rognée (l'infobulle système ne l'est pas). */
+.rail-list { display: grid; gap: var(--s-2); justify-items: center; align-content: start; flex: 1; min-height: 0; width: 100%; }
+.rail-item { position: relative; }
+
+.btn.btn-icon.rail-btn { width: var(--chip); height: var(--chip); min-height: var(--chip); }
+.rail-btn .glyph { font-size: var(--t-title3); }
+
+/* Pastille : repos / survol / sélectionnée (fond + contour) / focus */
+.chip { position: relative; display: grid; place-items: center; width: var(--chip); height: var(--chip); padding: 0; border-radius: 50%; border: 1px solid var(--border-field); background-color: var(--bg-field); color: var(--fg); font-size: var(--t-body); font-weight: 600; line-height: 1; }
+.chip:hover, .chip.is-hover { background-image: linear-gradient(var(--bg-hover), var(--bg-hover)); }
+.chip[aria-current="true"], .chip.is-sel { background-image: linear-gradient(var(--bg-sel), var(--bg-sel)); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Indicateurs : point animé (génération) ou triangle (erreur). Formes différentes, jamais la couleur seule. */
+.chip-ind { position: absolute; right: calc(-1 * var(--s-1)); bottom: calc(-1 * var(--s-1)); display: grid; place-items: center; border-radius: 50%; background: var(--bg-list); box-shadow: 0 0 0 2px var(--bg-list); pointer-events: none; }
+.chip-gen { width: var(--s-3); height: var(--s-3); background: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+.chip-err { width: var(--s-4); height: var(--s-4); color: var(--err); font-size: var(--t-callout); font-weight: 700; line-height: 1; }
+.chip-gen.is-static { animation: none; }
+
+/* Infobulle : verre (couche fonctionnelle), texte en couleur primaire. Visible au survol ET au focus clavier. */
+.tip { position: absolute; left: calc(100% + var(--s-3) + var(--s-2)); top: 50%; transform: translateY(-50%); z-index: 6; width: max-content; max-width: 20rem; padding: var(--s-2) var(--s-3); border-radius: var(--r-control); background: var(--bg-glass); backdrop-filter: blur(20px) saturate(1.5); box-shadow: var(--shadow-float); color: var(--fg); font-size: var(--t-callout); font-weight: 600; white-space: normal; pointer-events: none; }
+
+/* Inspecteur en superposition (< 1100 pt) : couche de contenu, sans verre, sous la barre d'en-tête pour garder les boutons accessibles */
+.insp-overlay { position: absolute; top: 52px; right: 0; bottom: 0; width: 280px; z-index: 2; box-shadow: var(--shadow-float); }
+.insp-overlay h2 { min-height: var(--s-8); }
+.traffic.traffic-float { position: absolute; top: 0; left: 0; z-index: 4; }
+
+/* Mise en page de la maquette */
+.variant-head { max-width: 1280px; margin: var(--s-8) auto var(--s-3); }
+.variant-head h2 { font-size: var(--t-title3); }
+.variant-head p { color: var(--fg-2); font-size: var(--t-callout); }
+.sheets { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.sheet { background: var(--bg-list); color: var(--fg); border-radius: var(--r-card); padding: var(--s-4); box-shadow: var(--shadow-float); }
+.sheet h3 { font-size: var(--t-body); margin: 0 0 var(--s-3); }
+.states { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5) var(--s-3); }
+.state { margin: 0; display: grid; justify-items: center; align-content: start; gap: var(--s-2); text-align: center; font-size: var(--t-callout); }
+.state figcaption small { display: block; color: var(--fg-2); font-size: var(--t-caption); }
+.state .chip-zone { min-height: calc(var(--chip) + var(--s-3)); display: grid; place-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .window.is-rail .main { transition: none; }
+  .chip-gen { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tip { background: var(--bg-content); backdrop-filter: none; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>22 - Chat : liste des conversations réduite (bande de 56 pt)</h1>
+    <p>Fenêtre 1280 x 800, barre latérale visible, liste réduite par le bouton d’en-tête ou ⌥⌘L, inspecteur fermé. Variantes plus bas : états de la pastille (thèmes clair et sombre, focus clavier), liste réduite + barre latérale masquée + inspecteur ouvert à 900 pt.</p>
+    <p class="help">Thème : <a href="22-chat-liste-reduite.html?theme=light">clair</a> · <a href="22-chat-liste-reduite.html?theme=dark">sombre</a> · <a href="22-chat-liste-reduite.html">système</a> · texte agrandi : <a href="22-chat-liste-reduite.html?scale=1.5">150 %</a> (la pastille, la bande et l’infobulle suivent le texte). <a href="index.html">Index</a></p>
+  </div>
+
+  <!-- ===== A. Fenêtre 1280 x 800 : liste réduite ===== -->
+  <div class="window is-rail" role="group" aria-label="Fenêtre Luina Harness, liste des conversations réduite">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane is-rail" aria-labelledby="h-list22a">
+        <h2 id="h-list22a" class="sr-only">Conversations</h2>
+        <div class="rail-head">
+          <button class="btn btn-icon rail-btn" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation (⌘N)"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <button class="btn btn-icon rail-btn" type="button" aria-label="Rechercher dans les conversations" title="Rechercher (⌘F) : rouvre la liste"><span class="glyph" aria-hidden="true">⌕</span></button>
+        <hr class="rail-sep" aria-hidden="true">
+        <ul class="rail-list" aria-label="Liste des conversations">
+          <li class="rail-item"><button class="chip" type="button" tabindex="0" aria-current="true" aria-label="Plan de migration SwiftData, réponse en cours"><span aria-hidden="true">P</span><span class="chip-ind chip-gen" aria-hidden="true"></span></button></li>
+          <li class="rail-item"><button class="chip" type="button" tabindex="-1" aria-label="Idées pour le second cerveau, Gemini Pro, hier"><span aria-hidden="true">I</span></button></li>
+          <li class="rail-item">
+            <button class="chip is-hover" type="button" tabindex="-1" aria-label="Revue de code du parseur Markdown et de ses cas limites avec les tableaux imbriqués, Claude Opus, 24 novembre"><span aria-hidden="true">R</span></button>
+            <div class="tip" role="tooltip" aria-hidden="true">Revue de code du parseur Markdown et de ses cas limites avec les tableaux imbriqués</div>
+          </li>
+          <li class="rail-item"><button class="chip" type="button" tabindex="-1" aria-label="Brouillon de réponse au client, erreur"><span aria-hidden="true">B</span><span class="chip-ind chip-err" aria-hidden="true">⚠&#xFE0E;</span></button></li>
+        </ul>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv22a">
+        <div class="pane-head conv-head">
+          <button class="btn btn-icon rail-btn" type="button" aria-label="Développer la liste des conversations" aria-pressed="true" title="Développer la liste (⌥⌘L)"><span class="glyph" aria-hidden="true">◧</span></button>
+          <h1 id="h-conv22a" class="truncate">Plan de migration SwiftData</h1>
+          <button class="btn model-btn" type="button" aria-haspopup="menu" aria-label="Modèle : Claude Sonnet. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Afficher l’inspecteur" aria-pressed="false" title="Inspecteur (⌥⌘I)"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+
+        <div class="transcript" role="log" aria-label="Messages de la conversation" aria-live="off">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 10:40"><p>Propose-moi un plan de migration de mon stockage Core Data vers SwiftData, en gardant l’app utilisable pendant la transition.</p></article>
+            <article class="msg-ai" aria-label="Claude Sonnet, réponse en cours">
+              <div class="who"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</div>
+              <div>
+                <p>Voici un plan en trois temps pour migrer sans interrompre l’usage :</p>
+                <ul>
+                  <li><strong>Inventaire</strong> : lister les entités, relations et règles de suppression existantes.</li>
+                  <li><strong>Double lecture</strong> : lire depuis SwiftData, retomber sur Core Data si l’objet est absent.</li>
+                  <li><strong>Bascule</strong> : migrer par lots en arrière-plan puis retirer l’ancien <code>NSPersistentContainer</code><span class="caret" aria-hidden="true"></span></li>
+                </ul>
+              </div>
+              <p class="status-line"><span class="spinner" aria-hidden="true"></span>Génération en cours…</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message">
+            <label class="sr-only" for="m22a">Message</label>
+            <textarea id="m22a" rows="1" placeholder="Écrire un message à Claude Sonnet…" disabled></textarea>
+            <button class="btn-send btn-stop" type="button" aria-label="Arrêter la génération" title="Arrêter (⌘.)"><span aria-hidden="true">■</span><span>Arrêter</span></button>
+          </form>
+          <p class="hint">Entrée pour envoyer, ⇧ Entrée pour un retour à la ligne</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== B. États de la pastille, clair et sombre ===== -->
+  <div class="variant-head">
+    <h2>B - États de la pastille (32 pt), thème de la page et thème sombre forcé</h2>
+    <p>Fond de la bande = <code>bg.list</code>. Pour voir clair et sombre côte à côte quel que soit le réglage du Mac, ouvrir avec <code>?theme=light</code> : le panneau de droite reste sombre. Les pastilles de cette planche sont décoratives (non focalisables) ; la légende porte le sens.</p>
+  </div>
+  <div class="sheets">
+    <section class="sheet" aria-labelledby="h-sheet-page">
+      <h3 id="h-sheet-page">Thème de la page (clair avec ?theme=light)</h3>
+      <div class="states">
+        <figure class="state"><div class="chip-zone"><div class="chip" aria-hidden="true">I</div></div><figcaption>Repos<small>fond de champ + contour fin</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip is-hover" aria-hidden="true">I</div></div><figcaption>Survol<small>voile + infobulle du titre</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip is-sel" aria-hidden="true">I</div></div><figcaption>Sélectionnée<small>fond + contour 2 pt</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip is-focus" aria-hidden="true">I</div></div><figcaption>Focus clavier<small>anneau système 3 pt</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip" aria-hidden="true">P<span class="chip-ind chip-gen"></span></div></div><figcaption>En génération<small>point animé</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip is-sel" aria-hidden="true">P<span class="chip-ind chip-gen"></span></div></div><figcaption>Sélectionnée + génération<small>le point ne masque pas le contour</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip" aria-hidden="true">B<span class="chip-ind chip-err">⚠&#xFE0E;</span></div></div><figcaption>En erreur<small>triangle d’avertissement</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip" aria-hidden="true">P<span class="chip-ind chip-gen is-static"></span></div></div><figcaption>Reduce Motion<small>point fixe</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sheet" data-theme="dark" aria-labelledby="h-sheet-dark">
+      <h3 id="h-sheet-dark">Thème sombre (forcé)</h3>
+      <div class="states">
+        <figure class="state"><div class="chip-zone"><div class="chip" aria-hidden="true">I</div></div><figcaption>Repos<small>fond de champ + contour fin</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip is-hover" aria-hidden="true">I</div></div><figcaption>Survol<small>voile + infobulle du titre</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip is-sel" aria-hidden="true">I</div></div><figcaption>Sélectionnée<small>fond + contour 2 pt</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip is-focus" aria-hidden="true">I</div></div><figcaption>Focus clavier<small>anneau système 3 pt</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip" aria-hidden="true">P<span class="chip-ind chip-gen"></span></div></div><figcaption>En génération<small>point animé</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip is-sel" aria-hidden="true">P<span class="chip-ind chip-gen"></span></div></div><figcaption>Sélectionnée + génération<small>le point ne masque pas le contour</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip" aria-hidden="true">B<span class="chip-ind chip-err">⚠&#xFE0E;</span></div></div><figcaption>En erreur<small>triangle d’avertissement</small></figcaption></figure>
+        <figure class="state"><div class="chip-zone"><div class="chip" aria-hidden="true">P<span class="chip-ind chip-gen is-static"></span></div></div><figcaption>Reduce Motion<small>point fixe</small></figcaption></figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== C. 900 x 600 : liste réduite + barre latérale masquée + inspecteur ouvert ===== -->
+  <div class="variant-head">
+    <h2>C - Taille minimale 900 x 600 : liste réduite + barre latérale masquée (⌃⌘S) + inspecteur ouvert</h2>
+    <p>Sous 1100 pt, l’inspecteur (280) s’ouvre par-dessus la conversation ; la colonne centrale garde sa largeur (900 - 56 = 844). Les boutons d’en-tête restent visibles : l’inspecteur démarre sous la barre. Échap le ferme.</p>
+  </div>
+  <div class="window is-compact is-rail" style="grid-template-columns:1fr" role="group" aria-label="Fenêtre Luina Harness à la taille minimale, liste réduite, barre latérale masquée, inspecteur ouvert">
+    <div class="traffic traffic-float" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="main" style="grid-template-columns:var(--list-w) 1fr">
+      <section class="list-pane is-rail" aria-labelledby="h-list22c">
+        <h2 id="h-list22c" class="sr-only">Conversations</h2>
+        <div class="rail-inset" aria-hidden="true"></div>
+        <div class="rail-head" style="min-height:var(--chip)">
+          <button class="btn btn-icon rail-btn" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation (⌘N)"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <button class="btn btn-icon rail-btn" type="button" aria-label="Rechercher dans les conversations" title="Rechercher (⌘F) : rouvre la liste"><span class="glyph" aria-hidden="true">⌕</span></button>
+        <hr class="rail-sep" aria-hidden="true">
+        <ul class="rail-list" aria-label="Liste des conversations">
+          <li class="rail-item"><button class="chip" type="button" tabindex="0" aria-current="true" aria-label="Plan de migration SwiftData, réponse en cours"><span aria-hidden="true">P</span><span class="chip-ind chip-gen" aria-hidden="true"></span></button></li>
+          <li class="rail-item"><button class="chip" type="button" tabindex="-1" aria-label="Idées pour le second cerveau, Gemini Pro, hier"><span aria-hidden="true">I</span></button></li>
+          <li class="rail-item"><button class="chip" type="button" tabindex="-1" aria-label="Revue de code du parseur Markdown et de ses cas limites avec les tableaux imbriqués, Claude Opus, 24 novembre"><span aria-hidden="true">R</span></button></li>
+          <li class="rail-item"><button class="chip" type="button" tabindex="-1" aria-label="Brouillon de réponse au client, erreur"><span aria-hidden="true">B</span><span class="chip-ind chip-err" aria-hidden="true">⚠&#xFE0E;</span></button></li>
+        </ul>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv22c">
+        <div class="pane-head conv-head">
+          <button class="btn btn-icon rail-btn" type="button" aria-label="Développer la liste des conversations" aria-pressed="true" title="Développer la liste (⌥⌘L)"><span class="glyph" aria-hidden="true">◧</span></button>
+          <h1 id="h-conv22c" class="truncate">Plan de migration SwiftData</h1>
+          <button class="btn model-btn" type="button" aria-haspopup="menu" aria-label="Modèle : Claude Sonnet. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Masquer l’inspecteur" aria-pressed="true" title="Inspecteur (⌥⌘I)"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+        <div class="transcript" role="log" aria-label="Messages de la conversation" aria-live="off">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 10:40"><p>Propose-moi un plan de migration vers SwiftData.</p></article>
+            <article class="msg-ai" aria-label="Claude Sonnet, réponse en cours">
+              <div class="who"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</div>
+              <p>Voici un plan en trois temps : inventaire, double lecture, puis bascule par lots<span class="caret" aria-hidden="true"></span></p>
+              <p class="status-line"><span class="spinner" aria-hidden="true"></span>Génération en cours…</p>
+            </article>
+          </div>
+        </div>
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message">
+            <label class="sr-only" for="m22c">Message</label>
+            <textarea id="m22c" rows="1" placeholder="Écrire un message à Claude Sonnet…" disabled></textarea>
+            <button class="btn-send btn-stop" type="button" aria-label="Arrêter la génération" title="Arrêter (⌘.)"><span aria-hidden="true">■</span><span>Arrêter</span></button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <aside class="inspector insp-overlay" aria-labelledby="h-insp22c">
+      <h2 id="h-insp22c">Inspecteur</h2>
+      <dl>
+        <dt>Fournisseur</dt><dd>Anthropic</dd>
+        <dt>Modèle</dt><dd>Claude Sonnet</dd>
+        <dt>Créée</dt><dd>30 nov. 2026, 10:40</dd>
+        <dt>Messages</dt><dd>2</dd>
+      </dl>
+      <button class="btn btn-danger" type="button" style="width:100%"><span class="glyph" aria-hidden="true">⌫</span>Supprimer la conversation…</button>
+    </aside>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement (SPEC §3.1, §8)</h2>
+    <ul>
+      <li>Bouton d’en-tête : nom « Développer la liste des conversations » quand la liste est réduite (« Réduire la liste des conversations » sinon), <code>aria-pressed="true"</code> = liste réduite, indice ⌥⌘L, annonce ponctuelle « Liste réduite » / « Liste développée » (région <code>role=status</code> à créer, vide au chargement). Icône <code>sidebar.left</code> (glyphe ◧ ici).</li>
+      <li>Boutons de la bande : « Nouvelle conversation » (⌘N) et « Rechercher dans les conversations » (⌘F ; rouvre la liste et place le focus dans le champ). Icônes seules, <code>aria-label</code> + infobulle.</li>
+      <li>Pastille : « {Titre}, {modèle}, {date} » ; en génération « {Titre}, réponse en cours » ; en erreur « {Titre}, erreur ». État sélectionné = <code>aria-current="true"</code> (comme <code>.conv</code>). Initiale et indicateurs en <code>aria-hidden</code>. L’infobulle (<code>role=tooltip</code>, masquée aux lecteurs d’écran car le nom porte déjà le titre) affiche le titre complet au survol et au focus clavier.</li>
+      <li>Ordre de focus : barre latérale, Nouvelle, Rechercher, liste (un seul arrêt de tabulation, flèches haut/bas entre pastilles, Entrée ouvre sans rouvrir la liste), puis bouton de bascule de la liste, modèle, inspecteur, fil, saisie, Arrêter/Envoyer, inspecteur ouvert. Même ordre de pastilles que la liste.</li>
+      <li>Sélection : fond <code>bg.selection</code> + contour 2 pt d’accent, jamais la couleur seule. Génération : point (forme) animé ; erreur : triangle. Sous Reduce Motion le point est fixe et la transition de 200 ms devient instantanée. Sous Reduce Transparency l’infobulle devient opaque.</li>
+      <li>Verre : barre latérale, saisie flottante, infobulle (fonctionnelle). La bande, les pastilles et l’inspecteur superposé sont du contenu, sans verre.</li>
+      <li>La conversation récupère l’espace libéré, mais le fil reste limité à 46 rem et centré : le gain apparaît en marges, pas en lignes plus longues.</li>
+      <li>Texte agrandi : tailles en <code>rem</code>, donc pastille, bande, indicateurs et infobulle grandissent avec le texte (bande de 84 px à 150 %). Tester avec <code>?scale=1.5</code>.</li>
+      <li>Non montré : 0 conversation (bande réduite à Nouvelle + Rechercher), 500 conversations (la liste de pastilles défile), filtre de recherche actif conservé.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

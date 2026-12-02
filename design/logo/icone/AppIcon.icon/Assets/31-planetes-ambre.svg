@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Planetes de l'anneau ambre</title>
+<defs>
+<radialGradient id="lilas" gradientUnits="userSpaceOnUse" cx="714.8" cy="268.9" r="120"><stop offset="0" stop-color="#efe4f5"/><stop offset="0.16" stop-color="#d6c3dc"/><stop offset="0.4" stop-color="#b095b5"/><stop offset="0.68" stop-color="#8a6c90"/><stop offset="1" stop-color="#684a6d"/></radialGradient>
+<radialGradient id="lilasReflet" gradientUnits="userSpaceOnUse" cx="761.8" cy="325.9" r="38"><stop offset="0" stop-color="#d3b3cd" stop-opacity="0.75"/><stop offset="1" stop-color="#b794b6" stop-opacity="0"/></radialGradient>
+<radialGradient id="lilasChaud" gradientUnits="userSpaceOnUse" cx="756.8" cy="277.9" r="89.5"><stop offset="0" stop-color="#f0b060" stop-opacity="0"/><stop offset="0.7" stop-color="#f0b060" stop-opacity="0"/><stop offset="0.86" stop-color="#e6a466" stop-opacity="0.55"/><stop offset="0.96" stop-color="#f9c473" stop-opacity="0.95"/><stop offset="1" stop-color="#ffdc90" stop-opacity="1"/></radialGradient>
+<radialGradient id="miel" gradientUnits="userSpaceOnUse" cx="285.7" cy="713.9" r="66"><stop offset="0" stop-color="#ffe0a0"/><stop offset="0.15" stop-color="#efa844"/><stop offset="0.38" stop-color="#cd761b"/><stop offset="0.68" stop-color="#a8560b"/><stop offset="1" stop-color="#944707"/></radialGradient>
+<radialGradient id="mielLueur" gradientUnits="userSpaceOnUse" cx="307.7" cy="749.9" r="31"><stop offset="0" stop-color="#fff08c" stop-opacity="0.95"/><stop offset="0.45" stop-color="#f9bd48" stop-opacity="0.55"/><stop offset="1" stop-color="#eea237" stop-opacity="0"/></radialGradient>
+<radialGradient id="mielBord" gradientUnits="userSpaceOnUse" cx="297.7" cy="728.9" r="37.9"><stop offset="0" stop-color="#ffc766" stop-opacity="0"/><stop offset="0.78" stop-color="#ffc766" stop-opacity="0"/><stop offset="1" stop-color="#ffc766" stop-opacity="0.7"/></radialGradient>
+</defs>
+<circle cx="738.8" cy="295.9" r="64" fill="url(#lilas)"/>
+<circle cx="738.8" cy="295.9" r="64" fill="url(#lilasReflet)"/>
+<circle cx="738.8" cy="295.9" r="64" fill="url(#lilasChaud)"/>
+<circle cx="297.7" cy="728.9" r="37.9" fill="url(#miel)"/>
+<circle cx="297.7" cy="728.9" r="37.9" fill="url(#mielLueur)"/>
+<circle cx="297.7" cy="728.9" r="37.9" fill="url(#mielBord)"/>
+</svg>

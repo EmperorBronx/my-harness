@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Projets : liste et détail d’un projet</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>24 - Projets : liste et détail d’un projet</h1>
+    <p>Fenêtre 1280 x 800. Liste (300) | détail. Données exemples fictives. Le détail s’affiche depuis le cache local ; la branche est lue dans le dossier (lecture seule).</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Projets">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Projets</h2>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Ajouter un projet" title="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les projets</span><input type="search" placeholder="Rechercher"></label>
+        </div>
+        <ul class="proj-list" aria-label="Liste des projets">
+          <li><button class="proj" type="button" aria-current="true" title="/Users/exemple/Developer/atelier-web">
+            <span class="proj-name truncate">atelier-web</span><span></span>
+            <span class="proj-path truncate">~/Developer/atelier-web</span>
+            <span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li>
+          <li><button class="proj" type="button" title="/Users/exemple/Developer/api-facturation">
+            <span class="proj-name truncate">api-facturation</span><span></span>
+            <span class="proj-path truncate">~/Developer/api-facturation</span>
+            <span class="proj-meta truncate">mon-compte/api-facturation · 1 conversation</span></button></li>
+          <li><button class="proj" type="button" title="/Users/exemple/Documents/carnet-recettes">
+            <span class="proj-name truncate">carnet-recettes</span><span class="proj-ind is-warn"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>Dossier introuvable</span>
+            <span class="proj-path truncate">~/Documents/carnet-recettes</span>
+            <span class="proj-meta truncate">mon-compte/carnet-recettes · 2 conversations</span></button></li>
+          <li><button class="proj" type="button" title="/Users/exemple/Developer/scripts-maison">
+            <span class="proj-name truncate">scripts-maison</span><span></span>
+            <span class="proj-path truncate">~/Developer/scripts-maison</span>
+            <span class="proj-meta truncate">mon-compte/scripts-maison · aucune conversation</span></button></li>
+          <li><button class="proj" type="button" title="/Users/exemple/Developer/une-organisation/outil-de-migration-des-donnees-clients-version-longue">
+            <span class="proj-name truncate">outil-de-migration-des-donnees-clients-version-longue</span><span></span>
+            <span class="proj-path truncate">~/Developer/une-organisation/outil-de-migration-des-donnees-clients-version-longue</span>
+            <span class="proj-meta truncate">une-organisation/outil-de-migration-des-donnees-clients-version-longue · 0 conversation</span></button></li>
+        </ul>
+        <p class="list-foot">5 projets</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead">
+          <h1 id="h-detail" class="truncate">atelier-web</h1>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour le projet atelier-web" title="Actions pour le projet"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+
+        <div class="pbody">
+          <div class="pcol">
+            <div class="pactions">
+              <button class="btn btn-primary" type="button">Nouvelle conversation dans ce projet</button>
+              <button class="btn" type="button">Afficher dans le Finder</button>
+            </div>
+
+            <section class="pcard" aria-labelledby="h-info">
+              <h2 id="h-info">Informations</h2>
+              <dl class="pinfo">
+                <div><dt>Dépôt d’origine</dt><dd>github.com/mon-compte/atelier-web</dd></div>
+                <div><dt>Dossier</dt><dd><span title="/Users/exemple/Developer/atelier-web">~/Developer/atelier-web</span></dd></div>
+                <div><dt>Branche courante</dt><dd>main<span class="sub">Lue dans le dossier, en lecture seule. Luina Harness ne la modifie pas.</span></dd></div>
+                <div><dt>Ajouté le</dt><dd>28 nov. 2026</dd></div>
+                <div><dt>Conversations</dt><dd>3</dd></div>
+              </dl>
+            </section>
+
+            <section class="pcard" aria-labelledby="h-convs">
+              <header><h2 id="h-convs">Conversations du projet</h2><span class="count">3</span></header>
+              <ul class="pconvs" aria-label="Conversations du projet atelier-web">
+                <li><button class="conv" type="button"><span class="conv-title truncate">Plan de migration SwiftData</span><time datetime="2026-11-30T10:42">10:42</time><span class="conv-snippet">Je commence par lister les modèles existants, puis…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+                <li><button class="conv" type="button"><span class="conv-title truncate">Revue de code du parseur Markdown et de ses cas limites avec les tableaux imbriqués</span><time datetime="2026-11-24">Lun.</time><span class="conv-snippet">Le cas des listes imbriquées sur plus de trois niveaux échoue car…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Opus</span></button></li>
+                <li><button class="conv" type="button"><span class="conv-title truncate">Idées de nom pour le module d’export</span><time datetime="2026-11-20">20 nov.</time><span class="conv-snippet">Trois pistes : « Passerelle », « Relais » et…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Pro</span></button></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pgrid">
+    <figure class="pcell">
+      <figcaption><strong>Menu « Actions pour le projet »</strong> (bouton ⋯)</figcaption>
+      <div class="pstatic"><div class="menu" role="menu" aria-label="Actions pour le projet atelier-web" style="max-width:22rem"><ul>
+        <li role="menuitem"><span>Nouvelle conversation dans ce projet</span><kbd>⇧⌘N</kbd></li>
+        <li role="menuitem"><span>Afficher dans le Finder</span><kbd></kbd></li>
+        <li role="menuitem"><span>Renommer le projet…</span><kbd></kbd></li>
+        <li role="menuitem"><span>Relocaliser…</span><kbd></kbd></li>
+        <li role="separator"><hr></li>
+        <li role="menuitem" class="danger"><span>Retirer le projet…</span><kbd></kbd></li>
+      </ul></div></div>
+    </figure>
+    <figure class="pcell">
+      <figcaption><strong>Détail d’un projet sans conversation</strong> et <strong>renommage</strong> (titre remplacé par un champ)</figcaption>
+      <div class="pstatic" style="display:grid;gap:var(--s-3)">
+        <div class="form-row"><label for="rn">Nom du projet</label>
+          <div class="field"><input id="rn" type="text" value="scripts-maison" maxlength="60"></div>
+          <p class="help">1 à 60 caractères. Le dossier sur le disque n’est pas renommé.</p></div>
+        <section class="pcard"><header><h2>Conversations du projet</h2><span class="count">0</span></header>
+          <p class="empty-line">Aucune conversation dans ce projet. « Nouvelle conversation dans ce projet » en crée une, ou rattachez-en une depuis le Chat.</p></section>
+      </div>
+    </figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Liste : <code>role=list</code> « Liste des projets » ; ligne = une seule cellule de lecture « {Nom}, {dépôt}, {N conversations}. {Dossier introuvable} » (le chemin abrégé n’est lu que dans le détail). Lignes sans trait « bouton » comme le Chat (ARCHITECTURE §4 Accessibilité). Menu d’actions rotor : Renommer, Relocaliser, Retirer.</li>
+      <li>Chemin : « ~/… » abrégé affiché ; chemin complet en infobulle (<code>title</code>) et dans « Afficher dans le Finder ». Nom long : tronqué à 1 ligne dans la liste, passage à la ligne dans le détail (<code>overflow-wrap:anywhere</code>), titre <code>h1</code> lu en entier.</li>
+      <li>Branche : affichée seulement si le cœur sait la lire ; sinon la ligne est omise (pas de « Inconnue »). Aucun bouton pour la changer.</li>
+      <li>« Nouvelle conversation dans ce projet » crée une conversation rattachée au projet et la sélectionne dans le Chat (la section bascule sur Chat, focus dans la saisie). Une conversation de la liste s’ouvre dans le Chat de la même façon.</li>
+      <li>Verre : barre latérale, barre d’outils, menu. Liste, cartes et lignes = contenu, sans verre.</li>
+      <li>Tri de la liste : par nom (ordre alphabétique localisé) ; hypothèse, voir addendum.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

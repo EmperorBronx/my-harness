@@ -1,0 +1,28 @@
+# Xcode / SwiftPM
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+# Hub.xcodeproj est versionne mais genere depuis project.yml (XcodeGen) : voir ARCHITECTURE.md
+# Secrets : ne jamais committer de cle d'API
+.env
+.env.*
+*.xcconfig.local
+
+# Certificats, cles et profils : jamais dans le depot
+*.p12
+*.cer
+*.provisionprofile
+*.mobileprovision
+*.p8
+*.pem
+
+# Build local (copie de test de Luina Harness.app)
+build-local/
+
+# Equipe de signature locale (voir Config/Local.xcconfig.example)
+Config/Local.xcconfig
+
+# Hote SSH du Mac de build distant (scripts/remote-mac.sh) : local, non versionne
+Config/Remote.local

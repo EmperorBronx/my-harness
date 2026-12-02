@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr" style="font-size:19.5px">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat avec texte agrandi (150 %)</title>
+<link rel="stylesheet" href="hub.css">
+<style>.window { --sidebar-w: 300px; --list-w: 380px; }</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>15 - Chat avec texte agrandi (150 %)</h1>
+    <p>Même fenêtre 1280 x 800 avec tous les textes à 150 %. Rien ne se chevauche : les libellés passent à la ligne, la liste et le fil défilent, aucune action n’est masquée.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, texte agrandi">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane" aria-label="Conversations">
+        <div class="pane-head"><h2>Conversations</h2><button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="conv-list">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Plan de migration SwiftData</span><time>10:42</time><span class="conv-snippet">Voici un plan en trois temps pour migrer sans…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Idées pour le second cerveau</span><time>Hier</time><span class="conv-snippet">Trois pistes : liens bidirectionnels…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Pro</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Revue de code du parseur Markdown</span><time>Lun.</time><span class="conv-snippet">Le cas des listes imbriquées…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Opus</span></button></li>
+        </ul>
+      </section>
+      <section class="conv-pane" aria-label="Conversation">
+        <div class="pane-head conv-head" style="flex-wrap:wrap;padding-block:var(--s-2)">
+          <h1 class="truncate" style="flex-basis:100%">Plan de migration SwiftData</h1>
+          <button class="btn model-btn" type="button" aria-label="Modèle : Claude Sonnet. Changer de modèle"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Afficher l’inspecteur"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+        <div class="transcript" role="log" aria-label="Messages de la conversation">
+          <div class="thread">
+            <article class="msg-user"><p>Propose-moi un plan de migration de mon stockage vers SwiftData.</p></article>
+            <div class="banner banner-err" role="alert">
+              <i class="glyph" aria-hidden="true">⚠</i>
+              <div>
+                <h3>Connexion interrompue</h3>
+                <p>La réponse s’est arrêtée avant la fin. Vérifiez votre connexion Internet, puis réessayez.</p>
+                <div class="actions"><button class="btn btn-primary" type="button">Réessayer</button><button class="btn" type="button">Copier la réponse partielle</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="composer-wrap"><form class="composer"><label class="sr-only" for="m15">Message</label><textarea id="m15" rows="1" placeholder="Écrire un message…"></textarea><button class="btn-send" type="submit" aria-label="Envoyer le message" disabled><span aria-hidden="true">↑</span></button></form></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Règles pour le texte agrandi</h2>
+    <ul>
+      <li>Utiliser uniquement des styles de texte sémantiques (body, callout, caption, title…) et jamais de tailles fixes : ils suivent le réglage de taille de texte du système et du zoom de l’app. Dimensions des contrôles en <code>ScaledMetric</code>, pas en points figés.</li>
+      <li>Barre d’outils de conversation : le titre passe sur sa propre ligne, le modèle et l’inspecteur en dessous ; aucun bouton ne disparaît.</li>
+      <li>Les largeurs de colonnes restent des plages (min, idéal, max) qui s’élargissent avec le texte ; si la fenêtre ne suffit plus, l’inspecteur et la barre latérale se masquent d’abord.</li>
+      <li>Tester à la plus grande taille proposée par le système, avec le titre le plus long et le bandeau d’erreur.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

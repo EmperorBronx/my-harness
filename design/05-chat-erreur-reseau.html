@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : erreur réseau</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>05 - Chat : erreur réseau (réponse interrompue)</h1>
+    <p>La réponse partielle reste visible et sélectionnable ; le bandeau d’erreur est dans le fil, avec Réessayer.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label>
+        </div>
+        <ul class="conv-list" aria-label="Liste des conversations">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Plan de migration SwiftData</span><time datetime="2026-11-30T10:42">10:42</time><span class="conv-snippet">Voici un plan en trois temps pour migrer sans…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Idées pour le second cerveau</span><time datetime="2026-11-29">Hier</time><span class="conv-snippet">Trois pistes : liens bidirectionnels, revue hebdomadaire et…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Pro</span></button></li>
+        </ul>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv">
+        <div class="pane-head conv-head">
+          <h1 id="h-conv" class="truncate">Plan de migration SwiftData</h1>
+          <button class="btn model-btn" type="button" aria-haspopup="menu" aria-label="Modèle : Claude Sonnet. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Afficher l’inspecteur" aria-pressed="false"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+        <div class="transcript" role="log" aria-label="Messages de la conversation">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 10:40"><p>Propose-moi un plan de migration de mon stockage Core Data vers SwiftData.</p></article>
+            <article class="msg-ai" aria-label="Claude Sonnet, réponse incomplète">
+              <div class="who"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</div>
+              <p>Voici un plan en trois temps pour migrer sans interrompre l’usage : d’abord un inventaire des entités, ensuite une phase de double lecture, et enfin</p>
+            </article>
+            <div class="banner banner-err" role="alert">
+              <i class="glyph" aria-hidden="true">⚠</i>
+              <div>
+                <h3>Connexion interrompue</h3>
+                <p>La réponse s’est arrêtée avant la fin. Vérifiez votre connexion Internet, puis réessayez. Votre message est conservé.</p>
+                <div class="actions">
+                  <button class="btn btn-primary" type="button">Réessayer</button>
+                  <button class="btn" type="button">Copier la réponse partielle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message">
+            <label class="sr-only" for="msg5">Message</label>
+            <textarea id="msg5" rows="1" placeholder="Écrire un message à Claude Sonnet…"></textarea>
+            <button class="btn-send" type="submit" aria-label="Envoyer le message" disabled><span aria-hidden="true">↑</span></button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Bandeau : <code>role=alert</code>, lu à l’apparition : « Connexion interrompue. La réponse s’est arrêtée avant la fin… ». Icône décorative ; la sévérité passe par le texte et le titre, pas par la couleur seule.</li>
+      <li>Réessayer : relance la dernière requête avec le même contexte (même modèle) ; pendant la relance, le bandeau est remplacé par l’état de chargement (écran 04). Le focus va sur Réessayer à l’apparition du bandeau seulement si l’utilisateur n’est pas en train de saisir.</li>
+      <li>Hors ligne avant l’envoi : même bandeau, titre « Pas de connexion Internet », texte « Luina Harness ne peut pas joindre Claude. Reconnectez-vous puis réessayez. » ; le message envoyé reste dans le fil, marqué non envoyé.</li>
+      <li>Autres erreurs (clé refusée 401) : titre « Clé d’API refusée », action « Ouvrir Réglages &gt; Comptes IA » à la place de Réessayer.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

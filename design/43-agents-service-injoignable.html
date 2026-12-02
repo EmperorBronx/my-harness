@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Service d’assistance injoignable (helperLost)</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>43 - Service d’assistance injoignable (PA-8, <code>helperLost</code>)</h1>
+    <p>Luina Harness perd la connexion avec son <strong>service d’assistance</strong> (le processus qui clone les dépôts et lance les agents) : plantage, arrêt, ou version qui ne correspond plus à l’application après une mise à jour. L’application ne peut ni arrêter un agent ni nettoyer un dossier toute seule : elle le dit, honnêtement. Quatre cas : (a) pendant un <strong>clonage</strong> ; (b) pendant l’<strong>exécution d’un agent</strong> (écran principal ci-dessous) ; (c) service <strong>redémarré avec succès</strong> (« Reconnecté ») ; (d) <strong>version incompatible</strong> (« Mise à jour requise »). Actions communes : « Réessayer la connexion », « Relancer le service », « Copier le diagnostic » (sans chemin ni secret).</p>
+    <p><strong>Vocabulaire</strong> : l’interface dit « service d’assistance » (jamais « helper », « XPC » ni identifiant technique). Les cas et le code <code>helperLost</code> / <code>incompatibleProtocol</code> viennent de <code>app/HubShared/CONTRAT.md</code> (<code>HelperError</code> : valeurs associées entiers, booléens ou énumérations seulement, jamais de chemin ni de secret).</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Projets, exécution d’agent dont le suivi est perdu">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page" aria-label="Projets, service d’assistance injoignable"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="side-run"><i class="glyph" aria-hidden="true" style="width:auto">⊗</i>1</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane"><div class="pane-head"><h2>Projets</h2><button class="btn btn-icon" type="button" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="seg-bar"><div class="seg" role="radiogroup" aria-label="Vue de la section Projets"><button type="button" role="radio" aria-checked="true">Projets</button><button type="button" role="radio" aria-checked="false">Agents</button></div></div>
+        <ul class="proj-list"><li><button class="proj" type="button" aria-current="true" aria-label="atelier-web, mon-compte/atelier-web, 3 conversations. Suivi de l’agent perdu, service d’assistance injoignable"><span class="proj-name truncate">atelier-web</span><span class="proj-ind is-warn"><i class="glyph" aria-hidden="true">◌</i>Suivi perdu</span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li></ul></section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead">
+          <h1 id="h-detail">Agent sur atelier-web</h1>
+          <button class="btn btn-stop-agent" type="button" aria-disabled="true" disabled aria-describedby="stop-why"><span class="glyph" aria-hidden="true" style="width:auto">■</span>Arrêter l’agent</button>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour cette exécution"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+        <div class="pbody"><div class="pcol">
+          <button class="btn btn-link" type="button" style="justify-self:start;padding-left:0">‹ Projet atelier-web</button>
+          <span class="why" id="stop-why" style="margin-top:calc(var(--s-1) * -1)">« Arrêter l’agent » est indisponible : le service d’assistance ne répond pas. ⌥⌘. est grisé aussi.</span>
+
+          <!-- Cas (b) : bandeau d'erreur, role=alert, premier dans l'ordre de lecture et de tabulation après le retour -->
+          <div class="banner banner-err" role="alert" aria-labelledby="lost-t" aria-describedby="lost-d">
+            <i class="glyph" aria-hidden="true">⊗</i>
+            <div>
+              <h3 id="lost-t">Service d’assistance injoignable</h3>
+              <div id="lost-d">
+                <p>Luina Harness ne reçoit plus d’informations sur l’agent de « atelier-web » et ne peut plus le contrôler. <strong>L’agent peut continuer à tourner et à modifier vos fichiers sans que Luina Harness puisse l’arrêter.</strong> La sortie affichée s’arrête à 09:14 ; ce qui se passe ensuite n’est pas visible ici.</p>
+                <p>Pour arrêter l’agent sans attendre, ouvrez le Moniteur d’activité et quittez le processus « claude ».</p>
+              </div>
+              <div class="actions">
+                <div class="act-col"><button class="btn btn-primary" type="button">Réessayer la connexion</button><span class="why">Sans effet sur l’agent : s’il tourne encore, le suivi reprend.</span></div>
+                <div class="act-col"><button class="btn" type="button">Relancer le service</button><span class="why">Si le service s’était arrêté, il tentera d’arrêter l’agent resté actif à son démarrage. L’exécution deviendra « Interrompu ».</span></div>
+                <div class="act-col"><button class="btn" type="button">Ouvrir le Moniteur d’activité</button></div>
+                <div class="act-col"><button class="btn" type="button" aria-disabled="true" disabled aria-describedby="rch-why">Rechercher les processus restants</button><span class="why" id="rch-why">Disponible après reconnexion. [HYPOTHÈSE : action décrite en 37 I]</span></div>
+                <div class="act-col"><button class="btn" type="button">Copier le diagnostic</button><span class="why">Sans chemin ni secret.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ahead" role="group" aria-label="État de l’exécution">
+            <div class="ahead-top"><span class="rs is-warn"><i class="glyph" aria-hidden="true">◌</i>Suivi perdu</span>
+              <span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span></div>
+            <div class="meta"><span>Début <b>aujourd’hui 09:12</b></span><span>Dernière information <b>09:14</b></span><span>Durée maximale <b>2 h</b> (Luina Harness ne peut pas la faire respecter tant que le suivi est perdu)</span></div>
+            <div class="brief-box is-clamp"><span class="k">Consigne (aperçu, 200 premiers caractères).</span> <span class="txt">Ajoute des tests unitaires pour le parseur Markdown, en particulier pour les listes imbriquées, puis lance la suite de tests et corrige les échecs.</span></div>
+          </div>
+          <section class="pcard" aria-labelledby="h-out">
+            <header><h2 id="h-out">Sortie</h2><span class="count">24 entrées</span></header>
+            <div class="pad"><div class="aout" style="max-height:8rem" tabindex="0" role="log" aria-label="Sortie de l’agent, 24 entrées, arrêtée à 09:14">
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">✎</span><span class="what"><span class="verb">Édition</span> <span class="path">Sources/Markdown/Parser.swift</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>modifié</span></div>
+              <div class="ev ev-sys is-warn"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><span>Sortie arrêtée à 09:14 : le suivi de l’agent est perdu. Des entrées produites depuis peuvent manquer.</span></div>
+            </div></div>
+          </section>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Les autres cas (même gabarit : icône + titre + texte + actions)</h2>
+    <p>Une erreur de connexion avec le service est une <strong>erreur</strong> (⊗, cadre complet, <code>role="alert"</code>) ; « Reconnecté » est une réussite (✓, <code>role="status"</code>). L’avertissement (⚠, barre gauche) est réservé aux situations où l’app fonctionne mais avec une limite (par exemple « Disponible après reconnexion »).</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>A - Pendant un clonage</strong> (remplace la carte de progression 26 ; le clonage devient « interrompu »)</figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert" aria-labelledby="a-t" aria-describedby="a-d"><i class="glyph" aria-hidden="true">⊗</i><div>
+        <h3 id="a-t">Clonage interrompu : service d’assistance injoignable</h3>
+        <p id="a-d">Luina Harness a perdu la connexion avec son service d’assistance pendant le clonage de « atelier-web ». Le clonage est interrompu et rien n’a été ajouté à vos projets. <strong>Le dossier incomplet sera nettoyé au prochain démarrage du service</strong> ; Luina Harness ne le supprime pas lui-même, et ne dit « supprimé » qu’une fois le nettoyage confirmé. Vous n’avez rien à faire dessus : il commence par « .hub-partial- » dans « ~/Developer ».</p>
+        <div class="actions">
+          <div class="act-col"><button class="btn btn-primary" type="button">Réessayer la connexion</button></div>
+          <div class="act-col"><button class="btn" type="button">Relancer le service</button></div>
+          <div class="act-col"><button class="btn" type="button" aria-disabled="true" disabled aria-describedby="a-rec">Recommencer</button><span class="why" id="a-rec">Indisponible : service injoignable.</span></div>
+          <div class="act-col"><button class="btn" type="button">Retirer de la liste</button></div>
+          <div class="act-col"><button class="btn" type="button">Copier le diagnostic</button></div>
+        </div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C1 - Reconnecté : l’agent tournait toujours</strong> (le service n’avait pas été arrêté ; aucun agent n’est arrêté à la reconnexion)</figcaption>
+      <div class="pstatic"><div class="result result-ok" role="status" aria-labelledby="c1-t"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span><strong id="c1-t">Reconnecté.</strong> Le service d’assistance répond de nouveau et l’agent de « atelier-web » tourne toujours : le suivi reprend. Des entrées produites pendant la coupure (entre 09:14 et 09:17) peuvent manquer dans la sortie affichée. <button class="btn btn-link" type="button" style="color:inherit;text-decoration:underline">Fermer ce message</button></span></div>
+        <div class="ahead" style="margin-top:var(--s-3)" role="group" aria-label="État de l’exécution après reconnexion"><div class="ahead-top"><span class="rs is-run"><span class="dot" aria-hidden="true"></span>En cours</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C2 - Reconnecté : service redémarré, agent arrêté</strong> (le service a redémarré ; au démarrage il arrête l’agent resté actif et reconnu par son journal)</figcaption>
+      <div class="pstatic"><div class="result result-ok" role="status" aria-labelledby="c2-t"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span><strong id="c2-t">Reconnecté.</strong> Le service d’assistance a redémarré. Il a arrêté automatiquement l’agent qui tournait encore : l’exécution est « Interrompu ». Les fichiers déjà modifiés n’ont pas été remis en l’état. <strong>Un processus lancé par l’agent pourrait encore tourner.</strong> <button class="btn btn-link" type="button" style="color:inherit;text-decoration:underline">Rechercher les processus restants</button></span></div>
+        <div class="ahead" style="margin-top:var(--s-3)" role="group" aria-label="État de l’exécution après redémarrage"><div class="ahead-top"><span class="rs is-warn"><i class="glyph" aria-hidden="true">⏸&#xFE0E;</i>Interrompu</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Lancé en autonomie complète</span></div></div>
+        <p class="help" style="margin:var(--s-2) 0 0">Si l’arrêt n’a pas pu être confirmé : même message qu’en 37 F (« n’a pas pu confirmer que l’agent est arrêté »), jamais « Reconnecté » seul.</p></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C3 - Reconnecté : clonage interrompu, dossier nettoyé</strong> (affiché seulement si le service confirme la suppression ; sinon texte de 27 « 6 bis »)</figcaption>
+      <div class="pstatic"><div class="result result-ok" role="status" aria-labelledby="c3-t"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span><strong id="c3-t">Reconnecté.</strong> Le service d’assistance a redémarré et a supprimé le dossier incomplet de « atelier-web ». Le clonage reste interrompu : vous pouvez le recommencer. <button class="btn btn-link" type="button" style="color:inherit;text-decoration:underline">Recommencer</button></span></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Version du service incompatible</strong> (après une mise à jour ; « Réessayer » et « Relancer le service » n’y changeraient rien : absents)</figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert" aria-labelledby="d-t" aria-describedby="d-d"><i class="glyph" aria-hidden="true">⊗</i><div>
+        <h3 id="d-t">Mise à jour requise : relancez Luina Harness</h3>
+        <p id="d-d">La version du service d’assistance ne correspond plus à celle de l’application, probablement parce que Luina Harness a été mis à jour pendant qu’il était ouvert. Quittez puis rouvrez Luina Harness pour continuer. En attendant, le clonage et le lancement d’agents sont indisponibles. <strong>Un agent lancé avant la mise à jour peut encore tourner</strong> sans que Luina Harness le contrôle ; au prochain démarrage, Luina Harness l’arrêtera automatiquement.</p>
+        <div class="actions">
+          <div class="act-col"><button class="btn btn-primary" type="button">Quitter Luina Harness</button><span class="why">⌘Q. Si un agent est actif, la confirmation habituelle s’affiche (36 E).</span></div>
+          <div class="act-col"><button class="btn" type="button">Ouvrir le Moniteur d’activité</button></div>
+          <div class="act-col"><button class="btn" type="button">Copier le diagnostic</button></div>
+        </div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Pendant la reconnexion ou le redémarrage</strong> (états transitoires ; le bandeau reste, les boutons concernés sont remplacés par l’état)</figcaption>
+      <div class="pstatic" style="display:grid;gap:var(--s-3)">
+        <div class="banner banner-err" role="status" aria-labelledby="e1-t"><i class="glyph" aria-hidden="true">⊗</i><div><h3 id="e1-t">Service d’assistance injoignable</h3>
+          <p class="activity"><span class="spinner" aria-hidden="true" style="display:inline-block;vertical-align:-3px;margin-right:var(--s-1)"></span><strong>Reconnexion en cours…</strong> L’agent peut toujours tourner. Délai à fixer par le développeur (proposition : 10 s).</p>
+          <div class="actions"><button class="btn btn-primary" type="button" aria-disabled="true" disabled>Réessayer la connexion</button><button class="btn" type="button" aria-disabled="true" disabled>Relancer le service</button><button class="btn" type="button">Ouvrir le Moniteur d’activité</button></div></div></div>
+        <div class="banner banner-err" role="alert" aria-labelledby="e2-t"><i class="glyph" aria-hidden="true">⊗</i><div><h3 id="e2-t">Le service ne répond toujours pas</h3>
+          <p>La reconnexion et le redémarrage n’ont pas abouti (2 tentatives). L’agent peut continuer à tourner. Quittez Luina Harness puis rouvrez-le : au démarrage suivant, l’agent resté actif sera arrêté. Si le problème revient, copiez le diagnostic pour le signaler.</p>
+          <div class="actions"><button class="btn btn-primary" type="button">Réessayer la connexion</button><button class="btn" type="button">Quitter Luina Harness</button><button class="btn" type="button">Ouvrir le Moniteur d’activité</button><button class="btn" type="button">Copier le diagnostic</button></div></div></div>
+      </div></figure>
+
+    <figure class="pcell"><figcaption><strong>F - Lancer ou cloner pendant que le service est injoignable</strong> (aucun agent ni clonage en cours : pas de bandeau permanent ; refus au moment de l’action, comme 34 D)</figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Service d’assistance injoignable</h3><p>Luina Harness ne peut pas lancer l’agent pour l’instant. Votre consigne est conservée dans cette feuille. Réessayez la connexion, ou relancez le service.</p><div class="actions"><button class="btn btn-primary" type="button">Réessayer la connexion</button><button class="btn" type="button">Relancer le service</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>G - Copier le diagnostic</strong> (contenu montré avant la copie ; aucun chemin, aucun nom de projet, aucune consigne, aucun secret)</figcaption>
+      <div class="pstatic" style="display:grid;gap:var(--s-2)">
+        <details open style="font-size:var(--t-callout)"><summary style="min-height:1.5rem">Voir ce que contient le diagnostic</summary>
+<div class="diag" role="group" aria-label="Contenu du diagnostic, texte seul">Luina Harness - diagnostic du service d’assistance
+Date : 2026-12-01 09:17
+Application : 1.4.0 (212)
+macOS : 27.3
+Code : helperLost
+Contexte : 1 agent, 0 clonage
+Dernier échange réussi : 09:14:07
+Reconnexions tentées : 2
+Protocole : non concerné</div></details>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn" type="button">Copier le diagnostic</button></div>
+        <div class="result result-ok" role="status"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span>Diagnostic copié. Il ne contient ni chemin ni secret.</span></div>
+        <p class="help" style="margin:0">Pour la version incompatible, « Code : incompatibleProtocol » et « Protocole : app 3.0, service 2.1 » (valeurs d’exemple).</p>
+      </div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles, focus, clavier</h2>
+    <ul>
+      <li><strong>Annonce unique</strong> à l’apparition (<code>role="alert"</code>) : « Service d’assistance injoignable. Luina Harness ne peut plus contrôler l’agent sur atelier-web. L’agent peut continuer à tourner. » Pas de répétition à chaque tentative ; « Reconnexion en cours » est un statut, annoncé au clic ; le résultat est annoncé une fois : « Reconnecté » (statut) ou « Le service ne répond toujours pas » (alerte). « Diagnostic copié » est annoncé. Aucune annonce par entrée de sortie ni par tentative automatique.</li>
+      <li><strong>Ordre de focus</strong> (exécution, cas b) : titre de l’exécution, « Arrêter l’agent » (<code>aria-disabled</code>, description « Indisponible : le service d’assistance ne répond pas »), ⋯, retour « ‹ Projet atelier-web », <strong>bandeau</strong> : « Réessayer la connexion » (premier), « Relancer le service », « Ouvrir le Moniteur d’activité », « Rechercher les processus restants » (<code>aria-disabled</code>, motif lu), « Copier le diagnostic » ; puis état, sortie. Le bandeau ne prend pas le focus (il est annoncé) ; il vient avant l’état dans le DOM pour être le premier groupe d’actions. Après « Réessayer la connexion » réussi, le focus reste sur le bouton remplacé par le message « Reconnecté » (zone statut, pas de saut) ; après « Quitter », sans objet. Les boutons grisés restent <strong>focalisables</strong> avec leur motif (pas <code>disabled</code> natif seul) pour que le lecteur d’écran dise pourquoi.</li>
+      <li><strong>Clavier</strong> : tout par Tab, Espace ou ↩. Aucun nouveau raccourci. Menu Agent : « Réessayer la connexion au service d’assistance » (actif seulement quand le service est injoignable, sans raccourci) ; « Arrêter l’agent » (⌥⌘.) <strong>grisé avec le motif</strong> tant que le service ne répond pas, comme « Lancer un agent » (« Indisponible : service d’assistance injoignable »). ⌘Q reste possible (confirmation s’il y a un agent actif).</li>
+      <li><strong>Libellés VoiceOver</strong> : pastille latérale « Projets, service d’assistance injoignable » (⊗ + chiffre + texte accessible, pas la couleur) ; ligne de projet « …, suivi de l’agent perdu, service d’assistance injoignable » ; état « Statut : Suivi perdu. Autonomie complète » ; ⊗ et ◌ masqués (le mot porte le sens) ; bouton d’arrêt grisé : « Arrêter l’agent sur atelier-web. Indisponible : service d’assistance injoignable ».</li>
+      <li><strong>Texte + icône, jamais la couleur seule</strong> : erreur = ⊗ + titre + cadre complet ; réussite = ✓ + « Reconnecté » ; suivi perdu = ◌ + « Suivi perdu » (avertissement, ambre non utilisé comme seul signal) ; spinner = ambre décoratif avec libellé « Reconnexion en cours… ». Reduce Motion : spinner fixe. Texte agrandi : tout passe à la ligne, boutons empilés avec leur motif.</li>
+      <li>Les icônes de statut (PA-20, tranché) : <code>exclamationmark.triangle</code> = avertissement (⚠), <code>xmark.octagon</code> = erreur (⊗), <code>checkmark.circle.fill</code> = réussite (✓). « ◌ » (suivi perdu) est un glyphe de maquette ; en production : <code>exclamationmark.triangle</code> (c’est un avertissement d’état, pas une erreur de l’utilisateur).</li>
+    </ul>
+    <h2>Honnêteté sur ce que Luina Harness peut et ne peut pas faire</h2>
+    <ul>
+      <li><strong>Pas de contrôle sans le service</strong> : l’application est sandboxée et ne lance ni ne signale aucun processus par elle-même (F-07, <code>CONTRAT.md</code> invariant 1 : tout passe par le service). Donc, tant que le service est injoignable : pas de « Arrêter l’agent », pas de « Rechercher les processus restants », pas d’« Arrêter les processus restants ». Cette dernière action (37 I) n’est <strong>pas proposée ici</strong> : elle dépend du service, et l’addendum ne la justifie qu’après une recherche réussie, donc après reconnexion. En attendant : « Ouvrir le Moniteur d’activité ».</li>
+      <li><strong>Survie des agents</strong> : les spikes (revue de sécurité §3, « survie des enfants ») montrent que l’agent et ses enfants <strong>survivent</strong> à la mort du service et de l’app. Le texte du cas (b) ne dit donc jamais « l’agent est arrêté » ni « tout est sûr ».</li>
+      <li><strong>Reconnexion ≠ arrêt</strong> (F-13 : le Reaper s’exécute au <em>démarrage</em> du service, pas à la reconnexion ; test « pas de mort d’agents vivants à la reconnexion »). C’est pourquoi « Réessayer la connexion » (sans effet de bord) est l’action principale et « Relancer le service » dit à côté de lui qu’il peut entraîner l’arrêt de l’agent.</li>
+      <li><strong>Clonage</strong> : la machine d’état du contrat dit « flux terminé sans <code>finished</code> = service mort = <code>interrupted</code> » ; <code>cleaned</code> n’est vrai que si le service confirme la suppression. Le texte (A) ne dit donc « supprimé » qu’en C3, après confirmation. Le nettoyage au prochain démarrage du service est celui du Reaper (dossier « .hub-partial-&lt;UUID&gt; » sous un parent enregistré).</li>
+      <li><strong>Diagnostic</strong> : texte seul, copié dans le presse-papiers à la demande ; ne contient ni chemin, ni nom de projet, ni consigne, ni jeton, ni identifiant d’exécution (cohérent avec « Erreurs sûres », <code>CONTRAT.md</code> invariant 5 : valeurs associées entiers, booléens, énumérations ; <code>code</code> stable pour le journal). Le contenu est visible avant la copie (G).</li>
+    </ul>
+    <h2>États et mapping (calculés par le cœur, jamais par l’interface)</h2>
+    <ul>
+      <li><strong>Exécution</strong> : nouvel état de <strong>présentation</strong> <code>suiviPerdu</code> (non persisté, comme <code>arrêtEnCours</code>) tant que la connexion est perdue. À la reconnexion : retour à <code>enCours</code> (agent vivant, C1), ou <code>interrompu(processusArrêté | arrêtNonConfirmé)</code> (service redémarré, C2), ou état terminal rapporté par le service. <code>échoué(helperLost)</code> sert quand la perte survient <strong>au lancement</strong> (on ne sait pas si l’agent a démarré : message « Luina Harness ne sait pas si l’agent a démarré ») ; [HYPOTHÈSE] mapping à confirmer avec l’architecture (lecture seule ici).</li>
+      <li><strong>Clonage</strong> : <code>interrompu</code> (déjà défini) ; la cause « service injoignable » change le texte et ajoute les actions de reconnexion.</li>
+      <li><strong>Version</strong> : <code>HelperError.incompatibleProtocol</code> (majeure différente) : jamais de nouvelle tentative automatique, jamais de bouton « Réessayer ». <strong>Service</strong> : <code>HelperConnectionState</code> (nom proposé) = <code>connecté</code> / <code>reconnexion</code> / <code>redémarrage</code> / <code>injoignable</code> / <code>versionIncompatible</code>.</li>
+      <li>Affichage : bandeau permanent seulement s’il y a un agent ou un clonage actif (b, a) ; sinon refus au moment de l’action (F). Dans le tableau 39 et la liste 24, la ligne concernée porte « Suivi perdu » (◌ + texte). [HYPOTHÈSE, à fixer par le développeur] une tentative de reconnexion automatique avant d’afficher le bandeau, avec un délai d’affichage court pour éviter le clignotement.</li>
+    </ul>
+    <h2>Passation développeur et testeur</h2>
+    <ul>
+      <li><strong>Dév.</strong> : (1) observer l’invalidation de la connexion XPC et le flux sans <code>finished</code> ; (2) <code>HelperConnectionState</code> exposé par le cœur, aucune règle dans la vue ; (3) « Relancer le service » = invalider la connexion puis rouvrir ; [HYPOTHÈSE à vérifier au spike] si l’ancienne instance est vivante mais bloquée, comportement non connu ; (4) test : reconnexion à un service vivant ne tue aucun agent, redémarrage appelle le Reaper ; (5) diagnostic construit uniquement à partir d’entiers/énumérations ; test de non-fuite (aucune chaîne contenant « / », « Users », nom de projet) ; (6) VoiceOver : <code>aria-disabled</code> équivalent (<code>.accessibilityHint</code> + bouton activable qui annonce le motif).</li>
+      <li><strong>QA</strong> : (a) tuer le service pendant un clonage puis pendant un agent (kill -9) : bandeau, texte exact, boutons grisés et motifs ; (b) « Réessayer la connexion » sur service vivant : agent toujours actif, suivi repris, message C1 ; (c) « Relancer le service » sur service mort : agent arrêté, état « Interrompu », message C2, dossier de clonage nettoyé (C3) ; (d) simuler un protocole de version majeure différente : D, aucun « Réessayer » ; (e) copier le diagnostic : aucun chemin ni nom de projet ; (f) lecteur d’écran : annonce unique, ordre de focus, boutons grisés lus avec leur motif ; (g) texte maximal, 900 x 600, clair/sombre, Reduce Motion ; (h) niveaux de gris : ⊗, ✓, ◌ distincts de ⚠. Contrastes non mesurés.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

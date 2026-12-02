@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Projets : dossier introuvable</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>28 - Projets : dossier introuvable (déplacé, supprimé, accès perdu)</h1>
+    <p>Le projet reste dans la liste, avec ses informations locales et ses conversations. Seules les actions qui touchent au dossier changent. L’état est calculé par le cœur à l’ouverture de l’app, à la sélection du projet et au retour au premier plan.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, projet dont le dossier est introuvable">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head"><h2 id="h-list">Projets</h2><button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les projets</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="proj-list" aria-label="Liste des projets">
+          <li><button class="proj" type="button"><span class="proj-name truncate">atelier-web</span><span></span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li>
+          <li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">carnet-recettes</span><span class="proj-ind is-warn"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>Dossier introuvable</span><span class="proj-path truncate">~/Documents/carnet-recettes</span><span class="proj-meta truncate">mon-compte/carnet-recettes · 2 conversations</span></button></li>
+        </ul>
+        <p class="list-foot">2 projets</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead">
+          <h1 id="h-detail" class="truncate">carnet-recettes</h1>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour le projet carnet-recettes"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+        <div class="pbody"><div class="pcol">
+          <div class="banner banner-warn" role="alert">
+            <i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>
+            <div>
+              <h3>Dossier introuvable</h3>
+              <p>Luina Harness ne trouve plus le dossier de ce projet. Il a peut-être été déplacé, renommé ou supprimé, un disque externe est peut-être déconnecté, ou Luina Harness n’y a plus accès. Vos conversations rattachées sont conservées.</p>
+              <div class="actions">
+                <button class="btn btn-primary" type="button">Relocaliser…</button>
+                <button class="btn" type="button">Vérifier à nouveau</button>
+                <button class="btn btn-danger" type="button">Retirer le projet…</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pactions"><button class="btn" type="button">Nouvelle conversation dans ce projet</button><button class="btn" type="button" aria-disabled="true" disabled>Afficher dans le Finder</button></div>
+
+          <section class="pcard" aria-labelledby="h-info">
+            <h2 id="h-info">Informations</h2>
+            <dl class="pinfo">
+              <div><dt>Dépôt d’origine</dt><dd>github.com/mon-compte/carnet-recettes</dd></div>
+              <div><dt>Dernier dossier connu</dt><dd><span title="/Users/exemple/Documents/carnet-recettes">~/Documents/carnet-recettes</span></dd></div>
+              <div><dt>Branche courante</dt><dd>Indisponible<span class="sub">Le dossier n’est pas accessible.</span></dd></div>
+              <div><dt>Ajouté le</dt><dd>12 oct. 2026</dd></div>
+              <div><dt>Conversations</dt><dd>2</dd></div>
+            </dl>
+          </section>
+
+          <section class="pcard" aria-labelledby="h-convs">
+            <header><h2 id="h-convs">Conversations du projet</h2><span class="count">2</span></header>
+            <ul class="pconvs" aria-label="Conversations du projet carnet-recettes">
+              <li><button class="conv" type="button"><span class="conv-title truncate">Adapter une recette sans gluten</span><time datetime="2026-11-18">18 nov.</time><span class="conv-snippet">Remplacez la farine de blé par un mélange de…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Flash</span></button></li>
+              <li><button class="conv" type="button"><span class="conv-title truncate">Quantités pour douze personnes</span><time datetime="2026-11-02">2 nov.</time><span class="conv-snippet">Pour douze convives, comptez environ…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+            </ul>
+          </section>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pgrid">
+    <figure class="pcell">
+      <figcaption><strong>Relocaliser : dossier d’un autre dépôt</strong> (refusé, le projet reste en état « introuvable »)</figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Ce dossier ne correspond pas à ce projet</h3><p>Le dossier choisi contient un autre dépôt (github.com/mon-compte/scripts-maison). Choisissez le dossier de « mon-compte/carnet-recettes ».</p><div class="actions"><button class="btn btn-primary" type="button">Choisir un autre dossier…</button><button class="btn" type="button">Annuler</button></div></div></div></div>
+    </figure>
+    <figure class="pcell">
+      <figcaption><strong>Relocaliser : dossier déjà utilisé par un autre projet</strong></figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Ce dossier est déjà un projet</h3><p>Le dossier choisi est déjà utilisé par le projet « atelier-web ». Un même dossier ne peut être ajouté qu’une fois.</p><div class="actions"><button class="btn btn-primary" type="button">Choisir un autre dossier…</button><button class="btn" type="button">Annuler</button></div></div></div></div>
+    </figure>
+    <figure class="pcell">
+      <figcaption><strong>Relocalisation réussie</strong> (annonce « Dossier du projet carnet-recettes retrouvé »)</figcaption>
+      <div class="pstatic"><div class="banner banner-info" role="status"><i class="glyph" aria-hidden="true" style="color:var(--ok)">✓</i><div><h3>Dossier retrouvé</h3><p>Le projet pointe maintenant vers « ~/Documents/Cuisine/carnet-recettes ».</p></div></div></div>
+    </figure>
+    <figure class="pcell">
+      <figcaption><strong>Liste réduite (bande de 56 pt)</strong> : pastille avec indicateur d’avertissement (triangle)</figcaption>
+      <div class="pstatic" style="display:flex;justify-content:center">
+        <div class="list-pane is-rail" style="width:var(--rail-w);border-radius:var(--r-card)">
+          <div class="rail-head"><button class="btn btn-icon rail-btn" type="button" aria-haspopup="menu" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+          <button class="btn btn-icon rail-btn" type="button" aria-label="Rechercher dans les projets"><span class="glyph" aria-hidden="true">⌕</span></button>
+          <hr class="rail-sep" aria-hidden="true">
+          <ul class="rail-list" aria-label="Liste des projets">
+            <li class="rail-item"><button class="chip" type="button" aria-label="atelier-web, 3 conversations"><span aria-hidden="true">A</span></button></li>
+            <li class="rail-item"><button class="chip" type="button" aria-current="true" aria-label="carnet-recettes, dossier introuvable"><span aria-hidden="true">C</span><span class="chip-ind chip-warn" aria-hidden="true">⚠&#xFE0E;</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Bandeau : <code>role=alert</code> « Dossier introuvable. Luina Harness ne trouve plus le dossier… » annoncé à l’apparition. Ligne de liste : « carnet-recettes, mon-compte/carnet-recettes, 2 conversations, dossier introuvable ». L’état est porté par icône ⚠ + texte (pas de couleur seule).</li>
+      <li>Cause non distinguable de façon fiable (déplacé, supprimé, volume démonté, accès perdu) : un texte unique à causes multiples, une seule action corrective (« Relocaliser… » ouvre le sélecteur de dossier système ; le dossier est ensuite revérifié par le helper non sandboxé de Luina Harness ; aucun signet ni accès sandbox à renouveler, voir ARCHITECTURE-PROJETS D9).</li>
+      <li>« Vérifier à nouveau » : le cœur recalcule l’état (utile après avoir rebranché un disque) ; annonce « Dossier retrouvé » ou « Dossier toujours introuvable ».</li>
+      <li>Ordre de focus : titre, bandeau (Relocaliser… en premier), actions, informations, conversations. « Retirer le projet… » ouvre la feuille de confirmation (écran 29).</li>
+      <li>Les conversations restent consultables et « Nouvelle conversation dans ce projet » reste possible : le Chat n’utilise pas le dossier (aucun contexte de dépôt envoyé au modèle dans ce lot).</li>
+      <li>Les actions qui exigent le dossier (Afficher dans le Finder, branche) sont désactivées avec la raison dans le nom accessible.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

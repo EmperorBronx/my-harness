@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Anneau ambre</title>
+<defs>
+<linearGradient id="or" gradientUnits="userSpaceOnUse" x1="297" y1="297" x2="727" y2="727"><stop offset="0" stop-color="#fde5b6"/><stop offset="0.4" stop-color="#f6cd9a"/><stop offset="0.7" stop-color="#f0c088"/><stop offset="1" stop-color="#e0b078"/></linearGradient>
+</defs>
+<path fill="url(#or)" fill-rule="evenodd" d="M204.6 512a307.4 307.4 0 1 0 614.8 0a307.4 307.4 0 1 0 -614.8 0ZM211 512a301 301 0 1 1 602 0a301 301 0 1 1 -602 0Z"/>
+</svg>

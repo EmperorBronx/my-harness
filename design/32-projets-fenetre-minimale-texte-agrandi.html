@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Projets : fenêtre 900 x 600 et texte agrandi</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>32 - Projets : fenêtre minimale 900 x 600 et texte agrandi</h1>
+    <p>Un projet au nom très long, sélectionné. A : barre latérale visible, liste à 260. B : barre latérale masquée (⌃⌘S) et liste réduite (⌥⌘L), pour rendre de la place au détail. Pour le texte agrandi : <a href="32-projets-fenetre-minimale-texte-agrandi.html?scale=1.5">150 %</a> · <a href="32-projets-fenetre-minimale-texte-agrandi.html?scale=2">200 %</a> · <a href="32-projets-fenetre-minimale-texte-agrandi.html">100 %</a> · <a href="32-projets-fenetre-minimale-texte-agrandi.html?theme=dark">sombre</a>. Tout est en rem : liste, détail, boutons et pastilles suivent.</p>
+  </div>
+
+  <div class="pvariant" style="margin-top:0"><h2>A - 900 x 600, barre latérale visible</h2></div>
+  <div class="window is-compact" role="group" aria-label="Fenêtre Luina Harness à la taille minimale, section Projets, barre latérale visible">
+    <aside class="sidebar" style="--s-2:.5rem">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list-a">
+        <div class="pane-head"><h2 id="h-list-a">Projets</h2>
+          <button class="btn btn-icon" type="button" aria-label="Réduire la liste des projets" aria-pressed="false" title="Réduire la liste (⌥⌘L)"><span class="glyph" aria-hidden="true">◧</span></button>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les projets</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="proj-list" aria-label="Liste des projets">
+          <li><button class="proj" type="button"><span class="proj-name truncate">atelier-web</span><span></span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li>
+          <li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">outil-de-migration-des-donnees-clients-version-longue</span><span></span><span class="proj-path truncate">~/Developer/une-organisation/outil-de-migration-des-donnees-clients-version-longue</span><span class="proj-meta truncate">une-organisation/outil-de-migration… · 1 conversation</span></button></li>
+          <li><button class="proj" type="button"><span class="proj-name truncate">carnet-recettes</span><span class="proj-ind is-warn"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>Introuvable</span><span class="proj-path truncate">~/Documents/carnet-recettes</span><span class="proj-meta truncate">mon-compte/carnet-recettes · 2 conversations</span></button></li>
+        </ul>
+        <p class="list-foot">3 projets</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-detail-a">
+        <div class="pane-head conv-head phead">
+          <h1 id="h-detail-a">outil-de-migration-des-donnees-clients-version-longue</h1>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour le projet outil-de-migration-des-donnees-clients-version-longue"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+        <div class="pbody"><div class="pcol">
+          <div class="pactions"><button class="btn btn-primary" type="button" style="white-space:normal">Nouvelle conversation dans ce projet</button><button class="btn" type="button">Afficher dans le Finder</button></div>
+          <section class="pcard" aria-labelledby="h-info-a">
+            <h2 id="h-info-a">Informations</h2>
+            <dl class="pinfo">
+              <div><dt>Dépôt d’origine</dt><dd>github.com/une-organisation/outil-de-migration-des-donnees-clients-version-longue</dd></div>
+              <div><dt>Dossier</dt><dd><span title="/Users/exemple/Developer/une-organisation/outil-de-migration-des-donnees-clients-version-longue">~/Developer/une-organisation/outil-de-migration-des-donnees-clients-version-longue</span></dd></div>
+              <div><dt>Branche courante</dt><dd>fonctionnalite/export-des-donnees-en-lot-avec-un-nom-de-branche-tres-long</dd></div>
+              <div><dt>Ajouté le</dt><dd>28 nov. 2026</dd></div>
+              <div><dt>Conversations</dt><dd>1</dd></div>
+            </dl>
+          </section>
+          <section class="pcard" aria-labelledby="h-convs-a">
+            <header><h2 id="h-convs-a">Conversations du projet</h2><span class="count">1</span></header>
+            <ul class="pconvs"><li><button class="conv" type="button"><span class="conv-title truncate">Stratégie de reprise en cas d’échec partiel d’un import</span><time datetime="2026-11-29">Hier</time><span class="conv-snippet">Il faut séparer l’écriture en lots idempotents et…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li></ul>
+          </section>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>B - 900 x 600, barre latérale masquée (⌃⌘S) + liste réduite (⌥⌘L)</h2>
+    <p>Le détail récupère 844 pt. Les boutons d’en-tête restent visibles ; la pastille porte un avertissement quand le dossier est introuvable.</p></div>
+  <div class="window is-compact is-rail" style="grid-template-columns:1fr" role="group" aria-label="Fenêtre Luina Harness à la taille minimale, Projets, liste réduite, barre latérale masquée">
+    <div class="traffic traffic-float" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="main" style="grid-template-columns:var(--list-w) 1fr">
+      <section class="list-pane is-rail" aria-labelledby="h-list-b">
+        <h2 id="h-list-b" class="sr-only">Projets</h2>
+        <div class="rail-inset" aria-hidden="true"></div>
+        <div class="rail-head" style="min-height:var(--chip)"><button class="btn btn-icon rail-btn" type="button" aria-haspopup="menu" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <button class="btn btn-icon rail-btn" type="button" aria-label="Rechercher dans les projets" title="Rechercher (⌘F) : rouvre la liste"><span class="glyph" aria-hidden="true">⌕</span></button>
+        <hr class="rail-sep" aria-hidden="true">
+        <ul class="rail-list" aria-label="Liste des projets">
+          <li class="rail-item"><button class="chip" type="button" aria-label="atelier-web, 3 conversations"><span aria-hidden="true">A</span></button></li>
+          <li class="rail-item"><button class="chip" type="button" aria-current="true" aria-label="outil-de-migration-des-donnees-clients-version-longue, 1 conversation"><span aria-hidden="true">O</span></button></li>
+          <li class="rail-item"><button class="chip" type="button" aria-label="carnet-recettes, dossier introuvable"><span aria-hidden="true">C</span><span class="chip-ind chip-warn" aria-hidden="true">⚠&#xFE0E;</span></button></li>
+        </ul>
+      </section>
+      <section class="conv-pane" aria-labelledby="h-detail-b">
+        <div class="pane-head conv-head phead">
+          <button class="btn btn-icon rail-btn" type="button" aria-label="Développer la liste des projets" aria-pressed="true" title="Développer la liste (⌥⌘L)"><span class="glyph" aria-hidden="true">◧</span></button>
+          <h1 id="h-detail-b">outil-de-migration-des-donnees-clients-version-longue</h1>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour le projet"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+        <div class="pbody"><div class="pcol">
+          <div class="pactions"><button class="btn btn-primary" type="button">Nouvelle conversation dans ce projet</button><button class="btn" type="button">Afficher dans le Finder</button></div>
+          <section class="pcard" aria-labelledby="h-info-b"><h2 id="h-info-b">Informations</h2>
+            <dl class="pinfo">
+              <div><dt>Dépôt d’origine</dt><dd>github.com/une-organisation/outil-de-migration-des-donnees-clients-version-longue</dd></div>
+              <div><dt>Dossier</dt><dd>~/Developer/une-organisation/outil-de-migration-des-donnees-clients-version-longue</dd></div>
+              <div><dt>Conversations</dt><dd>1</dd></div>
+            </dl></section>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Règles de mise en page (900 x 600 et texte agrandi)</h2>
+    <ul>
+      <li>Largeurs : barre latérale 200 à 280, liste 260 à 360 (ou 56), détail min 440 (SPEC §3.1) : 220 + 260 + 440 = 920 &gt; 900 ; à 900 pt la barre latérale rétrécit à 200 et la liste à 260, le détail garde au moins 440. Si le texte est très agrandi, l’utilisateur masque la barre latérale (⌃⌘S) et/ou réduit la liste (⌥⌘L) : ces deux états sont mémorisés comme dans le Chat. Jamais de réduction automatique.</li>
+      <li>Aucune hauteur fixe : en-tête de détail, boutons, lignes d’informations, étapes de clonage et lignes de liste passent à la ligne ou s’agrandissent. Les lignes de la liste tronquent le nom et le chemin sur 1 ligne (infobulle = texte complet), mais le détail montre toujours le nom, le dépôt et le chemin en entier (retour à la ligne en n’importe quel point).</li>
+      <li>Libellé d’information : étiquette au-dessus de la valeur quand la largeur manque (<code>flex-wrap</code>) ; aucune valeur n’est masquée. Le bouton « Nouvelle conversation dans ce projet » peut passer sur 2 lignes.</li>
+      <li>Les feuilles (Cloner, Ajouter, Retirer) s’allongent et défilent avec le pied de boutons toujours visible ; à 200 % elles occupent la largeur de la fenêtre moins 2 rem.</li>
+      <li>Liste réduite : mêmes règles que le Chat (écran 22) : pastilles de 32 pt (rem), infobulle avec le nom complet, indicateur ⚠ pour un dossier introuvable, point animé pour un clonage en cours (fixe sous Reduce Motion).</li>
+      <li>Non vérifié ici : rendu réel de SwiftUI avec les tailles de texte système maximales ; les maquettes simulent par mise à l’échelle de la racine.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

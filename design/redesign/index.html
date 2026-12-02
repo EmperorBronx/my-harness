@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness v2 — Refonte visuelle (macOS 26 / Liquid Glass)</title>
+<link rel="stylesheet" href="hub-v2.css">
+<script src="hub-v2.js" defer></script>
+</head>
+<body>
+<div class="showcase-shell">
+  <!-- Barre de contrôle de la maquette -->
+  <header class="showcase-bar" aria-label="Contrôles de présentation">
+    <div class="showcase-brand">
+      <span class="showcase-badge">Refonte v2</span>
+      <span class="showcase-title">Luina Harness — macOS 26 Liquid Glass</span>
+      <span class="palette-dots" aria-label="Palette de couleurs">
+        <i style="background:#274653" title="#274653"></i>
+        <i style="background:#299d8f" title="#299d8f"></i>
+        <i style="background:#e9c46a" title="#e9c46a"></i>
+        <i style="background:#f4a261" title="#f4a261"></i>
+        <i style="background:#e76f51" title="#e76f51"></i>
+      </span>
+    </div>
+    <div class="showcase-controls">
+      <div class="seg" id="seg-view" role="group" aria-label="Fenêtre affichée">
+        <button type="button" data-val="main" aria-pressed="true">Fenêtre Luina Harness</button>
+        <button type="button" data-val="settings" aria-pressed="false">Réglages</button>
+      </div>
+      <div class="seg" id="seg-state" role="group" aria-label="État du Chat">
+        <button type="button" data-val="streaming" aria-pressed="true">Streaming</button>
+        <button type="button" data-val="empty" aria-pressed="false">Nouveau</button>
+        <button type="button" data-val="error" aria-pressed="false">Erreur</button>
+      </div>
+      <div class="seg" id="seg-size" role="group" aria-label="Taille de fenêtre">
+        <button type="button" data-val="standard" aria-pressed="true">1280 px</button>
+        <button type="button" data-val="compact" aria-pressed="false">900 px</button>
+      </div>
+      <div class="seg" id="seg-theme" role="group" aria-label="Thème">
+        <button type="button" data-val="light" aria-pressed="true">Clair</button>
+        <button type="button" data-val="dark" aria-pressed="false">Sombre</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barre de sélection de palettes -->
+  <div class="palette-bar" id="palette-bar" role="group" aria-label="Palettes de couleurs">
+    <span class="palette-bar-label">Palettes</span>
+    <button class="palette-btn" type="button" data-palette="petrol" aria-pressed="true">
+      <span class="swatches" aria-hidden="true"><i style="background:#274653"></i><i style="background:#299d8f"></i><i style="background:#e9c46a"></i><i style="background:#e76f51"></i></span>
+      <span>Pétrole &amp; Sable</span>
+    </button>
+    <button class="palette-btn" type="button" data-palette="forest" aria-pressed="false">
+      <span class="swatches" aria-hidden="true"><i style="background:#1f332c"></i><i style="background:#3a7d5c"></i><i style="background:#c9933b"></i><i style="background:#c45a47"></i></span>
+      <span>Forêt &amp; Sauge</span>
+    </button>
+    <button class="palette-btn" type="button" data-palette="indigo" aria-pressed="false">
+      <span class="swatches" aria-hidden="true"><i style="background:#1e2438"></i><i style="background:#4658b5"></i><i style="background:#cf7c4e"></i><i style="background:#c9444c"></i></span>
+      <span>Indigo &amp; Cuivre</span>
+    </button>
+    <button class="palette-btn" type="button" data-palette="plum" aria-pressed="false">
+      <span class="swatches" aria-hidden="true"><i style="background:#2d1e2f"></i><i style="background:#8c4a78"></i><i style="background:#d99b43"></i><i style="background:#d15656"></i></span>
+      <span>Prune &amp; Ambre</span>
+    </button>
+    <button class="palette-btn" type="button" data-palette="prune-ambre" aria-pressed="false">
+      <span class="swatches" aria-hidden="true"><i style="background:#2a1c2d"></i><i style="background:#7d3f69"></i><i style="background:#b36a00"></i><i style="background:#e8a02c"></i></span>
+      <span>Prune &amp; Ambre Luina Harness</span>
+    </button>
+    <button class="palette-btn" type="button" data-palette="nord" aria-pressed="false">
+      <span class="swatches" aria-hidden="true"><i style="background:#2e3440"></i><i style="background:#4c7ca8"></i><i style="background:#5e9e97"></i><i style="background:#bf535c"></i></span>
+      <span>Ardoise &amp; Ciel</span>
+    </button>
+  </div>
+
+  <!-- Fenêtre principale Luina Harness -->
+  <div id="hub-window" class="window has-inspector" role="application" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="side-section-label">Espace</div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li>
+            <button class="side-item" type="button" aria-current="page">
+              <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 14.5 3 17l3.2-.8A6.8 6.8 0 1 0 4.5 14.5Z"/></svg>
+              <span class="label">Chat</span>
+            </button>
+          </li>
+          <li>
+            <button class="side-item" type="button">
+              <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="2"/><path d="m3.5 6 6.5 4.8L16.5 6"/></svg>
+              <span class="label">Mails</span>
+              <span class="pill-soon">Bientôt</span>
+            </button>
+          </li>
+          <li>
+            <button class="side-item" type="button">
+              <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h7.5L16 7v9.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5Z"/><path d="M12.5 3.5V7H16M7 10.5h6M7 13.5h4"/></svg>
+              <span class="label">Notes</span>
+              <span class="pill-soon">Bientôt</span>
+            </button>
+          </li>
+          <li>
+            <button class="side-item" type="button">
+              <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 10 4l6.5 3.5L10 11 3.5 7.5Z"/><path d="M3.5 11.5 10 15l6.5-3.5M3.5 14.5 10 18l6.5-3.5"/></svg>
+              <span class="label">Projets</span>
+              <span class="pill-soon">Bientôt</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+      <div class="side-foot">
+        <button id="open-settings" class="side-item" type="button">
+          <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2M5.05 5.05l1.4 1.4M13.55 13.55l1.4 1.4M14.95 5.05l-1.4 1.4M6.45 13.55l-1.4 1.4"/></svg>
+          <span class="label">Réglages…</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <!-- Liste des conversations -->
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation (⌘N)">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <label class="field">
+            <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+            <span class="sr-only">Rechercher dans les conversations</span>
+            <input type="search" placeholder="Rechercher">
+          </label>
+        </div>
+
+        <div class="conv-list" role="list" aria-label="Liste des conversations">
+          <div class="date-group">Aujourd’hui</div>
+          <button class="conv" type="button" aria-current="true">
+            <span class="conv-title truncate">Plan de migration SwiftData</span>
+            <time datetime="2026-11-30T10:42">10:42</time>
+            <span class="conv-snippet">Voici un plan en trois temps pour migrer sans interrompre l’usage : inventaire, double lecture…</span>
+            <span class="conv-meta"><i class="prov-dot is-anthropic" aria-hidden="true"></i>Claude Sonnet</span>
+          </button>
+
+          <div class="date-group">Cette semaine</div>
+          <button class="conv" type="button">
+            <span class="conv-title truncate">Idées pour le second cerveau</span>
+            <time datetime="2026-11-29">Hier</time>
+            <span class="conv-snippet">Trois pistes : liens bidirectionnels, revue hebdomadaire et indexation locale FTS5.</span>
+            <span class="conv-meta"><i class="prov-dot is-gemini" aria-hidden="true"></i>Gemini Pro</span>
+          </button>
+
+          <button class="conv" type="button">
+            <span class="conv-title truncate">Revue de code du parseur Markdown et de ses cas limites avec les tableaux imbriqués</span>
+            <time datetime="2026-11-24">Lun.</time>
+            <span class="conv-snippet">Le cas des listes imbriquées sur plus de trois niveaux échoue car l’état de pile n’est pas réinitialisé…</span>
+            <span class="conv-meta"><i class="prov-dot is-anthropic" aria-hidden="true"></i>Claude Opus</span>
+          </button>
+
+          <div class="date-group">Novembre</div>
+          <button class="conv" type="button">
+            <span class="conv-title truncate">Test du modèle affiné OpenAI</span>
+            <time datetime="2026-11-20">20 nov.</time>
+            <span class="conv-snippet">Résumé en trois points avec ton sobre et structure actionnable pour le client.</span>
+            <span class="conv-meta"><i class="prov-dot is-openai" aria-hidden="true"></i>Mon modèle affiné</span>
+          </button>
+        </div>
+
+        <div class="list-foot">
+          <span>4 conversations</span>
+          <span>Stockage local</span>
+        </div>
+      </section>
+
+      <!-- Fil de conversation -->
+      <section class="conv-pane" aria-labelledby="h-conv">
+        <div class="pane-head conv-head">
+          <h1 id="h-conv" class="truncate">Plan de migration SwiftData</h1>
+
+          <button id="model-btn" class="model-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Modèle : Claude Sonnet. Changer de modèle pour cette conversation">
+            <i class="prov-dot is-anthropic" aria-hidden="true"></i>
+            <span class="model-label truncate">Claude Sonnet</span>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+          </button>
+
+          <button id="insp-btn" class="btn btn-icon" type="button" aria-label="Masquer l’inspecteur" aria-pressed="true" title="Inspecteur (⌥⌘I)">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M12.5 4v12"/></svg>
+          </button>
+        </div>
+
+        <!-- Popover Sélecteur de modèle -->
+        <div id="model-picker" class="picker" role="menu" aria-label="Modèles">
+          <div class="pick-group" role="group" aria-labelledby="g-anth">
+            <div class="pick-title" id="g-anth"><i class="prov-dot is-anthropic" aria-hidden="true"></i>Anthropic</div>
+            <button class="pick-item" type="button" role="menuitemradio" aria-checked="true" data-prov="is-anthropic">
+              <span class="chk" aria-hidden="true">✓</span><span class="nm">Claude Sonnet</span>
+            </button>
+            <button class="pick-item" type="button" role="menuitemradio" aria-checked="false" data-prov="is-anthropic">
+              <span class="chk" aria-hidden="true"></span><span class="nm">Claude Opus</span>
+            </button>
+            <button class="pick-item" type="button" role="menuitemradio" aria-checked="false" data-prov="is-anthropic">
+              <span class="chk" aria-hidden="true"></span><span class="nm">Claude préversion</span>
+              <span class="tag tag-manual" aria-hidden="true">Manuel</span>
+              <span class="pick-sub" aria-hidden="true">claude-exemple-preview</span>
+            </button>
+          </div>
+          <div class="pick-group" role="group" aria-labelledby="g-oai">
+            <div class="pick-title" id="g-oai"><i class="prov-dot is-openai" aria-hidden="true"></i>OpenAI</div>
+            <button class="pick-item" type="button" role="menuitemradio" aria-checked="false" data-prov="is-openai">
+              <span class="chk" aria-hidden="true"></span><span class="nm">gpt-exemple-1</span>
+            </button>
+            <button class="pick-item" type="button" role="menuitemradio" aria-checked="false" data-prov="is-openai">
+              <span class="chk" aria-hidden="true"></span><span class="nm">Mon modèle affiné</span>
+              <span class="tag tag-manual" aria-hidden="true">Manuel</span>
+              <span class="pick-sub" aria-hidden="true">ft-exemple-perso</span>
+            </button>
+          </div>
+          <hr>
+          <button class="pick-foot" type="button" role="menuitem">Gérer les modèles…</button>
+          <button class="pick-foot" type="button" role="menuitem">Ajouter une clé d’API…</button>
+        </div>
+
+        <!-- État 1 : Streaming -->
+        <div id="state-streaming" class="transcript" role="log" aria-label="Messages de la conversation">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 10:40">
+              <p>Propose-moi un plan de migration de mon stockage Core Data vers SwiftData, en gardant l’app utilisable pendant la transition.</p>
+            </article>
+
+            <article class="msg-ai" aria-label="Claude Sonnet, réponse en cours">
+              <div class="who">
+                <i class="prov-dot is-anthropic" aria-hidden="true"></i>
+                <span>Claude Sonnet</span>
+                <span class="time">10:42</span>
+              </div>
+              <div class="prose">
+                <p>Voici un plan en trois temps pour migrer sans interrompre l’usage ni risquer de perte de données :</p>
+                <ul>
+                  <li><strong>Inventaire</strong> : lister les entités, relations et règles de suppression existantes dans le <code>.xcdatamodeld</code>.</li>
+                  <li><strong>Double lecture</strong> : lire depuis SwiftData, retomber sur Core Data si l’enregistrement n’est pas encore migré.</li>
+                  <li><strong>Bascule par lots</strong> : migrer en arrière-plan par tranches de 200 objets, puis retirer l’ancien <code>NSPersistentContainer</code>.</li>
+                </ul>
+                <div class="code-card">
+                  <div class="code-head">
+                    <span>Swift</span>
+                    <button class="code-copy" type="button">
+                      <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M4 14V5.5A1.5 1.5 0 0 1 5.5 4H14"/></svg>
+                      <span>Copier</span>
+                    </button>
+                  </div>
+                  <pre><code><span class="tok-cm">// Lecture tolérante pendant la transition</span>
+<span class="tok-kw">func</span> fetchConversation(id: <span class="tok-ty">UUID</span>) <span class="tok-kw">async throws</span> -&gt; <span class="tok-ty">Conversation</span>? {
+  <span class="tok-kw">if let</span> item = <span class="tok-kw">try</span> swiftData.fetch(id: id) {
+    <span class="tok-kw">return</span> item
+  }
+  <span class="tok-kw">return try</span> legacyCoreData.fetch(id: id)<span class="caret" aria-hidden="true"></span>
+}</code></pre>
+                </div>
+              </div>
+              <p class="status-line"><span class="spinner" aria-hidden="true"></span>Génération en cours…</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- État 2 : Nouvelle conversation (vide) -->
+        <div id="state-empty" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14.5 3 17l3.2-.8A6.8 6.8 0 1 0 4.5 14.5Z"/></svg>
+          </div>
+          <h2>Par quoi commençons-nous ?</h2>
+          <p>Vos conversations restent en local sur ce Mac. Choisissez un modèle ci-dessus ou écrivez directement votre message.</p>
+          <div class="prompt-chips">
+            <button class="chip" type="button">Relire une fonction Swift</button>
+            <button class="chip" type="button">Structurer une note technique</button>
+            <button class="chip" type="button">Préparer un e-mail client</button>
+          </div>
+        </div>
+
+        <!-- État 3 : Erreur réseau -->
+        <div id="state-error" class="transcript" hidden>
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 10:40">
+              <p>Propose-moi un plan de migration de mon stockage Core Data vers SwiftData.</p>
+            </article>
+            <article class="msg-ai">
+              <div class="who">
+                <i class="prov-dot is-anthropic" aria-hidden="true"></i>
+                <span>Claude Sonnet</span>
+                <span class="time">10:42 · Incomplète</span>
+              </div>
+              <div class="prose">
+                <p>Voici un plan en trois temps pour migrer sans interrompre l’usage : commencez par inventorier vos entités…</p>
+              </div>
+            </article>
+            <div class="banner banner-err" role="alert">
+              <svg class="ic" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 2.5 16.5h15L10 3Z"/><path d="M10 8.5v3.5M10 14.2h.01"/></svg>
+              <div>
+                <h3>Connexion interrompue</h3>
+                <p>Le flux s’est arrêté avant la fin de la réponse. La partie déjà reçue a été conservée.</p>
+                <div class="actions">
+                  <button class="btn btn-primary" type="button">Réessayer</button>
+                  <button class="btn" type="button">Copier la réponse partielle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zone de saisie flottante -->
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message" onsubmit="return false">
+            <label class="sr-only" for="composer-input">Message</label>
+            <textarea id="composer-input" rows="1" placeholder="Écrire un message à Claude Sonnet…" disabled></textarea>
+            <button id="btn-stop" class="btn-send btn-stop" type="button" aria-label="Arrêter la génération" title="Arrêter (⌘.)">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="2"/></svg>
+              <span>Arrêter</span>
+            </button>
+            <button id="btn-send" class="btn-send" type="submit" aria-label="Envoyer le message" disabled hidden>
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5V4.5M5 9.5l5-5 5 5"/></svg>
+            </button>
+          </form>
+          <p class="hint">Entrée pour envoyer · ⇧ Entrée pour un retour à la ligne</p>
+        </div>
+      </section>
+
+      <!-- Scrim de superposition (mode compact) -->
+      <div id="insp-scrim" class="insp-scrim" aria-hidden="true"></div>
+
+      <!-- Inspecteur -->
+      <aside class="inspector" aria-labelledby="h-insp">
+        <div class="inspector-head">
+          <h2 id="h-insp">Inspecteur</h2>
+          <button id="insp-close" class="btn btn-icon" type="button" aria-label="Fermer l’inspecteur" title="Fermer (⌥⌘I)">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5 14.5 14.5M14.5 5.5 5.5 14.5"/></svg>
+          </button>
+        </div>
+
+        <div class="insp-section-label">Informations</div>
+        <div class="insp-card">
+          <dl>
+            <dt>Fournisseur</dt><dd id="insp-prov">Anthropic</dd>
+            <dt>Modèle</dt><dd id="insp-model">Claude Sonnet</dd>
+            <dt>Créée</dt><dd>30 nov., 10:40</dd>
+            <dt>Messages</dt><dd id="insp-msg-count">2</dd>
+          </dl>
+        </div>
+
+        <div class="insp-section-label">Actions</div>
+        <div class="insp-actions">
+          <button id="insp-copy-md" class="btn" type="button">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M4 14V5.5A1.5 1.5 0 0 1 5.5 4H14"/></svg>
+            Copier en Markdown
+          </button>
+          <button class="btn" type="button" id="insp-open-settings">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 3v2M10 15v2M3 10h2M15 10h2"/></svg>
+            Gérer les modèles…
+          </button>
+        </div>
+
+        <div class="insp-foot">
+          <button id="insp-delete" class="btn btn-danger" type="button" style="width:100%">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6h11M8 6V4.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V6M6 6l.8 10a1.5 1.5 0 0 0 1.5 1.5h3.4a1.5 1.5 0 0 0 1.5-1.5L14 6"/></svg>
+            Supprimer la conversation…
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Fenêtre Réglages > Comptes IA -->
+  <section id="hub-settings" class="settings-wrap" aria-label="Fenêtre Réglages">
+    <div class="settings-bar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="settings-title">Comptes IA</div>
+      <span></span>
+    </div>
+    <div class="settings-body">
+      <div class="settings-intro">
+        <p>Les clés d’API sont stockées dans le Trousseau de ce Mac. Luina Harness ne les affiche jamais en entier et ne les envoie qu’au fournisseur concerné.</p>
+      </div>
+
+      <!-- Anthropic -->
+      <article class="provider" aria-labelledby="p-anth">
+        <header class="provider-head">
+          <span class="prov-avatar is-anthropic" aria-hidden="true">A</span>
+          <h2 id="p-anth">Anthropic (Claude)</h2>
+          <span class="badge badge-ok">✓ Valide</span>
+        </header>
+        <div class="provider-body">
+          <div class="key-row">
+            <span class="key-label">Clé d’API</span>
+            <span class="key-val" aria-label="Clé d’API enregistrée, se terminant par a9Qx">••••••••••••••••a9Qx</span>
+          </div>
+          <div class="result-line is-ok" role="status">
+            <span><strong>Connexion réussie.</strong> Testée aujourd’hui à 10:41.</span>
+          </div>
+          <div class="provider-actions">
+            <button class="btn" type="button">Tester la connexion</button>
+            <button class="btn" type="button">Modifier la clé…</button>
+            <button class="btn btn-danger-ghost" type="button">Supprimer la clé…</button>
+          </div>
+        </div>
+        <div class="models-sec">
+          <div class="models-head">
+            <div>
+              <button class="disclosure" type="button" aria-expanded="true" aria-controls="models-anth">
+                <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg>
+                Modèles
+              </button>
+              <p class="models-meta">4 modèles dont 1 ajouté manuellement, 1 masqué</p>
+            </div>
+            <button class="btn" type="button" aria-label="Ajouter un modèle, Anthropic">+ Ajouter</button>
+          </div>
+          <div id="models-anth" class="model-list">
+            <div class="model-row">
+              <div class="model-row-info">
+                <div class="model-row-name">Claude Sonnet</div>
+                <div class="model-row-id">claude-sonnet-4-5</div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher Claude Sonnet"></button>
+            </div>
+            <div class="model-row">
+              <div class="model-row-info">
+                <div class="model-row-name">Claude Opus</div>
+                <div class="model-row-id">claude-opus-4-1</div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher Claude Opus"></button>
+            </div>
+            <div class="model-row">
+              <div class="model-row-info">
+                <div class="model-row-name">Claude préversion <span class="tag tag-manual">Manuel</span></div>
+                <div class="model-row-id">claude-exemple-preview</div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher Claude préversion"></button>
+            </div>
+            <div class="model-row is-hidden">
+              <div class="model-row-info">
+                <div class="model-row-name">Claude Haiku (ancien)</div>
+                <div class="model-row-id">claude-3-haiku</div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Afficher Claude Haiku"></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Google Gemini -->
+      <article class="provider" aria-labelledby="p-gem">
+        <header class="provider-head">
+          <span class="prov-avatar is-gemini" aria-hidden="true">G</span>
+          <h2 id="p-gem">Google Gemini</h2>
+          <span class="badge badge-err">⚠ Invalide</span>
+        </header>
+        <div class="provider-body">
+          <div class="key-row">
+            <span class="key-label">Clé d’API</span>
+            <span class="key-val">••••••••••••••••7Km2</span>
+          </div>
+          <div class="result-line is-err" role="alert">
+            <span><strong>Clé refusée par Google.</strong> Vérifiez que la clé est complète et que l’API Gemini est activée pour ce projet.</span>
+          </div>
+          <div class="provider-actions">
+            <button class="btn btn-primary" type="button">Modifier la clé…</button>
+            <button class="btn" type="button">Tester la connexion</button>
+            <button class="btn btn-danger-ghost" type="button">Supprimer la clé…</button>
+          </div>
+        </div>
+        <div class="models-sec">
+          <div class="models-head">
+            <div>
+              <button class="disclosure" type="button" aria-expanded="false" aria-controls="models-gem">
+                <svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg>
+                Modèles
+              </button>
+              <p class="models-meta">Liste indisponible tant que la clé est refusée · 2 modèles en cache</p>
+            </div>
+            <button class="btn" type="button" aria-label="Ajouter un modèle, Google Gemini">+ Ajouter</button>
+          </div>
+          <div id="models-gem" class="model-list" hidden>
+            <div class="model-row">
+              <div class="model-row-info">
+                <div class="model-row-name">Gemini Pro</div>
+                <div class="model-row-id">gemini-2.5-pro</div>
+              </div>
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Afficher Gemini Pro"></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- OpenAI -->
+      <article class="provider" aria-labelledby="p-oai">
+        <header class="provider-head">
+          <span class="prov-avatar is-openai" aria-hidden="true">O</span>
+          <h2 id="p-oai">OpenAI</h2>
+          <span class="badge">Non configurée</span>
+        </header>
+        <div class="provider-body">
+          <p class="key-label">Aucune clé enregistrée. Ajoutez une clé d’API OpenAI pour utiliser les modèles OpenAI dans le Chat.</p>
+          <div class="provider-actions">
+            <button class="btn btn-primary" type="button">Ajouter une clé…</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+</body>
+</html>

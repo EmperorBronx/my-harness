@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Projets : feuille « Cloner un dépôt »</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>25 - Projets : feuille « Cloner un dépôt » (+ « Ajouter un dossier existant »)</h1>
+    <p>Feuille modale attachée à la fenêtre. A : prête à cloner. B à E : variantes de validation (la feuille reste ouverte, le bouton « Cloner » reste actif). Règles de validation calculées par le cœur, l’interface affiche le résultat.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness avec la feuille Cloner un dépôt">
+    <aside class="sidebar" aria-hidden="true">
+      <div class="traffic"><i></i><i></i><i></i></div>
+      <nav class="side-nav"><ul>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page" tabindex="-1"><i class="glyph">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+    </aside>
+    <div class="main" aria-hidden="true">
+      <section class="list-pane">
+        <div class="pane-head"><h2>Projets</h2></div>
+        <ul class="proj-list">
+          <li><button class="proj" type="button" aria-current="true" tabindex="-1"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span><span class="proj-meta truncate">mon-compte/api-facturation · 1 conversation</span></button></li>
+        </ul>
+      </section>
+      <section class="conv-pane"><div class="pane-head conv-head"><h1 class="truncate">api-facturation</h1></div></section>
+    </div>
+
+    <div class="sheet-scrim">
+      <form class="sheet" style="width:31rem" role="dialog" aria-modal="true" aria-labelledby="sh-t" aria-describedby="sh-d">
+        <div>
+          <h2 id="sh-t">Cloner un dépôt</h2>
+          <p class="intro" id="sh-d">Luina Harness télécharge une copie du dépôt GitHub dans un dossier de ce Mac. Luina Harness n’envoie pas le contenu du dépôt aux modèles d’IA. Si vous lancez ensuite un agent, le CLI Claude Code enverra à Anthropic ce qu’il lit.</p>
+        </div>
+
+        <div class="form-row">
+          <label for="url-a">Adresse du dépôt</label>
+          <div class="field"><input id="url-a" class="mono" type="url" value="https://github.com/mon-compte/atelier-web" aria-describedby="url-a-h" autocapitalize="off" spellcheck="false"></div>
+          <p class="help" id="url-a-h">Adresse de la forme https://github.com/propriétaire/dépôt (avec ou sans .git).</p>
+        </div>
+
+        <div class="form-row">
+          <span class="row-label" id="dest-l" style="font-weight:600">Dossier de destination</span>
+          <div style="display:flex;gap:var(--s-2);flex-wrap:wrap">
+            <div class="field" style="flex:1 1 12rem"><input type="text" readonly value="~/Developer" aria-labelledby="dest-l" title="/Users/exemple/Developer"></div>
+            <button class="btn" type="button">Choisir…</button>
+          </div>
+          <p class="help">Le dépôt sera copié dans « ~/Developer/atelier-web ».</p>
+        </div>
+
+        <div class="form-row">
+          <label for="nom-a">Nom du projet</label>
+          <div class="field"><input id="nom-a" type="text" value="atelier-web" maxlength="60" aria-describedby="nom-a-h"></div>
+          <p class="help" id="nom-a-h">1 à 60 caractères. Par défaut, le nom du dépôt. Le dossier garde le nom du dépôt.</p>
+        </div>
+
+        <div class="result result-busy" role="note" style="background:var(--bg-list)">
+          <i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i>
+          <span><strong>Accès GitHub.</strong> Un dépôt public se clone sans compte. Un dépôt privé demande un compte GitHub configuré dans Réglages &gt; GitHub. <em style="font-style:normal">Compte GitHub : configuré.</em></span>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="button">Annuler</button>
+          <button class="btn btn-primary" type="submit">Cloner</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Variantes de validation et ajout d’un dossier existant</h2>
+    <p>Les messages sont calculés par le cœur (analyse d’URL, doublons, état du dossier) et seulement affichés. Après la première erreur, la validation continue à la frappe.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell">
+      <figcaption><strong>B - Adresse non reconnue, aucun dossier choisi</strong> (non bloquant à la frappe ; au clic sur « Cloner » le clonage ne démarre pas et le focus va au champ)</figcaption>
+      <div class="pstatic"><form class="sheet" aria-label="Cloner un dépôt, adresse non reconnue">
+        <h2>Cloner un dépôt</h2>
+        <div class="form-row"><label for="url-b">Adresse du dépôt</label>
+          <div class="field is-error"><input id="url-b" class="mono" type="url" value="github.com/mon-compte" aria-invalid="true" aria-describedby="url-b-e"></div>
+          <p class="field-error" id="url-b-e"><i class="glyph" aria-hidden="true">⊗</i><span>Cette adresse ne ressemble pas à un dépôt GitHub. Exemple : https://github.com/propriétaire/dépôt</span></p></div>
+        <div class="form-row"><span style="font-weight:600">Dossier de destination</span>
+          <div style="display:flex;gap:var(--s-2);flex-wrap:wrap"><div class="field is-readonly" style="flex:1 1 12rem"><input type="text" readonly value="" placeholder="Aucun dossier choisi" aria-label="Dossier de destination"></div><button class="btn" type="button">Choisir…</button></div></div>
+        <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="submit">Cloner</button></div>
+      </form></div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>C - Dépôt déjà ajouté</strong> (doublon : même dépôt d’origine ou même dossier)</figcaption>
+      <div class="pstatic"><form class="sheet" aria-label="Cloner un dépôt, dépôt déjà ajouté">
+        <h2>Cloner un dépôt</h2>
+        <div class="form-row"><label for="url-c">Adresse du dépôt</label>
+          <div class="field is-error"><input id="url-c" class="mono" type="url" value="https://github.com/mon-compte/atelier-web.git" aria-invalid="true" aria-describedby="url-c-e"></div>
+          <p class="field-error" id="url-c-e"><i class="glyph" aria-hidden="true">⊗</i><span>Ce dépôt est déjà dans vos projets sous le nom « atelier-web ».</span></p>
+          <div><button class="btn btn-link" type="button">Ouvrir le projet « atelier-web »</button></div></div>
+        <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="submit">Cloner</button></div>
+      </form></div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>D - Le dossier de destination existe déjà</strong> (calculé dès que dossier + nom sont connus ; le clonage n’écrase jamais un dossier non vide)</figcaption>
+      <div class="pstatic"><form class="sheet" aria-label="Cloner un dépôt, dossier existant">
+        <h2>Cloner un dépôt</h2>
+        <div class="form-row"><span style="font-weight:600">Dossier de destination</span>
+          <div style="display:flex;gap:var(--s-2);flex-wrap:wrap"><div class="field is-error" style="flex:1 1 12rem"><input type="text" readonly value="~/Developer" aria-label="Dossier de destination" aria-invalid="true" aria-describedby="dest-d-e"></div><button class="btn" type="button">Choisir…</button></div>
+          <p class="field-error" id="dest-d-e"><i class="glyph" aria-hidden="true">⊗</i><span>Le dossier « atelier-web » existe déjà dans « ~/Developer » et n’est pas vide. Choisissez un autre dossier de destination.</span></p></div>
+        <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="submit">Cloner</button></div>
+      </form></div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>E - « Ajouter un dossier existant »</strong> : second bouton (⌘O), le sélecteur de dossier s’ouvre d’abord, puis cette feuille courte</figcaption>
+      <div class="pstatic"><form class="sheet" aria-label="Ajouter un dossier existant">
+        <div><h2>Ajouter un dossier existant</h2>
+          <p class="intro">Luina Harness retient l’emplacement de ce dossier. Aucun fichier n’est copié, déplacé ou modifié.</p></div>
+        <div class="form-row"><span style="font-weight:600">Dossier</span>
+          <div class="field is-readonly"><input type="text" readonly value="~/Developer/scripts-maison" aria-label="Dossier choisi" title="/Users/exemple/Developer/scripts-maison"></div>
+          <p class="help">Dépôt d’origine détecté : github.com/mon-compte/scripts-maison.</p></div>
+        <div class="form-row"><label for="nom-e">Nom du projet</label>
+          <div class="field"><input id="nom-e" type="text" value="scripts-maison" maxlength="60"></div></div>
+        <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="submit">Ajouter le projet</button></div>
+      </form></div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>F - Dossier refusé</strong> (message à la place de la feuille E, bouton « Choisir un autre dossier… »)</figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert">
+        <i class="glyph" aria-hidden="true">⊗</i>
+        <div><h3>Ce dossier n’est pas un dépôt Git</h3><p>Luina Harness n’ajoute que des dossiers qui contiennent un dépôt Git. Choisissez le dossier du dépôt lui-même, pas un dossier qui le contient.</p>
+        <div class="actions"><button class="btn btn-primary" type="button">Choisir un autre dossier…</button><button class="btn" type="button">Annuler</button></div></div>
+      </div></div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>H - Outils en ligne de commande manquants</strong> (précondition vérifiée avant d’ouvrir la feuille : Luina Harness s’appuie sur le programme « git » fourni par Apple ; aucune fenêtre d’installation système n’est déclenchée par Luina Harness)</figcaption>
+      <div class="pstatic"><div class="banner banner-warn" role="alert">
+        <i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>
+        <div><h3>Les outils en ligne de commande d’Apple sont requis</h3>
+        <p>Pour cloner un dépôt, Luina Harness utilise Git, qui fait partie des outils en ligne de commande d’Apple. Ils ne sont pas installés sur ce Mac. Ouvrez le Terminal, tapez <span class="cmd">xcode-select --install</span> et suivez les étapes d’Apple, puis revenez ici. Luina Harness n’installe rien à votre place. Ajouter un dossier existant reste possible.</p>
+        <div class="actions"><button class="btn btn-primary" type="button">Vérifier à nouveau</button><button class="btn" type="button">Copier la commande</button><button class="btn" type="button">Ouvrir le Terminal</button><button class="btn" type="button">Annuler</button></div></div>
+      </div></div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>G - Nom invalide</strong> (vide ou plus de 60 caractères)</figcaption>
+      <div class="pstatic"><div class="form-row"><label for="nom-g">Nom du projet</label>
+        <div class="field is-error"><input id="nom-g" type="text" value="" aria-invalid="true" aria-describedby="nom-g-e"></div>
+        <p class="field-error" id="nom-g-e"><i class="glyph" aria-hidden="true">⊗</i><span>Saisissez un nom de 1 à 60 caractères.</span></p>
+        <p class="field-error"><i class="glyph" aria-hidden="true">⊗</i><span>Le nom est trop long (74 caractères, 60 au maximum).</span></p></div></div>
+    </figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Feuille : <code>role=dialog</code> modal « Cloner un dépôt » ; focus initial dans « Adresse du dépôt » (si le presse-papiers contient une adresse GitHub, elle n’est pas collée automatiquement : confidentialité). Ordre : Adresse, Choisir…, Nom du projet, Annuler, Cloner. ↩ = Cloner, Échap = Annuler. Piège de focus ; retour au bouton déclencheur à la fermeture.</li>
+      <li>Erreurs : texte + icône + contour épaissi, <code>aria-invalid</code>, message lié par <code>aria-describedby</code> et annoncé. Jamais la couleur seule.</li>
+      <li>Nom du projet : pré-rempli avec le nom du dépôt tant que l’utilisateur ne l’a pas modifié.</li>
+      <li>Mention d’accès GitHub : « Compte GitHub : configuré » ou « aucun compte configuré » (avec bouton « Ouvrir Réglages &gt; GitHub »). Le jeton n’est jamais affiché.</li>
+      <li>Doublon de dépôt (C) : même dépôt d’origine, comparé sans casse, sans « .git » final, sans barre finale. Le cœur renvoie le projet existant.</li>
+      <li>Outils en ligne de commande manquants (H) : la détection est faite par le cœur avant d’ouvrir la feuille (ou à l’ouverture) ; la feuille est alors remplacée par ce message (alerte annoncée, focus sur le titre). « Cloner » n’est pas proposé ; « Ajouter un dossier existant » reste disponible. Point ouvert : la commande exacte à afficher et l’absence d’invite système à vérifier sur un Mac sans outils. Le même message sert dans l’écran 27 si l’absence est découverte au moment du clonage.</li>
+      <li>Verre : la feuille elle-même est le composant système (verre système) ; champs et notes à l’intérieur = contenu. Aucun verre sur verre.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

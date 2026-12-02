@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : feuille « Lancer un agent » et consentement à l’autonomie complète (par projet)</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>34 - Feuille « Lancer un agent » (+ consentement à l’autonomie complète, par projet)</h1>
+    <p>Feuille modale attachée à la fenêtre. A : feuille de lancement (l’autonomie complète est déjà autorisée <strong>pour ce projet</strong>). B : étape de consentement, <strong>distincte</strong>, affichée avant A <strong>la première fois qu’on lance un agent dans un projet donné</strong> ; l’accord est mémorisé pour ce projet seulement, versionné, révocable. Un projet cloné récemment n’est jamais autorisé d’office. Règles (disponibilité, longueur, consentement requis, plafond d’agents) calculées par le cœur ; l’interface affiche le résultat.</p>
+    <p><strong>(mis à jour 2026-12-01 : revue de sécurité)</strong> La feuille A affiche maintenant la <strong>provenance du dépôt</strong>, le <strong>mode</strong> (normal ou isolé), l’<strong>aperçu avant lancement</strong> (ce que le helper a détecté dans le dépôt : état « Rien à signaler » ou « À examiner ») et les <strong>protections de l’agent</strong> (des réglages, jamais une garantie d’isolement). Le consentement B passe à <strong>13 points</strong> (F-26). Variantes E (« Relancer… » : consigne préremplie avec l’aperçu de 200 caractères), F (dépôt tiers : mode isolé proposé, inspection « À examiner »), G (accord invalidé : provenance modifiée). <strong>(2026-12-01)</strong> H (notifications : phrase d’explication au premier lancement, PA-7 tranché ; état « refusé »).</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness avec la feuille Lancer un agent">
+    <aside class="sidebar" aria-hidden="true">
+      <div class="traffic"><i></i><i></i><i></i></div>
+      <nav class="side-nav"><ul>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page" tabindex="-1"><i class="glyph">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+    </aside>
+    <div class="main" aria-hidden="true">
+      <section class="list-pane"><div class="pane-head"><h2>Projets</h2></div>
+        <ul class="proj-list"><li><button class="proj" type="button" aria-current="true" tabindex="-1"><span class="proj-name truncate">atelier-web</span><span></span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li></ul></section>
+      <section class="conv-pane"><div class="pane-head conv-head"><h1 class="truncate">atelier-web</h1></div></section>
+    </div>
+
+    <div class="sheet-scrim" style="padding-top:1.5rem">
+      <form class="sheet" style="width:35rem" role="dialog" aria-modal="true" aria-labelledby="sh-t" aria-describedby="sh-d">
+        <div>
+          <h2 id="sh-t">Lancer un agent</h2>
+          <p class="intro" id="sh-d">Luina Harness lance le CLI Claude Code dans le dossier du projet pour qu’il réalise la consigne ci-dessous.</p>
+        </div>
+
+        <div class="target" role="group" aria-label="Projet cible">
+          <span class="k">Projet cible</span>
+          <span class="v"><strong>atelier-web</strong> · branche main</span>
+          <span class="v" title="/Users/exemple/Developer/atelier-web">Dossier : ~/Developer/atelier-web</span>
+          <span class="v">Provenance du dépôt : <span class="ptag"><i class="glyph" aria-hidden="true">✓</i>Votre dépôt</span> cloné depuis mon-compte/atelier-web</span>
+          <span class="v">Autonomie complète : autorisée pour ce projet depuis le 30 nov. 2026 · <button class="btn btn-link" type="button">Retirer l’accord…</button></span>
+          <span class="v">Mode : <strong>normal</strong> · configuration chargée : <strong>la vôtre uniquement</strong> (ni hooks, ni .mcp.json, ni réglages du dépôt) · commandes dans le bac à sable du CLI (un réglage, pas une isolation)</span>
+        </div>
+
+        <section class="insp-card" aria-labelledby="insp-t">
+          <header><h3 id="insp-t">Ce que Luina Harness a trouvé dans le dépôt</h3><span class="insp-st is-review"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>À examiner : 2 sur 5</span></header>
+          <p class="help" style="margin:0">Aperçu avant lancement : lecture des fichiers du dossier par le helper de Luina Harness. Rien n’a été exécuté. « À examiner » ne bloque pas le lancement ; « Rien à signaler » ne prouve pas que le dépôt est sûr.</p>
+          <ul class="insp-list" aria-label="Résultat de l’inspection du dépôt">
+            <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Rien à signaler</span><div><strong>Dossier <span class="cmd">.claude/</span></strong><span class="d">Absent. Il pourrait contenir des réglages, des commandes et des hooks du CLI.</span></div></li>
+            <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Rien à signaler</span><div><strong>Fichier <span class="cmd">.mcp.json</span></strong><span class="d">Absent. Il pourrait déclarer des serveurs MCP à lancer.</span></div></li>
+            <li><span class="insp-st is-review"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>À examiner</span><div><strong>Fichier <span class="cmd">CLAUDE.md</span></strong><span class="d">Présent (2,1 Ko). Il contient des instructions que l’agent peut suivre. Lisez-le avant de lancer. <button class="btn btn-link" type="button">Afficher dans le Finder</button></span></div></li>
+            <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Rien à signaler</span><div><strong>Hooks exécutables</strong><span class="d">Aucun fichier exécutable dans les dossiers de hooks du dépôt.</span></div></li>
+            <li><span class="insp-st is-review"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>À examiner</span><div><strong>Liens sortants</strong><span class="d">3 adresses vers des sites extérieurs dans <span class="cmd">CLAUDE.md</span> et <span class="cmd">README.md</span>. Elles ne sont suivies que si l’accès web de l’agent est activé.</span></div></li>
+          </ul>
+        </section>
+
+        <section class="insp-card" aria-labelledby="prot-t">
+          <header><h3 id="prot-t">Protections de l’agent</h3><span class="tag">Réglages, pas une isolation</span></header>
+          <ul class="insp-list" aria-label="Protections appliquées à cet agent">
+            <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Activées</span><div><strong>Règles de refus sur des chemins sensibles</strong><span class="d">Le CLI est configuré pour refuser de lire ou d’écrire des endroits comme les clés SSH, la configuration GitHub, les réglages du CLI et les fichiers de démarrage du shell. Ce sont des règles, pas un mur : une commande peut parfois les contourner.</span></div></li>
+            <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Désactivé</span><div><strong>Accès web de l’agent</strong><span class="d">Recherche et lecture de pages web coupées par défaut. <button class="btn btn-link" type="button">Activer pour ce projet…</button> (demande une confirmation et augmente le risque de fuite de données).</span></div></li>
+            <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Activé</span><div><strong>Git de l’agent sans vos identifiants</strong><span class="d">L’agent utilise une configuration Git à part, sans vos identifiants : par défaut, il ne pousse pas de modifications vers GitHub avec vos droits.</span></div></li>
+          </ul>
+        </section>
+
+        <div class="form-row">
+          <label for="brief">Consigne pour l’agent</label>
+          <div class="field is-area"><textarea id="brief" aria-describedby="brief-h brief-c" placeholder="Par exemple : ajoute des tests unitaires pour le parseur Markdown, puis corrige les échecs.">Ajoute des tests unitaires pour le parseur Markdown, en particulier pour les listes imbriquées, puis lance la suite de tests et corrige les échecs.</textarea></div>
+          <p class="help" id="brief-h">Décrivez ce que l’agent doit faire. Ne collez pas de clé, de mot de passe ni de jeton. Luina Harness ne conserve que les 200 premiers caractères de la consigne (un aperçu) dans son historique, sur ce Mac ; le CLI peut garder ses propres transcriptions (voir le consentement).</p>
+          <p class="counter" id="brief-c">139 / 20 000 caractères</p>
+        </div>
+
+        <div class="banner banner-warn" role="alert" aria-label="Modifications non enregistrées dans Git" style="padding:var(--s-3)">
+          <i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>
+          <div>
+            <h3>Ce dossier contient des modifications non enregistrées dans Git</h3>
+            <p style="color:var(--fg)">2 fichiers modifiés, 1 fichier non suivi. Luina Harness n’annule rien : si l’agent les modifie ou les supprime, ils ne seront pas récupérables. Enregistrez-les ou mettez-les de côté avant de lancer. Vous pouvez lancer quand même.</p>
+          </div>
+        </div>
+
+        <div class="banner banner-warn" role="group" aria-label="Autonomie complète" style="padding:var(--s-3)">
+          <i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>
+          <div>
+            <h3><span class="auto auto-lg"><i class="glyph" aria-hidden="true" style="font-size:inherit">⚡&#xFE0E;</i>Autonomie complète</span></h3>
+            <p style="color:var(--fg)">L’agent n’attendra pas votre confirmation avant chaque action : il peut lire, créer, modifier et supprimer des fichiers et lancer des commandes. Luina Harness ne l’isole pas : rien ne garantit qu’il reste dans le dossier du projet. Vous pouvez l’arrêter à tout moment avec « Arrêter l’agent » ou ⌥⌘. : l’arrêt est immédiat, sans confirmation.</p>
+            <p style="color:var(--fg)">L’agent agit avec vos droits et pourrait accéder à d’autres données de votre Mac, y compris à vos mots de passe enregistrés.</p>
+            <p class="sub">Luina Harness n’annule pas les modifications de l’agent. Une exécution est limitée à 2 heures.</p>
+          </div>
+        </div>
+
+        <div class="result result-busy privacy" role="note" style="background:var(--bg-list)">
+          <i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i>
+          <span><strong>Confidentialité.</strong> Le CLI Claude Code envoie à Anthropic ce qu’il lit (fichiers du projet, résultats de commandes) et votre consigne. Luina Harness n’envoie rien lui-même. Le CLI utilise sa propre connexion et sa propre configuration, y compris le modèle : Luina Harness n’y touche pas.</span>
+        </div>
+
+        <div class="result result-busy" role="group" aria-labelledby="ntf-t" aria-describedby="ntf-d" style="background:var(--bg-list)">
+          <i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i>
+          <span><strong id="ntf-t">Notifications de fin d’exécution (première fois).</strong> <span id="ntf-d">Si vous le souhaitez, Luina Harness peut vous prévenir quand cet agent se termine, échoue ou est interrompu pendant que vous travaillez ailleurs. macOS vous demandera votre autorisation juste après « Lancer ». Vous pouvez refuser : l’agent se lance dans tous les cas, et la fin reste visible dans Luina Harness. Une notification ne contient que le nom du projet et l’état, jamais la sortie de l’agent.</span></span>
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="button">Annuler</button>
+          <button class="btn btn-primary" type="submit" aria-keyshortcuts="Meta+Return">Lancer <span class="kbd" style="color:inherit;opacity:.8;font-weight:400">⌘↩</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>B - Consentement pour ce projet (étape distincte, avant la feuille de lancement)</h2>
+    <p>Affichée <strong>la première fois qu’on lance un agent dans ce projet</strong> (même si d’autres projets sont déjà autorisés), puis à nouveau si le texte change (version) ou si l’accord a été retiré. Un projet qui vient d’être cloné n’est jamais autorisé d’office. L’accord est rappelé de façon discrète par la pastille « Autonomie complète » partout. Le bouton d’activation reste désactivé tant que la case n’est pas cochée. Focus initial sur « Annuler » ; ↩ et Échap = Annuler.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B1 - Consentement pour « atelier-web »</strong> (case non cochée)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><form class="sheet" role="dialog" aria-modal="true" aria-labelledby="c-t" aria-describedby="c-d">
+        <div><h2 id="c-t">Autoriser l’autonomie complète sur « atelier-web » ?</h2>
+          <p class="intro" id="c-d">Pour travailler, un agent Claude Code agit sans vous demander de confirmation avant chaque action. Voici ce que cela signifie pour ce projet.</p></div>
+        <ul class="consent-list">
+          <li><i class="glyph" aria-hidden="true">•</i><span>Il peut <strong>lire, créer, modifier et supprimer des fichiers</strong> et <strong>lancer des commandes</strong> sur ce Mac (installer des logiciels, utiliser Git, accéder au réseau…), avec vos droits.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span><strong>Il agit avec vos droits</strong> et pourrait accéder à d’autres données de votre Mac, y compris à vos mots de passe enregistrés (les clés d’API et le jeton GitHub de Luina Harness sont dans le Trousseau). <em>(phrase validée par l’utilisateur, PA-22 TRANCHÉ ; parenthèse sur le Trousseau exacte jusqu’à PA-25)</em></span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span>Il est lancé dans le dossier du projet, mais <strong>Luina Harness ne l’isole pas</strong> : rien ne garantit qu’il n’agira pas ailleurs sur votre Mac.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span><strong>Luina Harness n’annule rien.</strong> Les fichiers modifiés ou supprimés par l’agent ne sont pas restaurés, même si vous l’arrêtez.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span>Il peut <strong>suivre des instructions cachées dans les fichiers qu’il lit</strong> (un dépôt dont vous ne maîtrisez pas l’auteur, par exemple). Réservez les agents aux dépôts de confiance. Avant chaque lancement, Luina Harness vous montre ce qu’il a détecté dans le dépôt ; cet aperçu ne prouve pas que le dépôt est sûr.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span><strong>Configuration du dépôt, mode isolé :</strong> par défaut, le CLI ne charge que <strong>votre</strong> configuration, pas les hooks, serveurs MCP ni réglages du dépôt (un dépôt hostile pourrait y cacher du code à exécuter). Pour un dépôt qui n’est pas le vôtre, le <strong>mode isolé</strong> est proposé par défaut. Luina Harness ne propose pas, dans cette version, de faire confiance à la configuration d’un dépôt.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span><strong>Bac à sable des commandes et mode isolé :</strong> ce sont des <strong>réglages</strong> du CLI, <strong>jamais une garantie d’isolement</strong>. Le bac à sable (activé par défaut) limite où les commandes shell écrivent et où elles se connectent ; il <strong>ne couvre pas</strong> les outils de lecture et d’écriture de fichiers, ni les hooks.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span><strong>Protections de départ :</strong> des règles de refus sur des chemins sensibles (clés SSH, configuration GitHub, réglages du CLI, fichiers de démarrage du shell), l’accès web coupé, et un Git sans vos identifiants (pas d’envoi vers GitHub avec vos droits par défaut). Elles réduisent des risques précis ; elles ne remplacent pas une isolation.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span><strong>Fuite par le web :</strong> si vous activez l’accès web pour ce projet, l’agent peut envoyer des données de votre Mac vers Internet, par exemple en suivant une instruction cachée dans un fichier.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span><strong>Transcriptions du CLI :</strong> le CLI Claude Code conserve ses propres transcriptions de session dans le dossier <span class="cmd">~/.claude</span> de ce Mac (consignes, extraits de fichiers, sorties de commandes). Luina Harness ne les gère pas et ne les efface pas. Luina Harness ne garde de la consigne que les 200 premiers caractères.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span>Le CLI envoie à Anthropic ce qu’il lit. Luina Harness n’envoie rien lui-même.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span><strong>Changement de provenance :</strong> cet accord est lié à ce dossier et à son dépôt d’origine. Si le dossier est remplacé ou si le dépôt d’origine change, l’accord n’est plus valable et il est redemandé.</span></li>
+          <li><i class="glyph" aria-hidden="true">•</i><span>Vous pouvez l’arrêter à tout moment : bouton « Arrêter l’agent » toujours visible, ou ⌥⌘. L’arrêt est immédiat, sans confirmation (l’agent a 5 secondes pour s’arrêter, puis l’arrêt est forcé). Un programme que l’agent a détaché peut continuer à tourner. Une exécution est limitée à 2 heures.</span></li>
+        </ul>
+        <div class="check"><input id="ck1" type="checkbox"><label for="ck1">Je comprends et j’accepte que l’agent agisse sans confirmation dans ce projet.</label></div>
+        <p class="help" style="margin:0">Cet accord vaut <strong>pour « atelier-web » uniquement</strong>. Vous pourrez le retirer depuis le détail du projet ou dans Réglages &gt; Agents. Les autres projets demanderont leur propre accord.</p>
+        <div class="actions"><button class="btn is-focus" type="button">Annuler</button><button class="btn btn-primary" type="button" disabled aria-disabled="true" aria-label="Autoriser l’autonomie complète sur atelier-web. Cochez d’abord la case de confirmation">Autoriser sur ce projet</button></div>
+      </form></div></figure>
+
+    <figure class="pcell"><figcaption><strong>B2 - Consentement coché</strong> (le bouton s’active ; il mène à la feuille A)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><form class="sheet" role="dialog" aria-modal="true" aria-labelledby="c2-t">
+        <div><h2 id="c2-t">Autoriser l’autonomie complète sur « atelier-web » ?</h2>
+          <p class="intro">Les treize points ci-dessus (lus avant la case) restent affichés ; ils ne sont jamais repliés.</p></div>
+        <div class="check"><input id="ck2" type="checkbox" checked><label for="ck2">Je comprends et j’accepte que l’agent agisse sans confirmation dans ce projet.</label></div>
+        <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary is-focus" type="button">Autoriser sur ce projet</button></div>
+      </form></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Consigne vide ou trop longue</strong> (la feuille reste ouverte, « Lancer » reste actif ; le cœur refuse et le focus revient au champ)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list);display:grid;gap:var(--s-3)">
+        <div class="form-row"><label for="b1">Consigne pour l’agent</label>
+          <div class="field is-area is-error"><textarea id="b1" aria-invalid="true" aria-describedby="b1-e" style="min-height:3rem"></textarea></div>
+          <p class="field-error" id="b1-e"><i class="glyph" aria-hidden="true">⊗</i><span>Saisissez une consigne.</span></p></div>
+        <div class="form-row"><label for="b2">Consigne pour l’agent</label>
+          <div class="field is-area is-error"><textarea id="b2" aria-invalid="true" aria-describedby="b2-e b2-c" style="min-height:3rem">Voici le cahier des charges complet… (21 300 caractères)</textarea></div>
+          <p class="field-error" id="b2-e"><i class="glyph" aria-hidden="true">⊗</i><span>La consigne est trop longue (21 300 caractères, 20 000 au maximum). Raccourcissez-la, ou écrivez le détail dans un fichier du projet et demandez à l’agent de le lire.</span></p>
+          <p class="counter is-err" id="b2-c">21 300 / 20 000 caractères</p></div>
+      </div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Lancement impossible</strong> (réponse du cœur à « Lancer » : la feuille affiche la cause, la consigne est conservée)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list);display:grid;gap:var(--s-3)">
+        <div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Un agent est déjà en cours sur ce projet</h3><p>Deux agents autonomes dans le même dossier modifieraient les mêmes fichiers en même temps. Attendez la fin de l’exécution en cours, ou arrêtez-la.</p><div class="actions"><button class="btn btn-primary" type="button">Afficher l’exécution en cours</button><button class="btn" type="button">Fermer</button></div></div></div>
+        <div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><div><h3>Trois agents sont déjà en cours</h3><p>Luina Harness limite le nombre d’agents simultanés à 3 sur ce Mac. Attendez la fin de l’un d’eux, ou arrêtez-en un. Votre consigne est conservée dans cette feuille.</p><div class="actions"><button class="btn btn-primary" type="button">Voir les agents en cours</button><button class="btn" type="button">Fermer</button></div></div></div>
+        <div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><div><h3>Claude Code n’est plus disponible</h3><p>Luina Harness ne le trouve plus, il n’est plus connecté, ou ce n’est pas le programme signé par Anthropic. Votre consigne est conservée dans cette feuille.</p><div class="actions"><button class="btn btn-primary" type="button">Voir comment corriger</button><button class="btn" type="button">Fermer</button></div></div></div>
+      </div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - « Relancer… » : consigne préremplie avec l’aperçu</strong> (décision PA-4, mis à jour 2026-12-01 : Luina Harness ne conserve que 200 caractères ; la feuille redemande la consigne)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list);display:grid;gap:var(--s-3)">
+        <div class="banner banner-info" role="note"><i class="glyph" aria-hidden="true">ⓘ</i><div><h3>Consigne préremplie avec l’aperçu conservé</h3><p>Luina Harness ne garde que les 200 premiers caractères d’une consigne. La consigne d’origine était plus longue (1 240 caractères) : complétez-la ou réécrivez-la avant de lancer.</p></div></div>
+        <div class="form-row"><label for="e1">Consigne pour l’agent</label>
+          <div class="field is-area"><textarea id="e1" aria-describedby="e1-c" style="min-height:4rem">Ajoute des tests unitaires pour le parseur Markdown, en particulier pour les listes imbriquées, puis lance la suite de tests et corrige les échecs. Ensuite, mets à jour le fichier CHANGELOG.md en dé</textarea></div>
+          <p class="counter" id="e1-c">200 / 20 000 caractères</p></div>
+        <p class="help" style="margin:0">Le consentement, le mode, l’aperçu avant lancement et les protections sont réévalués à chaque relance. Rien ne s’exécute avant « Lancer » (⌘↩).</p>
+      </div></figure>
+
+    <figure class="pcell"><figcaption><strong>F - Dépôt tiers : mode isolé proposé par défaut</strong> (provenance et aperçu avant lancement ; mis à jour 2026-12-01)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list);display:grid;gap:var(--s-3)">
+        <div class="target" role="group" aria-label="Projet cible">
+          <span class="k">Projet cible</span>
+          <span class="v"><strong>parseur-markdown</strong> · branche main</span>
+          <span class="v">Provenance du dépôt : <span class="ptag ptag-warn"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>Dépôt tiers</span> cloné depuis un autre compte GitHub (jlemaire/parseur-markdown)</span>
+        </div>
+        <fieldset class="mode-set" style="border:1px solid var(--sep);border-radius:var(--r-control);padding:var(--s-3);display:grid;gap:var(--s-2);margin:0">
+          <legend style="font-weight:600;padding:0 var(--s-1)">Mode de l’agent</legend>
+          <label style="display:flex;gap:var(--s-2);align-items:flex-start"><input type="radio" name="mode" checked style="margin-top:.2rem"><span><strong>Mode isolé</strong> (proposé pour ce dépôt)<span class="help" style="display:block">Le CLI ne charge aucune configuration : ni la vôtre, ni celle du dépôt. C’est un réglage qui réduit des risques ; ce n’est pas une garantie d’isolement. [HYPOTHÈSE : étendue exacte à confirmer au spike S4]</span></span></label>
+          <label style="display:flex;gap:var(--s-2);align-items:flex-start"><input type="radio" name="mode" style="margin-top:.2rem"><span><strong>Mode normal</strong> (votre configuration seulement)<span class="help" style="display:block">Choisir ce mode pour un dépôt tiers demande une confirmation.</span></span></label>
+        </fieldset>
+        <section class="insp-card" aria-labelledby="f-insp-t">
+          <header><h3 id="f-insp-t">Ce que Luina Harness a trouvé dans le dépôt</h3><span class="insp-st is-review"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>À examiner : 4 sur 5</span></header>
+          <ul class="insp-list" aria-label="Résultat de l’inspection du dépôt">
+            <li><span class="insp-st is-review"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>À examiner</span><div><strong>Dossier <span class="cmd">.claude/</span></strong><span class="d">Présent : 1 fichier de réglages et 2 commandes. Non chargés par défaut.</span></div></li>
+            <li><span class="insp-st is-review"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>À examiner</span><div><strong>Fichier <span class="cmd">.mcp.json</span></strong><span class="d">Présent : déclare 1 serveur MCP. Non lancé par défaut.</span></div></li>
+            <li><span class="insp-st is-review"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>À examiner</span><div><strong>Hooks exécutables</strong><span class="d">2 fichiers exécutables dans les dossiers de hooks du dépôt.</span></div></li>
+            <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Rien à signaler</span><div><strong>Liens sortants</strong><span class="d">Aucun lien vers un site extérieur dans les fichiers d’instructions.</span></div></li>
+          </ul>
+        </section>
+        <p class="help" style="margin:0">Pour un <strong>dossier existant</strong> que l’origine du dépôt ne permet pas d’attribuer à votre compte, la provenance affichée est « Dossier existant, auteur inconnu » et le mode isolé est aussi proposé. [HYPOTHÈSE : règle de classement à confirmer avec le helper]</p>
+      </div></figure>
+
+    <figure class="pcell"><figcaption><strong>G - Accord invalidé : le dépôt a changé de provenance</strong> (le helper refuse le lancement ; l’accord est redemandé avec le texte complet)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list);display:grid;gap:var(--s-3)">
+        <div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><div><h3>Votre accord n’est plus valable pour « atelier-web »</h3><p>Le dossier ou le dépôt d’origine de ce projet n’est plus celui pour lequel vous aviez donné votre accord (dépôt d’origine modifié, ou dossier remplacé). Relisez ce qui a changé, puis autorisez à nouveau si vous le souhaitez. Votre consigne est conservée dans cette feuille.</p><div class="actions"><button class="btn btn-primary" type="button">Relire et autoriser à nouveau…</button><button class="btn" type="button">Fermer</button></div></div></div>
+        <p class="help" style="margin:0">Mêmes causes d’invalidation : texte de consentement modifié, ou réglage affaibli sans confirmation (le helper refuse).</p>
+      </div></figure>
+
+    <figure class="pcell"><figcaption><strong>H - Notifications : demande au premier lancement</strong> (PA-7 <strong>TRANCHÉ</strong>, 2026-12-01 : l’autorisation est demandée au <strong>premier lancement d’un agent</strong>, juste après la phrase d’explication de la feuille A ; jamais au démarrage de l’app, jamais dans Réglages à froid)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list);display:grid;gap:var(--s-3)">
+        <p class="help" style="margin:0"><strong>H1 - Jamais demandé</strong> (état système « non déterminé » et option activée dans Réglages &gt; Agents) : la phrase est celle de la feuille A, affichée au-dessus des boutons. Au clic sur « Lancer », l’agent démarre <strong>puis</strong> macOS affiche sa fenêtre d’autorisation (composant système, non maquetté). Le lancement ne dépend pas de la réponse.</p>
+        <div class="result result-busy" role="group" aria-label="Notifications de fin d’exécution, première fois" style="background:var(--bg-hover)"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i><span><strong>Notifications de fin d’exécution (première fois).</strong> macOS vous demandera votre autorisation juste après « Lancer ». Vous pouvez refuser : l’agent se lance dans tous les cas.</span></div>
+        <p class="help" style="margin:0"><strong>H2 - Refusé dans le système</strong> (réponse « Ne pas autoriser » ou refus ultérieur dans Réglages Système) : rien n’est redemandé ; la feuille affiche une seule ligne, non bloquante, avec le chemin pour changer d’avis. L’état « Notifications refusées » est aussi dans Réglages &gt; Agents (40 E).</p>
+        <div class="result result-warn" role="status" aria-label="Notifications refusées"><i class="glyph" aria-hidden="true" style="width:auto">⚠&#xFE0E;</i><span><strong>Notifications refusées.</strong> Vous ne serez pas prévenu à la fin de l’exécution quand Luina Harness est en arrière-plan. Pour changer cela : Réglages Système &gt; Notifications &gt; Luina Harness. <button class="btn btn-link" type="button" style="color:inherit;text-decoration:underline">Ouvrir Réglages Système</button></span></div>
+        <p class="help" style="margin:0"><strong>H3 - Autorisé</strong> : aucune zone. <strong>Option désactivée</strong> dans Réglages &gt; Agents : aucune zone et aucune demande système (rien n’est demandé à quelqu’un qui a dit non).</p>
+      </div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Feuille : « Lancer un agent », dialogue modal, piège de focus, focus initial sur le champ « Consigne pour l’agent ». Retour du focus au bouton « Lancer un agent… » à l’annulation ; à la réussite, focus sur le titre de l’exécution (36).</li>
+      <li><strong>↩ insère un retour à la ligne</strong> (champ multiligne) : l’écart avec la règle « ↩ valide » de l’addendum projets est voulu. « Lancer » = ⌘↩ (modificateur, donc autorisé dans un champ de texte). Échap annule. La touche ⌘↩ est affichée dans le bouton et exposée (<code>aria-keyshortcuts</code>).</li>
+      <li>Projet cible : groupe « Projet cible » lu « atelier-web, branche main, dossier ~/Developer/atelier-web. Autonomie complète autorisée pour ce projet depuis le 30 novembre 2026. Configuration chargée : la vôtre uniquement. » ; chemin complet en infobulle seulement. « Retirer l’accord… » est un vrai bouton (ouvre la confirmation de retrait ; il n’arrête pas un agent en cours).</li>
+      <li>Modifications non enregistrées dans Git (P16) : bandeau d’avertissement (icône + titre + texte), annoncé à l’ouverture, qui <strong>ne bloque pas</strong> le lancement. Absent si le dossier est propre ou si l’état Git n’a pas pu être lu (pas de « inconnu »).</li>
+      <li>Autonomie : groupe « Autonomie complète » ; la pastille a icône + texte + contour, sur fond ambre doux (décoratif) <strong>et</strong> dans un bandeau d’avertissement à barre épaisse : l’ambre n’est pas le seul signal. Le texte ne dit jamais « limité au dossier du projet ».</li>
+      <li>Consentement par projet : le titre nomme le projet (nom tronqué à 40 caractères + « … », lu en entier). La case est une vraie case à cocher avec libellé associé ; le bouton désactivé porte la raison dans son nom accessible. L’accord est mémorisé (projet + version du texte + date) au clic sur « Autoriser sur ce projet ». Annuler ne mémorise rien.</li>
+      <li>Plafond de 3 agents simultanés : message en variante D, bouton principal « Voir les agents en cours ». Confidentialité : formulations dans l’addendum. Pas de choix de modèle ici (P9).</li>
+      <li><strong>(mis à jour 2026-12-01) Aperçu avant lancement.</strong> Zone « Ce que Luina Harness a trouvé dans le dépôt » : région nommée, 5 lignes (<span class="cmd">.claude/</span>, <span class="cmd">.mcp.json</span>, <span class="cmd">CLAUDE.md</span>, hooks exécutables, liens sortants). Chaque ligne porte une pastille <strong>icône + texte</strong> (✓ « Rien à signaler » / ⚠ « À examiner ») : jamais la couleur seule (<code>--ok</code> / <code>--warn</code> sont des renforts). Le résumé « À examiner : N sur 5 » est lu en premier. Lecture VoiceOver d’une ligne : « Fichier CLAUDE.md, à examiner. Présent… ». Résultat calculé par le helper (lecture de fichiers seulement, rien d’exécuté), jamais par l’interface ; non bloquant ; absence de zone si le helper n’a pas pu lire le dossier (pas de « inconnu » rassurant : message « Inspection impossible, le dossier n’a pas pu être lu »). <strong>PA-20 tranché (2026-12-01)</strong> : « À examiner » garde le triangle ⚠ (<code>exclamationmark.triangle</code>), qui est un <em>avertissement</em> ; les erreurs de cette feuille (champ de consigne, refus « Un agent est déjà en cours ») utilisent ⊗ (<code>xmark.octagon</code>), la réussite ✓ (<code>checkmark.circle.fill</code>).</li>
+      <li><strong>(2026-12-01) Notifications, PA-7 TRANCHÉ.</strong> L’autorisation système est demandée <strong>au premier lancement d’un agent</strong>, après une phrase d’explication visible dans cette feuille (zone « Notifications de fin d’exécution (première fois) », variante H1) ; pas au démarrage de l’app ni à l’activation de l’interrupteur dans Réglages. La zone est un groupe nommé (<code>role=group</code>, nom + description), lu après la confidentialité et avant « Annuler » ; elle n’a aucun contrôle, donc aucun arrêt de tabulation. Pendant la fenêtre système, le focus appartient à macOS ; au retour, il va au titre de l’exécution (36). Aucune annonce propre à la demande ; refus (H2) : message statique non bloquant, non annoncé comme alerte. <strong>[HYPOTHÈSE]</strong> macOS ne redemande jamais après une réponse ; si l’utilisateur ferme la fenêtre sans répondre, le comportement n’a pas été vérifié ; l’apparence et le texte de la fenêtre système ne sont pas maîtrisés par Luina Harness.</li>
+      <li><strong>Provenance et mode.</strong> Trois valeurs calculées par le cœur : « Votre dépôt », « Dépôt tiers », « Dossier existant, auteur inconnu » (pastille icône + texte). Dépôt tiers ou auteur inconnu : <strong>mode isolé proposé par défaut</strong> (F) ; choisir le mode normal demande une confirmation (réglage affaiblissant, jeton du helper). « Faire confiance à la configuration du dépôt » n’existe pas dans cette version (voir 40).</li>
+      <li><strong>Protections.</strong> Règles de refus sur les chemins sensibles, accès web coupé (activable par projet, avec confirmation), Git dédié sans identifiants. Libellé « Réglages, pas une isolation » toujours visible ; aucun texte ne dit « limité au dossier du projet », « protégé » ou « sûr ». [HYPOTHÈSE] la tenue des règles de refus sous le mode sans confirmation du CLI n’est pas vérifiée (spike S4).</li>
+      <li><strong>Consentement : formulation « droits de l’utilisateur » : PA-22 TRANCHÉ (2026-12-01).</strong> « Il agit avec vos droits et pourrait accéder à d’autres données de votre Mac, y compris à vos mots de passe enregistrés » est <strong>validée par l’utilisateur telle quelle</strong> ; la phrase ne change plus. La parenthèse sur le Trousseau (clés d’API et jeton GitHub) est un ajout distinct, <strong>exact tant que PA-25 n’est pas implémenté</strong> (trousseau « data protection » avec profil de provisionnement, à mettre en place avant le lot 4b-2) ; à reformuler une fois la mitigation livrée et vérifiée.</li>
+      <li>Double action : « Lancer » et ⌘↩ répétés = un seul lancement (le cœur rejette le second avec « Un agent est déjà en cours »).</li>
+      <li>Reduce Transparency : feuille opaque. Texte agrandi : tout se réorganise ; la feuille défile (hauteur max = fenêtre moins marge), boutons empilés.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

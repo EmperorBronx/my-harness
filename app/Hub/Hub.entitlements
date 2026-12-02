@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Sandbox : requis pour le Mac App Store, active des maintenant (distribution Developer ID d'abord). -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Client reseau sortant : appels HTTPS vers les API Anthropic, Google, OpenAI et GitHub (test du jeton). Aucun serveur entrant. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- Lot 4a-4 : selecteur de dossier systeme (NSOpenPanel) pour « Cloner un depot… », « Ajouter un dossier existant… » et « Relocaliser… ».
+	     Spike S2 : necessaire ET suffisant pour que le panneau s'affiche ; sans lui il retourne sans fenetre. Lecture seule : l'app ne lit pas le
+	     dossier choisi, elle ne transmet que son chemin au helper (pas de signets, pas de read-write, decision D9). Rien d'autre n'est ajoute. -->
+	<key>com.apple.security.files.user-selected.read-only</key>
+	<true/>
+</dict>
+</plist>

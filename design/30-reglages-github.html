@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Réglages : compte GitHub</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>30 - Réglages &gt; GitHub : compte, jeton d’accès, aide</h1>
+    <p>Nouvel onglet « GitHub » (la barre d’onglets apparaît maintenant : 2 onglets). Même carte que <code>ProviderCard</code>, mêmes six états. Le jeton va au Trousseau ; l’interface ne reçoit que les 4 derniers caractères.</p>
+  </div>
+
+  <div class="settings" role="group" aria-label="Fenêtre Réglages, onglet GitHub">
+    <div class="settings-bar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tabs" role="tablist" aria-label="Réglages">
+        <button class="tab" role="tab" aria-selected="false" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button>
+        <button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">⌥</i>GitHub</button>
+      </div>
+      <span></span>
+    </div>
+    <div class="settings-body" role="tabpanel" aria-label="GitHub">
+      <p class="lead">Un compte GitHub n’est nécessaire que pour cloner des dépôts privés. Les dépôts publics se clonent sans compte. Le jeton est enregistré dans le Trousseau de ce Mac ; Luina Harness ne l’affiche jamais en entier et ne l’envoie qu’à GitHub.</p>
+
+      <section class="provider" aria-labelledby="g-t">
+        <header>
+          <span class="logo" aria-hidden="true">G</span>
+          <h2 id="g-t">GitHub</h2>
+          <span class="badge badge-ok"><i class="glyph" aria-hidden="true" style="width:auto">✓</i>Valide</span>
+        </header>
+        <div class="row">
+          <span class="row-label">Jeton d’accès</span>
+          <span class="value" role="text" aria-label="Jeton d’accès enregistré, se terminant par 4, f, R, 2">••••••••••••••••4fR2</span>
+        </div>
+        <div class="row">
+          <span class="row-label">Compte</span>
+          <span>mon-compte</span>
+        </div>
+        <div class="row stack">
+          <div class="result result-ok" role="status"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span><strong>Connexion réussie.</strong> Testée aujourd’hui à 10:41.</span></div>
+          <div class="actions">
+            <button class="btn" type="button">Tester la connexion</button>
+            <button class="btn" type="button">Modifier le jeton…</button>
+            <button class="btn btn-danger" type="button">Supprimer le jeton…</button>
+          </div>
+        </div>
+        <div class="models">
+          <div class="models-head">
+            <div class="grow">
+              <button class="disclosure" type="button" aria-expanded="true"><span class="chev" aria-hidden="true">▾</span>Comment créer un jeton</button>
+            </div>
+          </div>
+          <div class="row stack" style="border-top:0;padding-top:0">
+            <ol style="margin:0;padding-left:var(--s-5);display:grid;gap:var(--s-2)">
+              <li>Ouvrez les réglages de jetons d’accès personnels sur GitHub (bouton ci-dessous).</li>
+              <li>Choisissez un jeton à portée limitée (« fine-grained ») et une date d’expiration.</li>
+              <li>Limitez l’accès aux seuls dépôts privés que vous voulez cloner.</li>
+              <li>Donnez la permission la plus basse : <strong>lecture seule</strong> du contenu des dépôts. N’accordez aucune permission d’écriture.</li>
+              <li>Copiez le jeton affiché une seule fois et collez-le dans « Modifier le jeton… ».</li>
+            </ol>
+            <div class="actions"><button class="btn" type="button">Créer un jeton sur GitHub</button></div>
+            <p class="help" style="margin:0">Le bouton ouvre la page de GitHub dans votre navigateur. Les intitulés exacts de la page GitHub peuvent changer : en cas de doute, suivez l’aide de GitHub.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="result result-busy" role="note" style="background:var(--bg-content);border:1px solid var(--sep)">
+        <i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i>
+        <span><strong>Confidentialité.</strong> Le jeton sert uniquement à télécharger des dépôts depuis GitHub. Luina Harness ne l’affiche jamais, ne le copie nulle part et ne l’écrit pas dans ses journaux. Luina Harness n’envoie pas le contenu de vos dépôts aux modèles d’IA. Un agent lancé sur un projet (le CLI Claude Code) envoie, lui, à Anthropic ce qu’il lit. Un agent en autonomie complète agit avec vos droits et pourrait accéder à d’autres données de votre Mac, y compris au Trousseau où ce jeton est enregistré (mis à jour 2026-12-01 ; phrase « droits de l’utilisateur » validée, PA-22 tranché ; protection du Trousseau décidée (trousseau « data protection » avec profil de provisionnement, PA-25) mais pas encore mise en place : cette mention reste exacte jusqu’à sa mise en place et sa vérification).</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Les autres états de la carte GitHub</h2>
+    <p>Mêmes états et mêmes règles que la SPEC §6 : un test raté ne supprime pas le jeton existant ; au premier ajout, un jeton refusé n’est pas enregistré.</p></div>
+
+  <div class="pgrid" style="--bg-list:var(--bg-list)">
+    <figure class="pcell"><figcaption><strong>Non configuré</strong></figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="GitHub, non configuré">
+        <header><span class="logo" aria-hidden="true">G</span><h2>GitHub</h2><span class="badge">Non configuré</span></header>
+        <div class="row stack"><p>Aucun jeton enregistré. Ajoutez un jeton pour cloner des dépôts privés. Les dépôts publics n’en ont pas besoin.</p>
+          <div class="actions"><button class="btn btn-primary" type="button">Ajouter un jeton…</button><button class="btn btn-link" type="button">Comment créer un jeton ?</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>Saisie</strong> (« Modification en cours »)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="GitHub, saisie du jeton">
+        <header><span class="logo" aria-hidden="true">G</span><h2>GitHub</h2><span class="badge badge-busy">Modification en cours</span></header>
+        <div class="row stack">
+          <div class="form-row"><label for="tok">Nouveau jeton d’accès</label>
+            <div class="field"><input id="tok" type="password" value="••••••••••••••••••••" autocomplete="off" aria-describedby="tok-h"></div>
+            <p class="help" id="tok-h">Collez le jeton complet ; il commence en général par « github_pat_ » ou « ghp_ ». Ce préfixe est une aide, jamais une règle de blocage.</p></div>
+          <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="button">Enregistrer et tester</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>Test en cours</strong> (10 s maximum)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="GitHub, test en cours">
+        <header><span class="logo" aria-hidden="true">G</span><h2>GitHub</h2><span class="badge badge-busy"><span class="spinner" aria-hidden="true"></span>Test en cours…</span></header>
+        <div class="row stack"><div class="result result-busy" role="status"><span class="spinner" aria-hidden="true"></span><span>Connexion à GitHub en cours…</span></div>
+          <div class="actions"><button class="btn" type="button">Annuler le test</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>Invalide</strong> (jeton enregistré, refusé au test)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="GitHub, jeton invalide">
+        <header><span class="logo" aria-hidden="true">G</span><h2>GitHub</h2><span class="badge badge-err"><i class="glyph" aria-hidden="true" style="width:auto">⊗</i>Invalide</span></header>
+        <div class="row"><span class="row-label">Jeton d’accès</span><span class="value" role="text" aria-label="Jeton d’accès enregistré, se terminant par 4, f, R, 2">••••••••••••••••4fR2</span></div>
+        <div class="row stack"><div class="result result-err" role="alert"><i class="glyph" aria-hidden="true" style="width:auto">⊗</i><span><strong>Jeton refusé par GitHub.</strong> Il est peut-être expiré ou révoqué. Créez un nouveau jeton, puis modifiez-le ici.</span></div>
+          <div class="actions"><button class="btn btn-primary" type="button">Modifier le jeton…</button><button class="btn" type="button">Tester la connexion</button><button class="btn btn-danger" type="button">Supprimer le jeton…</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>Non vérifié</strong> (test impossible : hors ligne)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="GitHub, non vérifié">
+        <header><span class="logo" aria-hidden="true">G</span><h2>GitHub</h2><span class="badge">Non vérifié</span></header>
+        <div class="row"><span class="row-label">Jeton d’accès</span><span class="value" role="text" aria-label="Jeton d’accès enregistré, se terminant par 4, f, R, 2">••••••••••••••••4fR2</span></div>
+        <div class="row stack"><div class="result" style="background:var(--bg-hover)" role="status"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i><span>Impossible de tester : pas de connexion Internet.</span></div>
+          <div class="actions"><button class="btn btn-primary" type="button">Réessayer le test</button><button class="btn" type="button">Modifier le jeton…</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>Premier ajout refusé</strong> (rien n’est enregistré)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="GitHub, premier ajout refusé">
+        <header><span class="logo" aria-hidden="true">G</span><h2>GitHub</h2><span class="badge badge-busy">Modification en cours</span></header>
+        <div class="row stack">
+          <div class="form-row"><label for="tok2">Nouveau jeton d’accès</label>
+            <div class="field is-error"><input id="tok2" type="password" value="••••••••••••••••" aria-invalid="true" aria-describedby="tok2-e"></div>
+            <p class="field-error" id="tok2-e"><i class="glyph" aria-hidden="true">⊗</i><span>Jeton refusé par GitHub. Il n’a pas été enregistré. Vérifiez qu’il est complet et qu’il n’a pas expiré, puis corrigez-le.</span></p></div>
+          <div class="actions"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="button">Enregistrer et tester</button></div></div>
+      </section></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Décision : onglet « GitHub » distinct de « Comptes IA »</h2>
+    <ul>
+      <li>Un jeton GitHub n’est pas un fournisseur d’IA : pas de liste de modèles, pas de sélecteur de Chat, pas de « Ajouter un modèle… », et les descripteurs de fournisseurs d’IA (ADDENDUM modèles §3) ne le décrivent pas. Le mélanger forcerait des cas particuliers dans <code>ProviderCard</code> et rendrait le texte « Comptes IA » faux.</li>
+      <li>Réutilisé tel quel : badge, ligne de jeton masqué, résultat, boutons, règles du Trousseau. Nouveauté : ligne « Compte » (identifiant GitHub, non secret) et section d’aide repliable.</li>
+      <li>Nom de l’onglet : « GitHub » (précis aujourd’hui). Renommer en « Comptes » si d’autres services s’ajoutent (point ouvert).</li>
+    </ul>
+    <h2 style="margin-top:var(--s-3)">Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Jeton masqué : « Jeton d’accès enregistré, se terminant par 4, f, R, 2 », jamais plus. Champ « Nouveau jeton d’accès » : champ sécurisé, sans bouton « Afficher », correction automatique désactivée, valeur effacée après envoi.</li>
+      <li>Boutons : « Tester la connexion, GitHub », « Modifier le jeton, GitHub », « Supprimer le jeton, GitHub » ; suppression avec confirmation rappelant les 4 derniers caractères et précisant « les dépôts déjà clonés ne sont pas touchés ».</li>
+      <li>Annonces : « GitHub : connexion réussie, compte mon-compte », « GitHub : jeton refusé, non enregistré », « Jeton GitHub supprimé ».</li>
+      <li>La section d’aide est un bouton de déploiement (<code>aria-expanded</code>) ; le bouton « Créer un jeton sur GitHub » indique « Ouvre la page de GitHub dans le navigateur ». Étapes : liste ordonnée.</li>
+      <li>Les intitulés GitHub (portée limitée, expiration, permission de contenu en lecture seule) sont décrits de mémoire : à vérifier sur la page GitHub actuelle avant livraison.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

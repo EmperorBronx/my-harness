@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : erreur « modèle inconnu » au premier envoi</title>
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>21 - Chat : modèle inconnu du fournisseur, au premier envoi</h1>
+    <p>Le modèle ajouté manuellement n’a pas été bloqué à la saisie ; OpenAI ne le reconnaît pas. Même famille que l’écran 05 : bandeau d’erreur dans le fil, message de l’utilisateur conservé.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label>
+        </div>
+        <ul class="conv-list" aria-label="Liste des conversations">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Test du modèle affiné</span><time datetime="2026-11-30T11:20">11:20</time><span class="conv-snippet">Résume ce texte en trois points.</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Mon modèle affiné</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Plan de migration SwiftData</span><time datetime="2026-11-30T10:42">10:42</time><span class="conv-snippet">Voici un plan en trois temps pour migrer sans…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+        </ul>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv">
+        <div class="pane-head conv-head">
+          <h1 id="h-conv" class="truncate">Test du modèle affiné</h1>
+          <button class="btn model-btn" type="button" aria-haspopup="menu" aria-label="Modèle : Mon modèle affiné. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Mon modèle affiné</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Afficher l’inspecteur" aria-pressed="false"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+
+        <div class="transcript" role="log" aria-label="Messages de la conversation">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 11:20, non traité par OpenAI"><p>Résume ce texte en trois points.</p></article>
+            <p class="status-line" style="justify-self:end"><i class="glyph" aria-hidden="true" style="width:auto">⚠</i>Non traité par OpenAI</p>
+            <div class="banner banner-err" role="alert">
+              <i class="glyph" aria-hidden="true">⚠</i>
+              <div>
+                <h3>Modèle introuvable chez OpenAI</h3>
+                <p>OpenAI ne reconnaît pas l’identifiant « ft-exemple-perso », ou votre clé n’y a pas accès. Vérifiez son orthographe dans la documentation d’OpenAI, ou choisissez un autre modèle. Votre message est conservé.</p>
+                <div class="actions">
+                  <button class="btn btn-primary" type="button">Choisir un autre modèle…</button>
+                  <button class="btn" type="button">Modifier ce modèle…</button>
+                  <button class="btn" type="button">Réessayer</button>
+                </div>
+                <details>
+                  <summary>Détail renvoyé par OpenAI</summary>
+                  <p class="code" style="display:inline-block;margin-top:var(--s-1)">Exemple de texte brut du fournisseur, sans clé ni en-tête.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message">
+            <label class="sr-only" for="msg21">Message</label>
+            <textarea id="msg21" rows="1" placeholder="Écrire un message à Mon modèle affiné…"></textarea>
+            <button class="btn-send" type="submit" aria-label="Envoyer le message" disabled><span aria-hidden="true">↑</span></button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Déclencheur : réponse du fournisseur indiquant un modèle inconnu ou inaccessible, au premier envoi (ou à tout envoi ultérieur si le modèle disparaît). L’app ne peut pas toujours distinguer « n’existe pas » de « accès refusé » : le texte nomme donc les deux causes sans affirmer laquelle.</li>
+      <li>Bandeau : <code>role=alert</code>, lu à l’apparition : « Modèle introuvable chez OpenAI. OpenAI ne reconnaît pas l’identifiant… ». Titre générique selon le fournisseur : « Modèle introuvable chez {fournisseur} ». Le message utilisateur reste dans le fil avec la ligne « Non traité par {fournisseur} ».</li>
+      <li>Actions : « Choisir un autre modèle… » (principal, ouvre le menu du sélecteur, écran 20), « Modifier ce modèle… » (ouvre la feuille de l’écran 19D ; absent si le modèle vient de la liste du fournisseur), « Réessayer » (secondaire : utile après correction ou si l’erreur était temporaire). Après un changement de modèle ou une modification, « Réessayer » et la nouvelle saisie utilisent le modèle courant de la conversation ; le bandeau disparaît au premier envoi réussi.</li>
+      <li>Détail déplié à la demande (« Détail renvoyé par OpenAI ») : texte du fournisseur tel quel, sans clé ni en-tête, sélectionnable. Fermé par défaut ; ne contient jamais de secret.</li>
+      <li>Effets : la ligne du modèle dans les Réglages reçoit l’étiquette « Rejeté par OpenAI au dernier envoi » (écran 18B) ; rien n’est supprimé ni masqué automatiquement.</li>
+      <li>Focus : à l’apparition, le focus reste dans le champ de saisie si l’utilisateur y écrit, sinon il va sur « Choisir un autre modèle… ». Le bandeau ne dépend pas de la couleur : titre, icône, texte.</li>
+      <li>Autres erreurs inchangées : 401 « Clé d’API refusée » (écran 05), 429 quota (écran 06), réseau (écran 05).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Mails : bientôt disponible (gabarit Mails, Notes, Projets)</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>09 - Section « Bientôt disponible » (exemple : Mails)</h1>
+    <p>Même gabarit pour Notes et Projets (textes ci-dessous). Une seule colonne de contenu : l’inspecteur et la liste n’existent pas encore dans ces sections.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main single">
+      <section class="conv-pane" aria-labelledby="h-soon">
+        <div class="pane-head conv-head"><h1 id="h-soon">Mails</h1></div>
+        <div class="empty">
+          <i class="big" aria-hidden="true" style="font-style:normal">✉</i>
+          <h2>Mails arrive bientôt</h2>
+          <p>Vous pourrez lire et trier vos mails Gmail ici, en local sur ce Mac. Cette section n’est pas encore disponible.</p>
+          <button class="btn" type="button">Retourner au Chat</button>
+          <p class="help">⌘1 pour le Chat</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Textes et comportement</h2>
+    <ul>
+      <li>Mails : « Mails arrive bientôt. Vous pourrez lire et trier vos mails Gmail ici, en local sur ce Mac. »</li>
+      <li>Notes : « Notes arrive bientôt. Votre second cerveau en Markdown, stocké localement, apparaîtra ici. » Projets : « Projets arrive bientôt. Vos projets de développement et le tableau de bord de vos agents apparaîtront ici. »</li>
+      <li>La pastille « Bientôt » de la barre latérale fait partie du nom accessible de l’élément : « Mails, bientôt disponible ». L’élément reste sélectionnable (⌘2) : on ne grise jamais une section navigable.</li>
+      <li>Le titre de la zone est le titre de la section (<code>h1</code>), annoncé au changement de section. Le focus se place sur le titre de contenu après un changement au clavier.</li>
+      <li>La navigation (<code>NavigationSplitView</code> avec enum <code>Section</code> : chat, mails, notes, projets) reste la même quand les sections seront livrées : chaque section fournira sa propre liste et son détail.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

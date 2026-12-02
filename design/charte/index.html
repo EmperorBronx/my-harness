@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness — Charte Graphique &amp; Design System macOS 26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Sprite SVG SF-style (remplace tout glyphe Unicode PA-20) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ico-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.4 2.4 4.8-5.2"/></symbol>
+    <symbol id="ico-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4m0 4h.01"/></symbol>
+    <symbol id="ico-err" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><path d="m15 9-6 6m0-6 6 6"/></symbol>
+    <symbol id="ico-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></symbol>
+    <symbol id="ico-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
+    <symbol id="ico-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6m4-6v6"/></symbol>
+    <symbol id="ico-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="ico-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<div class="ds-shell">
+  <!-- Navigation latérale Liquid Glass -->
+  <aside class="ds-nav" aria-label="Sommaire de la charte">
+    <div class="ds-brand">
+      <div class="ds-brand-icon">
+        <img src="../logo/luina-l-orbite-solaire.png" alt="Logo Luina Harness">
+      </div>
+      <div>
+        <div class="ds-brand-name">Luina Harness</div>
+        <div class="ds-brand-sub">Design System · macOS 26</div>
+      </div>
+    </div>
+
+    <div class="ds-nav-group">Fondations</div>
+    <nav class="ds-nav-list">
+      <a class="ds-nav-link is-active" aria-current="page" href="#identite"><span class="ds-nav-num">01</span>Identité &amp; Logo</a>
+      <a class="ds-nav-link" href="#couleurs"><span class="ds-nav-num">02</span>Palette Prune &amp; Ambre</a>
+      <a class="ds-nav-link" href="#typographie"><span class="ds-nav-num">03</span>Typographie (OFL 1.1)</a>
+      <a class="ds-nav-link" href="#matieres"><span class="ds-nav-num">04</span>Liquid Glass &amp; Grille</a>
+      <div class="ds-nav-group" style="margin-top:8px">Composants UI</div>
+      <a class="ds-nav-link" href="#boutons"><span class="ds-nav-num">05</span>Boutons &amp; Contrôles</a>
+      <a class="ds-nav-link" href="#saisie"><span class="ds-nav-num">06</span>Champs, Picker &amp; Composer</a>
+      <a class="ds-nav-link" href="#navigation"><span class="ds-nav-num">07</span>Navigation &amp; Coque</a>
+      <a class="ds-nav-link" href="#chat"><span class="ds-nav-num">08</span>Chat, Cartes &amp; Inspecteur</a>
+      <a class="ds-nav-link" href="#agents"><span class="ds-nav-num">09</span>Projets, Agents &amp; Modales</a>
+    </nav>
+
+    <div class="ds-nav-foot">
+      <button class="btn" id="theme-toggle" type="button" aria-pressed="false" style="width:100%">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <span id="theme-label">Passer en thème Sombre</span>
+      </button>
+      <button class="btn btn-ghost" id="motion-toggle" type="button" aria-pressed="false" style="width:100%;font-size:12px">
+        <span id="motion-label">Reduce Motion : Désactivé</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Contenu principal -->
+  <main class="ds-main">
+    <header class="ds-hero">
+      <div class="ds-eyebrow">Charte Graphique v1 · Prune &amp; Ambre · macOS 26</div>
+      <h1>Système de design Luina Harness</h1>
+      <p>Palette graphique complète, typographie libre de droit (SIL OFL 1.1), règles Liquid Glass et catalogue exhaustif des composants individuels de l’application native macOS <strong>Luina Harness</strong> (Chat multi-modèles, Projets Git, Agents autonomes et Réglages).</p>
+    </header>
+
+    <!-- ================================================================
+         01. IDENTITÉ & LOGO
+         ================================================================ -->
+    <section class="ds-sec" id="identite">
+      <div class="ds-sec-head">
+        <h2>01 · Identité &amp; Logo « Orbite Solaire »</h2>
+        <span>logo/luina-l-orbite-solaire.png</span>
+      </div>
+      <p class="ds-sec-lead">Le <strong>L</strong> en verre ambre rayonne comme un astre au centre d’un double anneau orbital en Liquid Glass prune, entouré de planètes de verre figurant les modèles et agents orchestrés en local.</p>
+
+      <div class="ds-grid-2">
+        <div class="ds-stage-glass" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px">
+          <div class="squircle" style="width:136px;height:136px">
+            <img src="../logo/luina-l-orbite-solaire.png" alt="Icône macOS Luina Harness Orbite Solaire">
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:14px">
+            <div style="text-align:center"><div class="squircle" style="width:56px;height:56px"><img src="../logo/luina-l-orbite-solaire.png" alt=""></div><div style="font-size:10.5px;color:var(--fg-3);margin-top:4px" class="tnum">56 px</div></div>
+            <div style="text-align:center"><div class="squircle" style="width:36px;height:36px"><img src="../logo/luina-l-orbite-solaire.png" alt=""></div><div style="font-size:10.5px;color:var(--fg-3);margin-top:4px" class="tnum">36 px</div></div>
+            <div style="text-align:center"><div class="squircle" style="width:24px;height:24px"><img src="../logo/luina-l-orbite-solaire.png" alt=""></div><div style="font-size:10.5px;color:var(--fg-3);margin-top:4px" class="tnum">24 px</div></div>
+            <div style="text-align:center"><div class="squircle" style="width:16px;height:16px"><img src="../logo/luina-l-orbite-solaire.png" alt=""></div><div style="font-size:10.5px;color:var(--fg-3);margin-top:4px" class="tnum">16 px</div></div>
+          </div>
+        </div>
+
+        <div class="ds-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+          <div>
+            <div class="ds-subhead" style="margin-top:0">Bloc-marque officiel</div>
+            <div class="wordmark-lockup" style="padding:14px 0">
+              <div class="squircle" style="width:54px;height:54px">
+                <img src="../logo/luina-l-orbite-solaire.png" alt="">
+              </div>
+              <div>
+                <div class="wordmark-title">Luina <span>Harness</span></div>
+                <div class="wordmark-tag">Espace IA &amp; Agents · macOS</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="ds-subhead" style="margin-top:0">Règles d’usage</div>
+            <ul class="rule-list">
+              <li class="rule-item"><span class="badge badge-ok" style="padding:2px 6px"><svg width="12" height="12" aria-hidden="true"><use href="#ico-ok"/></svg></span><span>Zone de protection minimale égale à 18 % du côté de l’icône autour du squircle.</span></li>
+              <li class="rule-item"><span class="badge badge-ok" style="padding:2px 6px"><svg width="12" height="12" aria-hidden="true"><use href="#ico-ok"/></svg></span><span>En barre de menus macOS, utiliser exclusivement le gabarit monochrome <code>luina-mark-mono.svg</code>.</span></li>
+              <li class="rule-item"><span class="badge badge-err" style="padding:2px 6px"><svg width="12" height="12" aria-hidden="true"><use href="#ico-err"/></svg></span><span>Ne jamais recolorer le L central en prune ni retirer le contraste du fond obsidienne.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02. PALETTE CHROMATIQUE PRUNE & AMBRE
+         ================================================================ -->
+    <section class="ds-sec" id="couleurs">
+      <div class="ds-sec-head">
+        <h2>02 · Palette Chromatique « Prune &amp; Ambre »</h2>
+        <span>Cliquer sur une nuance pour copier le HEX</span>
+      </div>
+      <p class="ds-sec-lead"><strong>Prune</strong> porte l’identité, les surfaces teintées et toutes les actions primaires. <strong>Ambre</strong> incarne l’énergie lumineuse (curseur de streaming, barre d’élément actif, indicateur d’agent en cours) et n’est <strong>jamais</strong> utilisé comme fond de bouton principal.</p>
+
+      <div class="ds-subhead">Échelle Prune (Identité &amp; Surfaces)</div>
+      <div class="swatch-ramp" id="ramp-plum"></div>
+
+      <div class="ds-subhead">Échelle Ambre (Accent Solaire &amp; Présence)</div>
+      <div class="swatch-ramp" id="ramp-amber"></div>
+
+      <div class="ds-subhead">Jetons Sémantiques actifs (s’adaptent à la bascule Clair / Sombre)</div>
+      <div class="sem-grid">
+        <button class="sem-chip" data-copy="var(--bg-window)"><span class="sem-dot" style="background:var(--bg-window)"></span><span class="sem-info"><span class="sem-token">--bg-window</span><span class="sem-desc">Fenêtre &amp; conversation</span></span></button>
+        <button class="sem-chip" data-copy="var(--bg-list)"><span class="sem-dot" style="background:var(--bg-list)"></span><span class="sem-info"><span class="sem-token">--bg-list</span><span class="sem-desc">Liste, inspecteur, code</span></span></button>
+        <button class="sem-chip" data-copy="var(--bg-sidebar)"><span class="sem-dot" style="background:var(--bg-sidebar)"></span><span class="sem-info"><span class="sem-token">--bg-sidebar</span><span class="sem-desc">Barre latérale verre</span></span></button>
+        <button class="sem-chip" data-copy="var(--fg)"><span class="sem-dot" style="background:var(--fg)"></span><span class="sem-info"><span class="sem-token">--fg</span><span class="sem-desc">Encre primaire</span></span><span class="wcag-pill" data-light="15.4:1" data-dark="16.0:1">15.4:1</span></button>
+        <button class="sem-chip" data-copy="var(--fg-2)"><span class="sem-dot" style="background:var(--fg-2)"></span><span class="sem-info"><span class="sem-token">--fg-2</span><span class="sem-desc">Encre secondaire</span></span><span class="wcag-pill" data-light="6.8:1" data-dark="8.6:1">6.8:1</span></button>
+        <button class="sem-chip" data-copy="var(--accent)"><span class="sem-dot" style="background:var(--accent)"></span><span class="sem-info"><span class="sem-token">--accent</span><span class="sem-desc">Action primaire Prune</span></span><span class="wcag-pill" data-light="7.5:1" data-dark="4.9:1">7.5:1</span></button>
+        <button class="sem-chip" data-copy="var(--amber)"><span class="sem-dot" style="background:var(--amber)"></span><span class="sem-info"><span class="sem-token">--amber</span><span class="sem-desc">Curseur, barre active</span></span><span class="wcag-pill" data-light="4.0:1" data-dark="8.3:1">4.0:1</span></button>
+        <button class="sem-chip" data-copy="var(--ok)"><span class="sem-dot" style="background:var(--ok)"></span><span class="sem-info"><span class="sem-token">--ok</span><span class="sem-desc">Réussite · checkmark.circle</span></span><span class="wcag-pill" data-light="5.5:1" data-dark="7.2:1">5.5:1</span></button>
+        <button class="sem-chip" data-copy="var(--warn)"><span class="sem-dot" style="background:var(--warn)"></span><span class="sem-info"><span class="sem-token">--warn</span><span class="sem-desc">Avertissement · triangle</span></span><span class="wcag-pill" data-light="6.0:1" data-dark="8.9:1">6.0:1</span></button>
+        <button class="sem-chip" data-copy="var(--err)"><span class="sem-dot" style="background:var(--err)"></span><span class="sem-info"><span class="sem-token">--err</span><span class="sem-desc">Erreur / Arrêt · octagon</span></span><span class="wcag-pill" data-light="5.5:1" data-dark="6.2:1">5.5:1</span></button>
+        <button class="sem-chip" data-copy="var(--prov-anthropic)"><span class="sem-dot" style="background:var(--prov-anthropic)"></span><span class="sem-info"><span class="sem-token">--prov-anthropic</span><span class="sem-desc">Fournisseur Anthropic</span></span></button>
+        <button class="sem-chip" data-copy="var(--prov-gemini)"><span class="sem-dot" style="background:var(--prov-gemini)"></span><span class="sem-info"><span class="sem-token">--prov-gemini</span><span class="sem-desc">Fournisseur Gemini</span></span></button>
+        <button class="sem-chip" data-copy="var(--prov-openai)"><span class="sem-dot" style="background:var(--prov-openai)"></span><span class="sem-info"><span class="sem-token">--prov-openai</span><span class="sem-desc">Fournisseur OpenAI</span></span></button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03. TYPOGRAPHIE LIBRE DE DROIT (SIL OFL 1.1)
+         ================================================================ -->
+    <section class="ds-sec" id="typographie">
+      <div class="ds-sec-head">
+        <h2>03 · Typographie libre de droit (SIL OFL 1.1)</h2>
+        <span>Plus Jakarta Sans · Inter · JetBrains Mono</span>
+      </div>
+      <p class="ds-sec-lead">Trois familles open-source sous licence <strong>SIL OFL 1.1</strong> (embarquables librement dans l’app macOS sans redevance). Le chrome d’interface est calibré sur la base macOS <strong>13 px</strong>, la prose des réponses IA monte à <strong>14 px / interligne 1,62</strong> pour le confort de lecture.</p>
+
+      <div class="ds-grid-3" style="margin-bottom:20px">
+        <div class="ds-card">
+          <div style="font-family:var(--font-display);font-size:32px;font-weight:700;letter-spacing:-0.03em;margin-bottom:4px">Aa Bb</div>
+          <div style="font-weight:600">Plus Jakarta Sans</div>
+          <div style="font-size:12px;color:var(--fg-2);margin-top:2px">Display &amp; Titres · SIL OFL 1.1</div>
+        </div>
+        <div class="ds-card">
+          <div style="font-family:var(--font-ui);font-size:32px;font-weight:600;letter-spacing:-0.02em;margin-bottom:4px">Aa Bb</div>
+          <div style="font-weight:600">Inter</div>
+          <div style="font-size:12px;color:var(--fg-2);margin-top:2px">Interface &amp; Prose · SIL OFL 1.1</div>
+        </div>
+        <div class="ds-card">
+          <div style="font-family:var(--font-mono);font-size:32px;font-weight:500;margin-bottom:4px">01 {L}</div>
+          <div style="font-weight:600">JetBrains Mono</div>
+          <div style="font-size:12px;color:var(--fg-2);margin-top:2px">Code &amp; Sorties CLI · SIL OFL 1.1</div>
+        </div>
+      </div>
+
+      <div class="ds-card">
+        <div class="type-row">
+          <div class="type-label">Large Title · Identité</div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.18">Par quoi commençons-nous ?</div>
+          <div class="type-spec">28 px · 700 · −0.03em</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">Title 2 · Écran vide / Feuille</div>
+          <div style="font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-0.02em">Cloner un dépôt GitHub</div>
+          <div class="type-spec">18 px · 600 · .title2</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">Headline · En-tête panneau</div>
+          <div style="font-size:13px;font-weight:600">Conversations · Réglages Comptes IA</div>
+          <div class="type-spec">13 px · 600 · .headline</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">Prose IA · Fil de lecture</div>
+          <div style="font-size:14px;line-height:1.62">L’acteur SwiftUI isole les écritures locales tout en gardant un défilement fluide à 120 Hz pendant le streaming des jetons.</div>
+          <div class="type-spec">14 px · 400 · 1.62</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">Body · Contrôles &amp; Listes</div>
+          <div style="font-size:13px">Enregistrer et tester la clé d’API dans le Trousseau macOS</div>
+          <div class="type-spec">13 px · 400 · .body</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">Callout · Aperçus &amp; Aides</div>
+          <div style="font-size:12px;color:var(--fg-2)">Seuls les 4 derniers caractères restent visibles après enregistrement.</div>
+          <div class="type-spec">12 px · 400 · .callout</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">Caption · Métadonnées (tnum)</div>
+          <div style="font-size:11px;color:var(--fg-3)" class="tnum">Aujourd’hui 14:32 · 12 messages · 42 % · 01:18</div>
+          <div class="type-spec">11 px · 500 · tabular-nums</div>
+        </div>
+        <div class="type-row">
+          <div class="type-label">Mono · Code &amp; Branches Git</div>
+          <div style="font-family:var(--font-mono);font-size:12px">git switch -c feat/orbit-glass · ~/Projets/luina-harness</div>
+          <div class="type-spec">12 px · JetBrains Mono</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. LIQUID GLASS, ÉLÉVATION & GRILLE 4 PT
+         ================================================================ -->
+    <section class="ds-sec" id="matieres">
+      <div class="ds-sec-head">
+        <h2>04 · Matière Liquid Glass, Rayons &amp; Grille 4 pt</h2>
+        <span>SPEC §9 &amp; §10 · macOS 26</span>
+      </div>
+      <p class="ds-sec-lead">Le Liquid Glass est strictement réservé à la <strong>couche fonctionnelle</strong> (barre latérale, saisie flottante, popovers, toasts). La <strong>couche de contenu</strong> reste toujours opaque. Règle absolue : <strong>jamais verre sur verre</strong>.</p>
+
+      <div class="ds-grid-2">
+        <div class="ds-stage-glass" style="display:grid;gap:14px">
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-3)">Couche Fonctionnelle · Liquid Glass</div>
+          <div style="padding:16px 18px;border-radius:var(--r-lg);background:var(--glass-bg);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:var(--shadow-glass),var(--glass-specular);display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div>
+              <div style="font-weight:600">Surface flottante en verre</div>
+              <div style="font-size:12px;color:var(--fg-2)">blur(24px) · spéculaire haut 1 px · ombre multi-couches</div>
+            </div>
+            <button class="btn btn-primary" type="button">Action pleine</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--fg-2)">Le bouton primaire posé sur du verre est toujours un remplissage plein <code>--accent</code> (jamais un second verre).</div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-subhead" style="margin-top:0">Rayons concentriques (Grille 4 pt)</div>
+          <div class="ds-flex" style="gap:14px;margin-top:14px">
+            <div style="text-align:center"><div style="width:52px;height:52px;border-radius:6px;background:var(--bg-sel);border:1.5px solid var(--accent)"></div><div style="font-size:11px;margin-top:5px" class="tnum">6 px<br><span style="color:var(--fg-3)">Contrôle</span></div></div>
+            <div style="text-align:center"><div style="width:52px;height:52px;border-radius:10px;background:var(--bg-sel);border:1.5px solid var(--accent)"></div><div style="font-size:11px;margin-top:5px" class="tnum">10 px<br><span style="color:var(--fg-3)">Carte</span></div></div>
+            <div style="text-align:center"><div style="width:52px;height:52px;border-radius:14px;background:var(--bg-sel);border:1.5px solid var(--accent)"></div><div style="font-size:11px;margin-top:5px" class="tnum">14 px<br><span style="color:var(--fg-3)">Popover</span></div></div>
+            <div style="text-align:center"><div style="width:52px;height:52px;border-radius:18px;background:var(--bg-sel);border:1.5px solid var(--accent)"></div><div style="font-size:11px;margin-top:5px" class="tnum">18 px<br><span style="color:var(--fg-3)">Fenêtre</span></div></div>
+            <div style="text-align:center"><div style="width:52px;height:52px;border-radius:22px;background:var(--bg-sel);border:1.5px solid var(--accent)"></div><div style="font-size:11px;margin-top:5px" class="tnum">22 px<br><span style="color:var(--fg-3)">Capsule</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05. BOUTONS & CONTRÔLES
+         ================================================================ -->
+    <section class="ds-sec" id="boutons">
+      <div class="ds-sec-head">
+        <h2>05 · Boutons &amp; Contrôles interactifs</h2>
+        <span>Press scale(0.97) 110 ms · Focus 3 px</span>
+      </div>
+
+      <div class="ds-card" style="display:grid;gap:22px">
+        <div>
+          <div class="ds-subhead" style="margin-top:0">Hiérarchie des boutons</div>
+          <div class="ds-flex">
+            <button class="btn btn-primary" type="button">Enregistrer et tester</button>
+            <button class="btn" type="button">Annuler</button>
+            <button class="btn btn-ghost" type="button">Copier en Markdown</button>
+            <button class="btn btn-link" type="button">Ajouter une clé…</button>
+            <button class="btn btn-danger-ghost" type="button">Supprimer la clé…</button>
+            <button class="btn btn-stop-agent" type="button">
+              <svg width="11" height="11" aria-hidden="true"><use href="#ico-stop"/></svg>
+              Arrêter l’agent
+            </button>
+            <span class="ds-stage-glass" style="padding:6px 10px;border-radius:var(--r-md);display:inline-flex">
+              <button class="btn btn-glass" type="button">Bouton flottant verre</button>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <div class="ds-subhead" style="margin-top:0">États (Focus clavier, Désactivé, Boutons icône 32×32 pt)</div>
+          <div class="ds-flex">
+            <button class="btn btn-primary is-focus" type="button">Focus clavier</button>
+            <button class="btn btn-primary" type="button" disabled>Désactivé</button>
+            <button class="btn" type="button" disabled>Secondaire inactif</button>
+            <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
+            <button class="btn btn-icon" type="button" aria-pressed="false" aria-label="Inspecteur" title="Inspecteur (⌥⌘I)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg>
+            </button>
+            <button class="btn btn-icon" type="button" aria-pressed="false" aria-label="Réduire la liste" title="Réduire la liste (⌥⌘L)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="ds-grid-3" style="padding-top:8px;border-top:1px solid var(--sep)">
+          <div>
+            <div class="ds-subhead" style="margin-top:0">Interrupteurs (Switch)</div>
+            <div class="ds-flex">
+              <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Notifications d’agents"><span class="switch-thumb"></span></button>
+              <span style="font-size:12.5px">Actif (Prune)</span>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Accès web"><span class="switch-thumb"></span></button>
+              <span style="font-size:12.5px;color:var(--fg-2)">Repos</span>
+            </div>
+          </div>
+          <div>
+            <div class="ds-subhead" style="margin-top:0">Contrôle segmenté</div>
+            <div class="segmented" role="tablist">
+              <button class="seg-btn" role="tab" aria-selected="true" type="button">Tous</button>
+              <button class="seg-btn" role="tab" aria-selected="false" type="button">En cours</button>
+              <button class="seg-btn" role="tab" aria-selected="false" type="button">Terminés</button>
+            </div>
+          </div>
+          <div>
+            <div class="ds-subhead" style="margin-top:0">Raccourcis clavier</div>
+            <div class="ds-flex" style="gap:6px">
+              <kbd>⌘1</kbd><kbd>⌘N</kbd><kbd>⌥⌘I</kbd><kbd>⌥⌘L</kbd><kbd>⇧↩</kbd><kbd>⌘,</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06. CHAMPS, MODEL PICKER & COMPOSER FLOTTANT
+         ================================================================ -->
+    <section class="ds-sec" id="saisie">
+      <div class="ds-sec-head">
+        <h2>06 · Champs, Sélecteur de modèle &amp; Composer</h2>
+        <span>SearchField · KeyField · ModelPicker · Composer</span>
+      </div>
+
+      <div class="ds-grid-2">
+        <div class="ds-card" style="display:grid;gap:16px">
+          <div class="field-wrap">
+            <label class="field-label" for="demo-search">Recherche (SearchField)</label>
+            <div class="field">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--fg-3)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="demo-search" type="search" placeholder="Rechercher dans les conversations…">
+            </div>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="demo-key">Clé d’API sécurisée (KeyField)</label>
+            <div class="field">
+              <input id="demo-key" type="password" value="sk-ant-api03-xxxxxxxxxxxx4f9a" aria-label="Clé API">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--fg-3)">••••4f9a</span>
+            </div>
+            <span class="field-help">Stockée dans le Trousseau macOS, jamais affichée en clair.</span>
+          </div>
+
+          <div class="field-wrap">
+            <label class="field-label" for="demo-err">Champ en erreur (PA-20)</label>
+            <div class="field is-error">
+              <input id="demo-err" type="text" value="https://exemple.invalide/repo" aria-invalid="true" aria-describedby="demo-err-msg">
+            </div>
+            <span class="field-err" id="demo-err-msg">
+              <svg width="13" height="13" aria-hidden="true"><use href="#ico-err"/></svg>
+              URL de dépôt Git non reconnue.
+            </span>
+          </div>
+        </div>
+
+        <div class="ds-stage-glass" style="display:flex;align-items:center;justify-content:center">
+          <div class="popover" aria-label="Sélecteur de modèle">
+            <div class="pop-group"><span class="prov-dot" style="background:var(--prov-anthropic)"></span>Anthropic</div>
+            <button class="pop-item is-selected" type="button"><span>Claude Sonnet</span><svg width="13" height="13" style="color:var(--accent-text)" aria-hidden="true"><use href="#ico-ok"/></svg></button>
+            <button class="pop-item" type="button"><span>Claude Opus</span></button>
+            <div class="pop-group" style="margin-top:4px;border-top:1px solid var(--sep);padding-top:8px"><span class="prov-dot" style="background:var(--prov-gemini)"></span>Google Gemini</div>
+            <button class="pop-item" type="button"><span>Gemini Pro</span></button>
+            <button class="pop-item" type="button"><span>Gemini Flash</span></button>
+            <div class="pop-group" style="margin-top:4px;border-top:1px solid var(--sep);padding-top:8px"><span class="prov-dot" style="background:var(--prov-openai)"></span>OpenAI · non configuré</div>
+            <button class="pop-item" type="button" style="color:var(--accent-text);font-weight:500">Ajouter une clé OpenAI…</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-subhead">Zone de saisie flottante (Composer Liquid Glass — 4 états)</div>
+      <div class="ds-stage-glass" style="display:grid;gap:14px">
+        <div class="composer">
+          <div class="composer-input is-placeholder">Écrire un message… (Entrée envoie, ⇧Entrée nouvelle ligne)</div>
+          <button class="composer-send" type="button" disabled aria-label="Envoyer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+          </button>
+        </div>
+        <div class="composer">
+          <div class="composer-input">Compare les performances de SwiftData et SQLite en local sur macOS 26.</div>
+          <button class="composer-send is-primary" type="button" aria-label="Envoyer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+          </button>
+        </div>
+        <div class="composer">
+          <div class="composer-input is-placeholder">Claude Sonnet génère une réponse…</div>
+          <button class="composer-send is-stop" type="button" aria-label="Arrêter la génération">
+            <svg width="11" height="11" aria-hidden="true"><use href="#ico-stop"/></svg>
+          </button>
+        </div>
+        <div class="composer" style="opacity:0.62">
+          <div class="composer-input is-placeholder">Configurez une clé d’API dans Réglages &gt; Comptes IA pour démarrer…</div>
+          <button class="composer-send" type="button" disabled aria-label="Envoyer indisponible">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         07. NAVIGATION & COQUE MACOS
+         ================================================================ -->
+    <section class="ds-sec" id="navigation">
+      <div class="ds-sec-head">
+        <h2>07 · Navigation &amp; Coque macOS</h2>
+        <span>SidebarItem · ProjectRail (56 px) · PaneHead</span>
+      </div>
+
+      <div class="ds-grid-2">
+        <div class="ds-stage-glass" style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+          <div class="mac-sidebar">
+            <div style="display:flex;gap:7px;padding:4px 6px 12px" aria-hidden="true">
+              <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57"></span>
+              <span style="width:11px;height:11px;border-radius:50%;background:#febc2e"></span>
+              <span style="width:11px;height:11px;border-radius:50%;background:#28c840"></span>
+            </div>
+            <div class="side-item is-active">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span class="label">Chat</span>
+            </div>
+            <div class="side-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              <span class="label">Projets</span>
+              <span class="pill-run tnum"><span class="dot-amber"></span>2</span>
+            </div>
+            <div class="side-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--fg-3)" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span class="label">Mails</span>
+              <span class="pill-soon">Bientôt</span>
+            </div>
+            <div class="side-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--fg-3)" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              <span class="label">Notes</span>
+              <span class="pill-soon">Bientôt</span>
+            </div>
+            <div style="border-top:1px solid var(--sep);margin-top:10px;padding-top:8px">
+              <div class="side-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--fg-2)" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span class="label">Réglages…</span>
+                <kbd>⌘,</kbd>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bande réduite 56 px (SPEC §3.1) -->
+          <div style="width:56px;padding:10px 8px;border-radius:var(--r-lg);background:var(--bg-list);border:1px solid var(--sep);display:flex;flex-direction:column;align-items:center;gap:8px">
+            <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+            <button class="btn btn-icon" type="button" aria-label="Rechercher" title="Rechercher"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+            <div style="width:28px;height:1px;background:var(--sep)"></div>
+            <button class="rail-pill is-selected" type="button" aria-label="Refonte SwiftUI (en cours)" title="Refonte SwiftUI">R<span class="dot-amber" style="position:absolute;top:-1px;right:-1px;border:1.5px solid var(--bg-list)"></span></button>
+            <button class="rail-pill" type="button" aria-label="Audit sécurité" title="Audit sécurité">A</button>
+            <button class="rail-pill" type="button" style="border-color:var(--warn);color:var(--warn)" aria-label="Dossier introuvable" title="Dossier introuvable">L</button>
+            <span style="font-size:10px;color:var(--fg-3)">56 px</span>
+          </div>
+        </div>
+
+        <div class="ds-stage-glass" style="display:grid;gap:16px;align-content:start">
+          <div class="ds-subhead" style="margin-top:0">En-tête de panneau Liquid Glass (52 pt)</div>
+          <div class="pane-head-glass">
+            <strong style="flex:1">Architecture SwiftUI &amp; Agents</strong>
+            <button class="btn" type="button" style="font-size:12px"><span class="prov-dot" style="background:var(--prov-anthropic)"></span>Claude Sonnet <svg width="12" height="12" aria-hidden="true"><use href="#ico-chev"/></svg></button>
+            <button class="btn btn-icon" type="button" aria-pressed="true" aria-label="Inspecteur"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M15 4v16"/></svg></button>
+          </div>
+          <div class="ds-subhead" style="margin-top:6px">Barre d’onglets Réglages (≥ 2 onglets)</div>
+          <div class="segmented" role="tablist">
+            <button class="seg-btn" role="tab" aria-selected="true" type="button">Comptes IA</button>
+            <button class="seg-btn" role="tab" aria-selected="false" type="button">GitHub</button>
+            <button class="seg-btn" role="tab" aria-selected="false" type="button">Agents</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         08. CHAT, CARTES FOURNISSEURS & INSPECTEUR
+         ================================================================ -->
+    <section class="ds-sec" id="chat">
+      <div class="ds-sec-head">
+        <h2>08 · Chat, Cartes Fournisseurs &amp; Inspecteur</h2>
+        <span>ConversationRow · Messages · ProviderCard · Inspector</span>
+      </div>
+
+      <div class="ds-grid-2">
+        <!-- Fil de conversation -->
+        <div class="ds-card" style="display:flex;flex-direction:column;gap:14px">
+          <div class="ds-subhead" style="margin-top:0">Fil de messages (Bulle Prune + Prose IA + Code)</div>
+          <div class="msg-user">Comment isoler les appels réseau des agents dans un acteur Swift 6 ?</div>
+          <div class="msg-ai">
+            Déclarez un acteur dédié pour sérialiser l’état des tâches et exposer un flux <code>AsyncStream</code> vers l’interface<span class="caret" aria-hidden="true"></span>
+            <div class="code-card">
+              <div class="code-head">
+                <span>AgentRunner.swift</span>
+                <button class="btn" type="button" style="padding:0 10px;font-size:11.5px">Copier</button>
+              </div>
+              <pre><code><span class="tok-kw">actor</span> <span class="tok-ty">AgentRunner</span> {
+  <span class="tok-kw">private var</span> active: [<span class="tok-ty">UUID</span>: <span class="tok-ty">Process</span>] = [:]
+  <span class="tok-cmt">// Plafond global : 3 agents simultanés</span>
+  <span class="tok-kw">let</span> maxConcurrent = <span class="tok-str">3</span>
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspecteur (280 pt) + Liste de conversations -->
+        <div style="display:grid;gap:16px">
+          <div class="ds-well" style="padding:10px;display:grid;gap:4px">
+            <div class="row-item is-active">
+              <div class="row-title">Architecture Swift 6 &amp; Agents</div>
+              <div class="row-meta tnum">14:32</div>
+              <div class="row-snippet">Déclarez un acteur dédié pour sérialiser l’état…</div>
+              <div class="row-meta" style="display:flex;align-items:center;gap:6px;margin-top:2px">
+                <span class="prov-dot" style="background:var(--prov-anthropic)"></span>Claude Sonnet
+                <span class="badge badge-info" style="padding:1px 6px;font-size:10.5px">luina-app</span>
+              </div>
+            </div>
+            <div class="row-item">
+              <div class="row-title">Revue de contraste Prune &amp; Ambre</div>
+              <div class="row-meta tnum">Hier</div>
+              <div class="row-snippet">Tous les couples dépassent 4,5:1 en clair et sombre.</div>
+              <div class="row-meta" style="display:flex;align-items:center;gap:6px;margin-top:2px">
+                <span class="prov-dot" style="background:var(--prov-gemini)"></span>Gemini Pro
+              </div>
+            </div>
+          </div>
+
+          <!-- Panneau Inspecteur complet (SPEC §4) -->
+          <div class="inspector-panel" style="max-width:none">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <strong style="font-size:12.5px">Inspecteur</strong>
+              <span style="font-size:11px;color:var(--fg-3)">280 pt · couche contenu</span>
+            </div>
+            <dl class="insp-dl" style="margin:0">
+              <div class="insp-row"><dt>Fournisseur</dt><dd>Anthropic</dd></div>
+              <div class="insp-row"><dt>Modèle</dt><dd>Claude Sonnet</dd></div>
+              <div class="insp-row"><dt>Projet rattaché</dt><dd>luina-app</dd></div>
+              <div class="insp-row"><dt>Messages</dt><dd class="tnum">12</dd></div>
+            </dl>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--sep)">
+              <button class="btn" type="button" style="flex:1">Copier en Markdown</button>
+              <button class="btn btn-danger-ghost" type="button">Supprimer…</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 ProviderCards (Anthropic Valide, Gemini Invalide, OpenAI Non configurée) -->
+      <div class="ds-subhead">Cartes Fournisseurs (ProviderCard — 3 états SPEC §6)</div>
+      <div class="ds-grid-3" style="margin-bottom:18px">
+        <div class="prov-card">
+          <div class="prov-head">
+            <span class="prov-avatar" style="background:var(--prov-anthropic)">A</span>
+            <div style="flex:1"><div style="font-weight:600">Anthropic</div><div style="font-size:11px;color:var(--fg-3)">4 modèles</div></div>
+            <span class="badge badge-ok"><svg width="12" height="12" aria-hidden="true"><use href="#ico-ok"/></svg>Valide</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--fg-2)">sk-ant-••••4f9a</div>
+        </div>
+        <div class="prov-card">
+          <div class="prov-head">
+            <span class="prov-avatar" style="background:var(--prov-gemini)">G</span>
+            <div style="flex:1"><div style="font-weight:600">Gemini</div><div style="font-size:11px;color:var(--fg-3)">Clé refusée (401)</div></div>
+            <span class="badge badge-err"><svg width="12" height="12" aria-hidden="true"><use href="#ico-err"/></svg>Invalide</span>
+          </div>
+          <button class="btn" type="button" style="justify-self:start">Modifier la clé…</button>
+        </div>
+        <div class="prov-card">
+          <div class="prov-head">
+            <span class="prov-avatar" style="background:var(--prov-openai)">O</span>
+            <div style="flex:1"><div style="font-weight:600">OpenAI</div><div style="font-size:11px;color:var(--fg-3)">Clé requise</div></div>
+            <span class="badge badge-stop">Non configurée</span>
+          </div>
+          <button class="btn btn-primary" type="button" style="justify-self:start">Ajouter une clé…</button>
+        </div>
+      </div>
+
+      <!-- EmptyState (Nouvelle conversation) -->
+      <div class="ds-card">
+        <div class="empty-state">
+          <div class="squircle" style="width:44px;height:44px"><img src="../logo/luina-l-orbite-solaire.png" alt=""></div>
+          <h3 style="font-family:var(--font-display);font-size:18px;font-weight:600">Par quoi commençons-nous ?</h3>
+          <p style="font-size:12.5px;color:var(--fg-2);max-width:420px">Posez une question ou rattachez un projet local pour lancer un échange avec Claude Sonnet.</p>
+          <div class="ds-flex" style="justify-content:center;margin-top:4px">
+            <button class="prompt-chip" type="button">Résumer les changements Git</button>
+            <button class="prompt-chip" type="button">Expliquer un acteur Swift 6</button>
+            <button class="prompt-chip" type="button">Écrire des tests unitaires</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         09. PROJETS, AGENTS, STATUTS PA-20 & MODALES
+         ================================================================ -->
+    <section class="ds-sec" id="agents">
+      <div class="ds-sec-head">
+        <h2>09 · Projets, Agents, Statuts PA-20 &amp; Modales</h2>
+        <span>Icônes SF distinctes · ConfirmAlert · CloneToast</span>
+      </div>
+
+      <div class="ds-card" style="margin-bottom:18px">
+        <div class="ds-subhead" style="margin-top:0">Système de statuts &amp; badges (PA-20)</div>
+        <div class="ds-flex">
+          <span class="badge badge-ok"><svg width="12" height="12" aria-hidden="true"><use href="#ico-ok"/></svg>Terminé</span>
+          <span class="badge badge-run"><span class="dot-amber"></span>En cours</span>
+          <span class="badge badge-warn"><svg width="12" height="12" aria-hidden="true"><use href="#ico-warn"/></svg>Dossier introuvable</span>
+          <span class="badge badge-err"><svg width="12" height="12" aria-hidden="true"><use href="#ico-err"/></svg>Échoué</span>
+          <span class="badge badge-stop"><svg width="10" height="10" aria-hidden="true"><use href="#ico-stop"/></svg>Arrêté</span>
+          <span class="badge badge-warn"><svg width="12" height="12" aria-hidden="true"><use href="#ico-pause"/></svg>Interrompu</span>
+          <span class="badge badge-info"><svg width="12" height="12" aria-hidden="true"><use href="#ico-info"/></svg>Information</span>
+          <span class="badge badge-auto"><svg width="12" height="12" aria-hidden="true"><use href="#ico-bolt"/></svg>Autonomie complète</span>
+        </div>
+      </div>
+
+      <div class="ds-grid-2" style="margin-bottom:18px">
+        <!-- ProjectRow états -->
+        <div class="ds-well" style="padding:12px;display:grid;gap:8px">
+          <div class="ds-subhead" style="margin:2px 0 4px">ProjectRow · Clonage &amp; Alerte</div>
+          <div class="row-item is-active" style="background:var(--bg-elevated)">
+            <div class="row-title">luina-harness-mac</div>
+            <div class="row-meta tnum" style="color:var(--accent-text);font-weight:600">Clonage… 42 %</div>
+            <div class="row-snippet" style="font-family:var(--font-mono);font-size:11.5px">~/Projets/luina-harness-mac</div>
+            <div style="grid-column:1/-1"><div class="progress" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Progression du clonage"><div class="progress-fill" style="width:42%"></div></div></div>
+          </div>
+          <div class="row-item" style="background:var(--bg-elevated)">
+            <div class="row-title">legacy-api</div>
+            <span class="badge badge-warn"><svg width="12" height="12" aria-hidden="true"><use href="#ico-warn"/></svg>Introuvable</span>
+            <div class="row-snippet" style="font-family:var(--font-mono);font-size:11.5px">/Volumes/DisqueExterne/legacy-api</div>
+          </div>
+        </div>
+
+        <!-- Sortie d'agent (.aout) -->
+        <div class="ds-card">
+          <div class="ds-subhead" style="margin-top:0">Sortie d’agent CLI (.aout)</div>
+          <div class="aout">
+            <div class="aout-line"><svg width="13" height="13" style="color:var(--ok)" aria-hidden="true"><use href="#ico-ok"/></svg><span>read_file Sources/App/LuinaApp.swift</span></div>
+            <div class="aout-line"><svg width="13" height="13" style="color:var(--ok)" aria-hidden="true"><use href="#ico-ok"/></svg><span>swift test --filter AgentRunnerTests (14/14)</span></div>
+            <div class="aout-line"><span class="badge badge-warn" style="padding:1px 7px;font-size:11px"><svg width="11" height="11" aria-hidden="true"><use href="#ico-warn"/></svg>Hors du dossier du projet</span><span style="color:var(--fg-2)">/tmp/build-cache</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bandeaux d'état (Avertissement, Erreur, Info) -->
+      <div style="display:grid;gap:12px;margin-bottom:22px">
+        <div class="banner banner-warn" role="status">
+          <svg width="16" height="16" style="color:var(--warn);flex:none;margin-top:2px" aria-hidden="true"><use href="#ico-warn"/></svg>
+          <div style="flex:1">
+            <div class="banner-title">Autonomie complète sur ce projet</div>
+            <div class="banner-body">L’agent peut lire, modifier et exécuter des commandes dans le dossier sans confirmation intermédiaire.</div>
+          </div>
+          <button class="btn" type="button">Révoquer</button>
+        </div>
+
+        <div class="banner banner-err" role="alert">
+          <svg width="16" height="16" style="color:var(--err);flex:none;margin-top:2px" aria-hidden="true"><use href="#ico-err"/></svg>
+          <div style="flex:1">
+            <div class="banner-title">Connexion interrompue pendant la génération</div>
+            <div class="banner-body">La réponse partielle a été conservée localement.</div>
+          </div>
+          <button class="btn btn-primary" type="button">Réessayer</button>
+        </div>
+
+        <div class="banner banner-info" role="status">
+          <svg width="16" height="16" style="color:var(--info);flex:none;margin-top:2px" aria-hidden="true"><use href="#ico-info"/></svg>
+          <div style="flex:1">
+            <div class="banner-title">Historique local des exécutions</div>
+            <div class="banner-body">Les journaux sont conservés 90 jours ou 50 exécutions par projet, puis purgés automatiquement.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ConfirmAlert (Modale macOS) + CloneToast (Liquid Glass) -->
+      <div class="ds-grid-2">
+        <div class="ds-stage-glass" style="display:flex;align-items:center;justify-content:center">
+          <div class="confirm-alert" role="dialog" aria-labelledby="alert-title">
+            <div class="squircle" style="width:48px;height:48px;margin-bottom:4px"><img src="../logo/luina-l-orbite-solaire.png" alt=""></div>
+            <h3 id="alert-title">Supprimer la clé Anthropic ?</h3>
+            <p>La clé se terminant par <code>4f9a</code> sera retirée du Trousseau macOS. Cette action est irréversible.</p>
+            <div style="display:flex;gap:8px;width:100%;margin-top:10px">
+              <button class="btn btn-primary" type="button" style="flex:1">Annuler</button>
+              <button class="btn btn-danger-ghost" type="button" style="flex:1;border:1px solid var(--sep-strong)">Supprimer</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-stage-glass" style="display:flex;flex-direction:column;justify-content:center;gap:14px">
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-3)">CloneToast · Notification flottante Liquid Glass</div>
+          <div class="clone-toast" role="status">
+            <svg width="16" height="16" style="color:var(--ok);flex:none" aria-hidden="true"><use href="#ico-ok"/></svg>
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:600">luina-harness-mac prêt</div>
+              <div style="font-size:11.5px;color:var(--fg-2)">Cloné dans ~/Projets/luina-harness-mac</div>
+            </div>
+            <button class="btn btn-primary" type="button">Ouvrir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+
+<script>
+  const PLUM_RAMP = [
+    ['50',  '#fbf9fa'], ['100', '#f4eff2'], ['150', '#ece3e9'], ['200', '#f0d8e7'],
+    ['300', '#e8b0d2'], ['400', '#c484ad'], ['500', '#9e5a87'], ['600', '#7d3f69'],
+    ['700', '#6a3258'], ['800', '#3a2440'], ['900', '#2a1c2d'], ['925', '#211826'], ['950', '#19121c']
+  ];
+  const AMBER_RAMP = [
+    ['50',  '#fff9eb'], ['100', '#fef0ce'], ['200', '#f9dc98'], ['300', '#f4c97e'],
+    ['400', '#e8a02c'], ['500', '#d98e1f'], ['600', '#b36a00'], ['700', '#8a4f00'], ['800', '#7a4a00']
+  ];
+
+  function renderRamp(elId, prefix, items) {
+    const el = document.getElementById(elId);
+    el.innerHTML = items.map(([step, hex]) => `
+      <button class="swatch" type="button" data-copy="${hex}">
+        <div class="swatch-color" style="background:${hex}"></div>
+        <div class="swatch-meta">
+          <span class="swatch-name">${prefix}-${step}</span>
+          <span class="swatch-hex">${hex}</span>
+        </div>
+      </button>
+    `).join('');
+  }
+  renderRamp('ramp-plum', 'Prune', PLUM_RAMP);
+  renderRamp('ramp-amber', 'Ambre', AMBER_RAMP);
+
+  // Copie au clic
+  const toast = document.getElementById('copy-toast');
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-show'), 1800);
+  }
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('[data-copy]');
+    if (!target) return;
+    const val = target.dataset.copy;
+    navigator.clipboard?.writeText(val).catch(() => {});
+    showToast(`Copié : ${val}`);
+  });
+
+  // Bascule Clair / Sombre + mise à jour des badges WCAG & aria-pressed
+  const themeBtn = document.getElementById('theme-toggle');
+  const themeLabel = document.getElementById('theme-label');
+  themeBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
+    themeLabel.textContent = next === 'dark' ? 'Passer en thème Clair' : 'Passer en thème Sombre';
+    document.querySelectorAll('.wcag-pill[data-light]').forEach((pill) => {
+      pill.textContent = next === 'dark' ? pill.dataset.dark : pill.dataset.light;
+    });
+  });
+
+  // Bascule Reduce Motion
+  const motionBtn = document.getElementById('motion-toggle');
+  const motionLabel = document.getElementById('motion-label');
+  motionBtn.addEventListener('click', () => {
+    const reduced = document.documentElement.dataset.motion === 'reduced';
+    document.documentElement.dataset.motion = reduced ? '' : 'reduced';
+    motionBtn.setAttribute('aria-pressed', String(!reduced));
+    motionLabel.textContent = reduced ? 'Reduce Motion : Désactivé' : 'Reduce Motion : Activé';
+  });
+
+  // Interrupteurs interactifs
+  document.querySelectorAll('.switch').forEach((sw) => {
+    sw.addEventListener('click', () => {
+      sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+    });
+  });
+
+  // Contrôles segmentés interactifs
+  document.querySelectorAll('.segmented').forEach((group) => {
+    group.addEventListener('click', (e) => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn) return;
+      group.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    });
+  });
+
+  // Mise à jour du lien actif et aria-current au scroll
+  const navLinks = [...document.querySelectorAll('.ds-nav-link')];
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navLinks.forEach((l) => {
+          const active = l.getAttribute('href') === '#' + entry.target.id;
+          l.classList.toggle('is-active', active);
+          if (active) l.setAttribute('aria-current', 'page');
+          else l.removeAttribute('aria-current');
+        });
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  document.querySelectorAll('.ds-sec').forEach((sec) => observer.observe(sec));
+</script>
+</body>
+</html>

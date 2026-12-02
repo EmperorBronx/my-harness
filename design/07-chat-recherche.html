@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : recherche de conversations</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+<style>mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; } .gap { height: var(--s-6); }</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>07 - Chat : recherche (résultats, puis aucun résultat)</h1>
+    <p>Le champ a le focus après ⌘F. La recherche filtre la liste au fil de la frappe (titre et contenu des messages, hypothèse). Échap vide le champ puis rend le focus à la liste.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, recherche avec résultats">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" value="markdown" class="is-focus"></label>
+        </div>
+        <ul class="conv-list" aria-label="Résultats de recherche, 2 conversations">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Revue de code du parseur <mark>Markdown</mark></span><time datetime="2026-11-24">Lun.</time><span class="conv-snippet">Le cas des listes imbriquées en <mark>Markdown</mark> sur plus de trois niveaux…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Opus</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Idées pour le second cerveau</span><time datetime="2026-11-29">Hier</time><span class="conv-snippet">…stocker les notes en <mark>Markdown</mark> local avec des liens…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Pro</span></button></li>
+        </ul>
+        <p class="list-foot" role="status">2 résultats</p>
+      </section>
+      <section class="conv-pane" aria-label="Conversation">
+        <div class="pane-head conv-head"><h1 class="truncate">Revue de code du parseur Markdown</h1></div>
+        <div class="transcript"><div class="thread"><article class="msg-user"><p>Peux-tu relire la fonction de parsing des listes ?</p></article></div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+
+  <div class="window is-compact" role="group" aria-label="Fenêtre Luina Harness, recherche sans résultat">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list2">
+        <div class="pane-head"><h2 id="h-list2">Conversations</h2></div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" value="kubernetes"></label>
+        </div>
+        <div class="empty" role="status" style="padding:var(--s-4)">
+          <h2 style="font-size:var(--t-body)">Aucun résultat pour « kubernetes »</h2>
+          <p style="font-size:var(--t-callout)">Vérifiez l’orthographe ou essayez un autre mot.</p>
+          <button class="btn" type="button">Effacer la recherche</button>
+        </div>
+      </section>
+      <section class="conv-pane" aria-label="Conversation"><div class="empty"><p>Sélectionnez une conversation.</p></div></section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Champ : étiquette « Rechercher dans les conversations », type recherche, bouton d’effacement natif nommé « Effacer ».</li>
+      <li>Liste filtrée nommée « Résultats de recherche, N conversations » ; le pied de liste est <code>role=status</code> (« 2 résultats », « Aucun résultat pour kubernetes »), annoncé après 400 ms de pause de frappe pour ne pas bavarder.</li>
+      <li>Surlignage : fond teinté + correspondance en texte ; <code>mark</code> est lu normalement (pas de bruit). Ne repose pas sur la couleur seule : à contraste élevé, ajouter un soulignement.</li>
+      <li>Aucun résultat : état texte + bouton « Effacer la recherche » ; la conversation affichée reste inchangée si elle est masquée par le filtre.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

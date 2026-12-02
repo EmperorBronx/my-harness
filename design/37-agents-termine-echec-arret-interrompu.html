@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : terminé, échoué, arrêté, interrompu</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>37 - Agent terminé, échoué, arrêté ou interrompu</h1>
+    <p>Quatre issues, calculées par le cœur (<code>AgentRunOutcome</code>). Résumé, durée et sortie viennent du cache local : affichage immédiat, sans relancer le CLI. Actions : Relancer, Copier la sortie, Ouvrir le dossier dans le Finder. Aucune action ne relance un agent sans nouvelle validation de la feuille de lancement.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Projets, agent terminé">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane"><div class="pane-head"><h2>Projets</h2><button class="btn btn-icon" type="button" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="seg-bar"><div class="seg" role="radiogroup" aria-label="Vue de la section Projets"><button type="button" role="radio" aria-checked="true">Projets</button><button type="button" role="radio" aria-checked="false">Agents</button></div></div>
+        <ul class="proj-list"><li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">atelier-web</span><span></span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li></ul></section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead">
+          <h1 id="h-detail">Agent sur atelier-web</h1>
+          <button class="btn btn-primary" type="button">Relancer…</button>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour cette exécution"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+        <div class="pbody"><div class="pcol">
+          <button class="btn btn-link" type="button" style="justify-self:start;padding-left:0">‹ Projet atelier-web</button>
+          <div class="ahead" role="group" aria-label="Résultat de l’exécution">
+            <div class="ahead-top"><span class="rs is-ok" role="status"><i class="glyph" aria-hidden="true">✓</i>Terminé</span>
+              <span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Lancé en autonomie complète</span></div>
+            <div class="meta"><span>Durée <b>4 min 12 s</b></span><span>Début <b>aujourd’hui 09:12</b></span><span>Fin <b>09:16</b></span></div>
+            <div class="brief-box is-clamp"><span class="k">Consigne (aperçu, 200 premiers caractères).</span> <span class="txt">Ajoute des tests unitaires pour le parseur Markdown, en particulier pour les listes imbriquées, puis lance la suite de tests et corrige les échecs.</span></div>
+          </div>
+
+          <section class="pcard asum-card" aria-labelledby="h-res">
+            <h2 id="h-res">Résumé</h2>
+            <div class="pad asum">
+              <div class="final"><span class="help" style="display:block;margin:0 0 var(--s-1)">Dernier message de l’agent (texte du CLI, non modifié par Luina Harness)</span>J’ai ajouté <code>NestedListTests.swift</code> (3 tests) et corrigé l’aplatissement du troisième niveau dans <code>Parser.swift</code>. La suite de tests passe : 47 tests, 0 échec.</div>
+              <dl class="stats" aria-label="Activité visible de l’agent">
+                <div><dt>Fichiers lus</dt><dd>9</dd></div><div><dt>Fichiers modifiés</dt><dd>2</dd></div><div><dt>Fichiers créés</dt><dd>1</dd></div><div><dt>Commandes</dt><dd>4 (1 en échec)</dd></div>
+              </dl>
+              <details style="font-size:var(--t-callout)"><summary style="min-height:1.5rem">Fichiers modifiés ou créés (3)</summary>
+                <ul style="list-style:disc;padding-left:var(--s-5);font-family:ui-monospace,'SF Mono',monospace;font-size:var(--t-callout)"><li>Sources/Markdown/Parser.swift</li><li>Tests/MarkdownTests/ParserTests.swift</li><li>Tests/MarkdownTests/NestedListTests.swift</li></ul></details>
+              <p class="help" style="margin:0"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i> Ces chiffres viennent des appels d’outils affichés dans la sortie. Une commande a pu modifier d’autres fichiers sans y apparaître : vérifiez le dossier (par exemple avec Git) avant de continuer.</p>
+            </div>
+          </section>
+
+          <section class="pcard" aria-labelledby="h-out">
+            <header><h2 id="h-out">Sortie</h2><span class="count">42 entrées</span></header>
+            <div class="pad">
+              <div class="aout" style="max-height:11rem" tabindex="0" role="log" aria-label="Sortie de l’agent, 42 entrées">
+                <div class="ev ev-tool"><span class="ti" aria-hidden="true">❯</span><span class="what"><span class="verb">Commande</span> <span class="path">swift test</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>Code de sortie 0</span></div>
+                <div class="ev ev-text"><span class="who">Agent</span><p>La suite de tests passe : 47 tests, 0 échec.</p></div>
+              </div>
+              <div class="out-foot" style="margin-top:0"><span class="grow"><i class="glyph" aria-hidden="true" style="width:auto">⚠&#xFE0E;</i> Luina Harness masque les clés et jetons de formes connues dans la sortie affichée, copiée et conservée. <strong>Un secret de forme inconnue n’est pas détecté</strong> : la sortie peut encore contenir des informations sensibles (chemins, extraits de fichiers, variables, mots de passe). Relisez avant de partager.</span></div>
+              <div class="pactions">
+                <button class="btn" type="button">Copier la sortie</button>
+                <button class="btn" type="button">Ouvrir le dossier dans le Finder</button>
+              </div>
+            </div>
+          </section>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Les autres issues</h2>
+    <p>Même gabarit : état (icône + texte), message, durée, actions. Le titre de l’état et le message sont annoncés à l’apparition (rôle statut ; alerte pour l’échec).</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B - Échoué : erreur du CLI</strong></figcaption>
+      <div class="pstatic"><div class="ahead" role="alert">
+        <div class="ahead-top"><span class="rs is-err"><i class="glyph" aria-hidden="true">⊗</i>Échoué</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Lancé en autonomie complète</span></div>
+        <p><strong>L’agent s’est terminé avec une erreur.</strong> Le CLI Claude Code s’est arrêté avec le code 1 après 1 min 03 s. Consultez la fin de la sortie. Les modifications déjà faites sont conservées.</p>
+        <div class="meta"><span>Durée <b>1 min 03 s</b></span><span>Début <b>hier 17:40</b></span></div>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Relancer…</button><button class="btn" type="button">Copier la sortie</button><button class="btn" type="button">Ouvrir le dossier dans le Finder</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Échoué : CLI plus connecté en cours de route</strong> (même carte que 35, cause typée)</figcaption>
+      <div class="pstatic"><div class="ahead" role="alert">
+        <div class="ahead-top"><span class="rs is-err"><i class="glyph" aria-hidden="true">⊗</i>Échoué</span></div>
+        <p><strong>Claude Code n’est plus connecté.</strong> Le CLI a demandé une connexion pendant l’exécution. Connectez-le vous-même dans le Terminal (commande <span class="cmd">claude</span>), puis relancez. Luina Harness ne touche pas à vos identifiants.</p>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Vérifier Claude Code</button><button class="btn" type="button">Relancer…</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Arrêté par l’utilisateur</strong> (arrêt immédiat ; voir 38 pour l’état juste après le clic)</figcaption>
+      <div class="pstatic"><div class="ahead" role="status">
+        <div class="ahead-top"><span class="rs is-stop"><i class="glyph" aria-hidden="true">■</i>Arrêté</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Lancé en autonomie complète</span></div>
+        <p><strong>Agent arrêté. Les fichiers déjà modifiés n’ont pas été annulés.</strong> Vous avez arrêté l’agent à 09:15, après 2 min 40 s. L’agent et les commandes lancées dans son groupe de processus ont été terminés. Un programme que l’agent a lancé à part pourrait encore tourner.</p>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Relancer…</button><button class="btn" type="button">Voir les modifications dans le Finder</button><button class="btn" type="button">Rechercher les processus restants</button><button class="btn" type="button">Copier la sortie</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>H - Échoué : durée maximale atteinte</strong> (limite de 2 h par exécution)</figcaption>
+      <div class="pstatic"><div class="ahead" role="alert">
+        <div class="ahead-top"><span class="rs is-err"><i class="glyph" aria-hidden="true">⊗</i>Échoué</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Lancé en autonomie complète</span></div>
+        <p><strong>Durée maximale atteinte.</strong> Luina Harness a arrêté l’agent après 2 h, la limite par exécution. Les fichiers déjà modifiés n’ont pas été annulés. Relancez avec une consigne plus ciblée, ou découpez le travail en plusieurs exécutions.</p>
+        <div class="meta"><span>Durée <b>2 h 00 min</b></span><span>Début <b>hier 14:02</b></span></div>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Relancer…</button><button class="btn" type="button">Voir les modifications dans le Finder</button><button class="btn" type="button">Copier la sortie</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Interrompu</strong> (Luina Harness a été quitté de force, ou relancé, pendant l’exécution) : processus arrêté au relancement</figcaption>
+      <div class="pstatic"><div class="ahead" role="status">
+        <div class="ahead-top"><span class="rs is-warn"><i class="glyph" aria-hidden="true">⏸&#xFE0E;</i>Interrompu</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Lancé en autonomie complète</span></div>
+        <p><strong>Luina Harness s’est arrêté pendant l’exécution.</strong> Au relancement, Luina Harness a <strong>automatiquement arrêté</strong> l’agent qui tournait encore. La sortie conservée s’arrête à 09:14. Les fichiers déjà modifiés n’ont pas été remis en l’état.</p>
+        <p class="activity"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i> <strong>Un processus lancé par l’agent pourrait encore tourner</strong> (par exemple un serveur démarré en arrière-plan) : Luina Harness arrête l’agent et son groupe de processus, mais ne peut pas garantir l’arrêt d’un programme détaché. Un agent peut aussi continuer à tourner après un arrêt brutal de Luina Harness jusqu’à ce que ce relancement l’arrête.</p>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Relancer…</button><button class="btn" type="button">Rechercher les processus restants</button><button class="btn" type="button">Copier la sortie</button><button class="btn" type="button">Ouvrir le dossier dans le Finder</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>F - Interrompu : arrêt du processus non confirmé</strong></figcaption>
+      <div class="pstatic"><div class="ahead" role="alert">
+        <div class="ahead-top"><span class="rs is-warn"><i class="glyph" aria-hidden="true">⏸&#xFE0E;</i>Interrompu</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Lancé en autonomie complète</span></div>
+        <p><strong>Luina Harness s’est arrêté pendant l’exécution, et n’a pas pu confirmer que l’agent est arrêté.</strong> Il tourne peut-être encore. Réessayez de l’arrêter, ou cherchez le processus « claude » dans le Moniteur d’activité.</p>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-stop-agent" type="button">Réessayer d’arrêter l’agent</button><button class="btn" type="button">Ouvrir le Moniteur d’activité</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>G - Dossier introuvable à la fin</strong> (actions dépendantes du dossier désactivées, avec le motif)</figcaption>
+      <div class="pstatic"><div class="ahead" role="alert">
+        <div class="ahead-top"><span class="rs is-err"><i class="glyph" aria-hidden="true">⊗</i>Échoué</span></div>
+        <p><strong>Le dossier du projet est introuvable.</strong> Il a été déplacé ou supprimé pendant l’exécution. La sortie conservée reste lisible.</p>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Relocaliser le projet…</button><button class="btn" type="button">Copier la sortie</button>
+          <button class="btn" type="button" aria-disabled="true" disabled aria-label="Ouvrir le dossier dans le Finder. Indisponible : dossier introuvable">Ouvrir le dossier dans le Finder</button>
+          <button class="btn" type="button" aria-disabled="true" disabled aria-label="Relancer. Indisponible : dossier introuvable">Relancer…</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>I - « Rechercher les processus restants »</strong> (résultat ; [HYPOTHÈSE] action justifiée voir notes ; mis à jour 2026-12-01)</figcaption>
+      <div class="pstatic" style="display:grid;gap:var(--s-3)">
+        <div class="banner banner-info" role="status"><i class="glyph" aria-hidden="true">ⓘ</i><div><h3>Aucun processus restant trouvé</h3><p>Luina Harness n’a trouvé aucun processus lié à cette exécution. La recherche n’est pas exhaustive : un programme qui a effacé ses traces peut échapper à la recherche. Vous pouvez aussi chercher « claude » ou le nom de votre programme dans le Moniteur d’activité.</p><div class="actions"><button class="btn" type="button">Ouvrir le Moniteur d’activité</button><button class="btn" type="button">Fermer ce message</button></div></div></div>
+        <div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><div><h3>2 processus lancés par cet agent tournent encore</h3>
+          <ul style="list-style:disc;padding-left:var(--s-5);font-family:ui-monospace,'SF Mono',monospace;font-size:var(--t-callout)"><li>node server.js · démarré à 09:13</li><li>python3 -m http.server · démarré à 09:14</li></ul>
+          <p>Arrêter ces processus les termine tout de suite, sans confirmation supplémentaire. Les fichiers qu’ils ont pu modifier ne sont pas remis en l’état.</p><div class="actions"><button class="btn btn-stop-agent" type="button"><span class="glyph" aria-hidden="true" style="width:auto">■</span>Arrêter ces 2 processus</button><button class="btn" type="button">Ouvrir le Moniteur d’activité</button></div></div></div>
+      </div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>État annoncé à l’apparition : « Agent terminé sur atelier-web, durée 4 minutes 12 secondes » ; « Agent échoué sur atelier-web : {titre} » ; « Agent arrêté sur atelier-web » ; « Une exécution a été interrompue sur atelier-web » (au relancement, une seule annonce même s’il y en a plusieurs : « 2 exécutions ont été interrompues »).</li>
+      <li><strong>Relancer…</strong> n’exécute rien : il ouvre la feuille de lancement (34 E) avec la <strong>consigne redemandée, préremplie avec l’aperçu de 200 caractères</strong> (seul aperçu conservé : PA-4 <strong>TRANCHÉ</strong> 2026-12-01) et le focus dans le champ ; ⌘↩ reste nécessaire. La feuille dit que la consigne d’origine était plus longue si c’est le cas. Un échec ou une interruption n’entraîne jamais de relance automatique.</li>
+      <li><strong>Copier la sortie</strong> : la mention « La sortie peut contenir des informations sensibles » est affichée à côté du bouton, <em>avant</em> l’action, en texte secondaire (pas une modale). Elle est lue comme description du bouton. Après copie : annonce « Sortie copiée, 42 entrées ». Texte copié = texte lisible (pas de JSON) ; le cœur applique <code>SecretScrubber</code> aux motifs de clés connus dans la sortie affichée, copiée et stockée (décision P5). Un secret de forme inconnue n’est pas détecté : c’est dit dans l’avertissement affiché avant le bouton.</li>
+      <li><strong>Ouvrir le dossier dans le Finder</strong> : révèle le dossier du projet ; grisé avec motif si le cœur le juge introuvable.</li>
+      <li>Menu ⋯ : « Enregistrer la sortie… », « Supprimer cette exécution de l’historique… » (confirmation, défaut Annuler).</li>
+      <li>Le résumé reprend le dernier message du CLI : Luina Harness ne génère aucun résumé et n’appelle aucun modèle. Les compteurs sont dérivés des appels d’outils visibles et le disent.</li>
+      <li>Interruption : l’état est écrit au relancement par le cœur (<code>recoverInterruptedRuns()</code>, comme les messages du Chat). Le cœur tente d’arrêter un processus orphelin reconnu (identifiant + date de démarrage enregistrés) ; E ou F selon le résultat. Décision P4 : arrêt automatique de l’orphelin au relancement, avec message clair.</li>
+      <li>« Arrêté » (D) : le message dit ce que signifie arrêter (agent et commandes terminés, <strong>aucune modification annulée</strong>). « Voir les modifications dans le Finder » révèle le dossier du projet ; il n’ouvre pas de diff et n’annule rien. « Durée maximale atteinte » (H) est un échec typé du cœur ; aucun plafond de coût n’est exposé dans l’interface (PA-1 <strong>TRANCHÉ</strong>).</li>
+      <li><strong>(mis à jour 2026-12-01) Processus restants [HYPOTHÈSE].</strong> Spikes : un agent et ses enfants <strong>survivent</strong> à la mort de l’app et du service ; un descendant détaché (nouvelle session) échappe au groupe de processus. Les états « Arrêté » (D) et « Interrompu » (E) le disent donc honnêtement. L’action « Rechercher les processus restants » n’est proposée que parce que le helper tient un journal par exécution (PID, heure de démarrage, marqueur d’exécution) et peut retrouver des processus portant ce marqueur ou le même groupe ; elle est <strong>partielle</strong> (le marqueur est perdu si l’environnement est purgé, et il n’est lisible que pour des processus non système). Résultat I : « Aucun trouvé » (avec la réserve) ou liste + « Arrêter ces N processus » (jamais d’arrêt d’un processus dont l’exécutable ou l’heure de démarrage ne correspondent pas). <strong>Si le développeur ne peut pas la livrer, retirer le bouton et garder le message et « Ouvrir le Moniteur d’activité ».</strong> Texte du message à valider.</li>
+      <li>Dans E, l’état « interrompu » est <strong>plus fréquent que prévu</strong> : un agent peut survivre à un crash de l’app. Au relancement, l’arrêt automatique est la première action du cœur ; la notification (42) le dit.</li>
+      <li>Aucune couleur seule : icône + mot d’état + contour sur la pastille d’autonomie.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

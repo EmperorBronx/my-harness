@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Réglages : onglet Agents</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>40 - Réglages &gt; Agents</h1>
+    <p>Troisième onglet des Réglages (Comptes IA, GitHub, Agents). Aucun champ de clé ni de jeton : l’onglet ne contient <strong>aucune saisie d’identifiant</strong> et n’en lit aucun. Luina Harness affiche le chemin du CLI, sa version et son statut ; le CLI garde sa propre connexion.</p>
+  </div>
+
+  <div class="settings" role="group" aria-label="Fenêtre Réglages, onglet Agents">
+    <div class="settings-bar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tabs" role="tablist" aria-label="Réglages">
+        <button class="tab" role="tab" aria-selected="false" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button>
+        <button class="tab" role="tab" aria-selected="false" type="button"><i class="glyph" aria-hidden="true">⌥</i>GitHub</button>
+        <button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Agents</button>
+      </div>
+      <span></span>
+    </div>
+    <div class="settings-body" role="tabpanel" aria-label="Agents">
+      <p class="lead">Un agent est le CLI Claude Code, lancé par Luina Harness dans le dossier d’un projet. Le CLI a sa propre connexion et sa propre configuration, y compris le modèle : Luina Harness ne lit, ne stocke ni ne transmet aucun jeton ou identifiant de Claude Code, et ne lui donne aucune de vos clés. Il ne lui transmet aucune variable de votre environnement : si vous vous connectez au CLI seulement par une clé <span class="cmd">ANTHROPIC_API_KEY</span> de votre shell, Luina Harness l’affichera « non connecté » (mis à jour 2026-12-01, PA-10).</p>
+
+      <section class="provider" aria-labelledby="cli-t">
+        <header><span class="logo" aria-hidden="true">&gt;_</span><h2 id="cli-t">Claude Code (CLI)</h2><span class="badge badge-ok"><i class="glyph" aria-hidden="true" style="width:auto">✓</i>Prêt</span></header>
+        <div class="row"><span class="row-label">Emplacement détecté</span><span class="value" title="/Users/exemple/.local/bin/claude" style="letter-spacing:0;overflow-wrap:anywhere">~/.local/bin/claude</span></div>
+        <div class="row"><span class="row-label">Version détectée</span><span>2.4.0 <span class="tag" style="margin-left:var(--s-1)"><i class="glyph" aria-hidden="true">✓</i>prise en charge</span></span></div>
+        <div class="row stack">
+          <div class="result result-ok" role="status"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span><strong>Claude Code est prêt.</strong> Vérifié aujourd’hui à 10:41.</span></div>
+          <div class="actions"><button class="btn" type="button">Vérifier à nouveau</button><button class="btn" type="button">Choisir un autre emplacement…</button></div>
+          <p class="help" style="margin:0">« Prêt » veut dire : installé, version prise en charge, et le CLI se déclare connecté. Luina Harness n’installe rien et ne se connecte pas à votre place.</p>
+        </div>
+      </section>
+
+      <section class="provider" aria-labelledby="aut-t">
+        <header><span class="logo" aria-hidden="true" style="color:var(--warn)">⚡&#xFE0E;</span><h2 id="aut-t">Autonomie complète, projet par projet</h2><span class="badge"><i class="glyph" aria-hidden="true" style="width:auto">✓</i>2 projets autorisés</span></header>
+        <div class="row stack">
+          <p>Les agents agissent <strong>sans vous demander de confirmation avant chaque action</strong> : ils peuvent lire, créer, modifier et supprimer des fichiers et lancer des commandes sur ce Mac, avec vos droits. Luina Harness ne les isole pas : rien ne garantit qu’ils restent dans le dossier du projet. Luina Harness n’annule jamais leurs modifications. Ils agissent avec vos droits et pourraient accéder à d’autres données de votre Mac, y compris à vos mots de passe enregistrés. Le CLI envoie à Anthropic ce qu’il lit et garde ses propres transcriptions dans <span class="cmd">~/.claude</span> ; Luina Harness n’envoie rien lui-même. <strong>Votre accord est demandé la première fois qu’un agent est lancé dans un projet, et ne vaut que pour ce projet.</strong> Un projet cloné récemment n’est jamais autorisé d’office.</p>
+        </div>
+        <ul aria-label="Projets autorisés" style="list-style:none;margin:0;padding:0">
+          <li class="row" style="grid-template-columns:1fr auto"><div><strong>atelier-web</strong> <span class="ptag"><i class="glyph" aria-hidden="true">✓</i>Votre dépôt</span><p class="help" style="margin:2px 0 0">Autorisé le 30 nov. 2026 · texte du consentement version 1</p>
+            <div role="group" aria-label="Réglages de l’agent pour atelier-web" style="display:grid;gap:var(--s-2);margin-top:var(--s-2);font-size:var(--t-callout)">
+              <div style="display:flex;justify-content:space-between;gap:var(--s-3);align-items:center"><span><strong>Mode</strong> : normal (votre configuration seulement)</span><button class="btn btn-link" type="button" aria-label="Changer le mode pour atelier-web">Changer…</button></div>
+              <div style="display:flex;justify-content:space-between;gap:var(--s-3);align-items:center"><span><strong>Accès web de l’agent</strong> : désactivé</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Accès web de l’agent pour atelier-web. Désactivé"></button></div>
+              <div style="display:flex;justify-content:space-between;gap:var(--s-3);align-items:center"><span><strong>Bac à sable des commandes</strong> : activé</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Bac à sable des commandes pour atelier-web. Activé"></button></div>
+            </div></div><button class="btn" type="button" aria-label="Retirer l’accord pour atelier-web">Retirer l’accord…</button></li>
+          <li class="row" style="grid-template-columns:1fr auto"><div><strong>api-facturation</strong> <span class="ptag ptag-warn"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>Dépôt tiers</span> <span class="auto"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>À renouveler</span><p class="help" style="margin:2px 0 0">Autorisé le 12 nov. 2026 · texte version 0 : le texte a changé, votre accord sera redemandé au prochain lancement.</p>
+            <div role="group" aria-label="Réglages de l’agent pour api-facturation" style="display:grid;gap:var(--s-2);margin-top:var(--s-2);font-size:var(--t-callout)">
+              <div style="display:flex;justify-content:space-between;gap:var(--s-3);align-items:center"><span><strong>Mode</strong> : isolé (aucune configuration chargée)</span><button class="btn btn-link" type="button" aria-label="Changer le mode pour api-facturation">Changer…</button></div>
+              <div style="display:flex;justify-content:space-between;gap:var(--s-3);align-items:center"><span><strong>Accès web de l’agent</strong> : <span class="insp-st is-review"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>Activé</span> l’agent peut envoyer des données de votre Mac vers Internet.</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Accès web de l’agent pour api-facturation. Activé. Risque de fuite de données"></button></div>
+              <div style="display:flex;justify-content:space-between;gap:var(--s-3);align-items:center"><span><strong>Bac à sable des commandes</strong> : activé</span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Bac à sable des commandes pour api-facturation. Activé"></button></div>
+            </div></div><button class="btn" type="button" aria-label="Retirer l’accord pour api-facturation">Retirer l’accord…</button></li>
+        </ul>
+        <div class="row stack"><p class="help" style="margin:0"><strong>(mis à jour 2026-12-01)</strong> Le mode, l’accès web et le bac à sable sont des réglages <strong>par projet</strong>, jamais globaux. Un projet est créé avec les valeurs les plus prudentes. Activer l’accès web ou passer du mode isolé au mode normal demande une confirmation (voir G) ; réduire un risque n’en demande pas.</p></div>
+        <div class="row stack"><p class="help" style="margin:0">Retirer l’accord n’arrête pas un agent en cours (utilisez « Arrêter l’agent »). Luina Harness vous le redemandera au prochain lancement dans ce projet. Vous pouvez aussi retirer l’accord depuis le détail du projet. Supprimer un projet supprime son accord.</p></div>
+      </section>
+
+      <section class="provider" aria-labelledby="bac-t">
+        <header><span class="logo" aria-hidden="true">▣</span><h2 id="bac-t">Protections de l’agent</h2><span class="tag">Réglages, pas une isolation</span></header>
+        <div class="row stack"><p><strong>(mis à jour 2026-12-01)</strong> Ces protections s’appliquent à chaque agent. Ce sont des <strong>réglages qui réduisent des risques précis</strong> ; aucun ne garantit que l’agent reste dans le dossier du projet. Le bac à sable des commandes, l’accès web et le mode se règlent <strong>projet par projet</strong> (liste ci-dessus), jamais globalement.</p></div>
+        <ul class="insp-list" aria-label="Protections appliquées aux agents" style="padding:var(--s-3)">
+          <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Activées</span><div><strong>Règles de refus sur des chemins sensibles</strong><span class="d">Le CLI est configuré pour refuser de lire ou d’écrire, par ses outils de fichiers, des endroits comme les clés SSH, la configuration GitHub, les réglages du CLI (<span class="cmd">~/.claude</span>) et les fichiers de démarrage du shell. Ces règles ne sont pas modifiables ici. Elles n’empêchent pas toute commande de les contourner.</span></div></li>
+          <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Désactivé par défaut</span><div><strong>Accès web de l’agent</strong><span class="d">La recherche web et la lecture de pages sont coupées. Elles s’activent projet par projet, avec confirmation : une instruction cachée dans un fichier pourrait alors faire sortir des données de votre Mac.</span></div></li>
+          <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Activé</span><div><strong>Git de l’agent sans vos identifiants</strong><span class="d">L’agent utilise une configuration Git à part, sans vos identifiants : il ne pousse pas vers GitHub avec vos droits par défaut. Il n’y a aucun réglage pour changer cela dans cette version.</span></div></li>
+          <li><span class="insp-st is-ok"><i class="glyph" aria-hidden="true">✓</i>Activé par défaut</span><div><strong>Bac à sable des commandes</strong><span class="d">Il limite où les commandes shell (et leurs sous-programmes) écrivent et où elles se connectent. Certaines commandes légitimes peuvent échouer (installation de dépendances, compilations qui écrivent hors du projet, accès réseau non prévu).</span></div></li>
+        </ul>
+        <div class="row stack"><div class="result result-busy" style="background:var(--bg-list)"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i><span><strong>Ce que ces protections ne couvrent pas.</strong> Le bac à sable ne couvre <strong>pas</strong> les outils de lecture et d’écriture de fichiers de l’agent, ni les hooks : l’agent peut lire et modifier des fichiers hors du projet par ces outils, et agit avec vos droits (il pourrait accéder à d’autres données de votre Mac, y compris à vos mots de passe enregistrés). Ce n’est pas une isolation.</span></div></div>
+      </section>
+
+      <section class="provider" aria-labelledby="cfg-t">
+        <header><span class="logo" aria-hidden="true">⚙</span><h2 id="cfg-t">Configuration du dépôt et mode isolé</h2><span class="badge"><i class="glyph" aria-hidden="true" style="width:auto">✓</i>Votre configuration seulement</span></header>
+        <div class="row stack"><p>Par défaut, le CLI ne charge que <strong>votre</strong> configuration (celle de votre compte). Il ne charge <strong>pas</strong> les hooks, les serveurs MCP (<span class="cmd">.mcp.json</span>) ni les réglages qui se trouvent dans le dépôt : un dépôt hostile pourrait y cacher du code à exécuter. Le <strong>mode isolé</strong> (proposé par défaut pour un dépôt tiers, choisi projet par projet) ne charge aucune configuration, pas même la vôtre. Les deux sont des réglages, jamais une garantie d’isolement. <strong>(mis à jour 2026-12-01)</strong></p></div>
+        <div class="row" style="grid-template-columns:1fr auto" role="group" aria-label="Faire confiance à la configuration du dépôt, non disponible dans cette version">
+          <div><strong>Faire confiance à la configuration du dépôt</strong> <span class="na-badge"><i class="glyph" aria-hidden="true" style="width:auto">⊘</i>Non disponible dans cette version</span><p class="help" style="margin:2px 0 0">Ce niveau, qui ferait exécuter les hooks et lancer les serveurs MCP d’un dépôt sans confirmation et hors du bac à sable, n’est pas proposé. Il n’y a aucun interrupteur, ici ou ailleurs. Pour utiliser les réglages d’un dépôt, copiez-les vous-même dans votre configuration après les avoir relus.</p></div>
+        </div>
+      </section>
+
+      <section class="provider" aria-labelledby="fin-t">
+        <header><span class="logo" aria-hidden="true">⌁</span><h2 id="fin-t">À la fin d’une exécution</h2></header>
+        <div class="row stack">
+          <div role="radiogroup" aria-labelledby="fin-t" style="display:grid;gap:var(--s-2)">
+            <label style="display:flex;gap:var(--s-2);align-items:flex-start"><input type="radio" name="fin" checked style="margin-top:.2rem"><span><strong>M’indiquer la fin dans Luina Harness</strong> (par défaut)<span class="help" style="display:block">Un bandeau « atelier-web : agent terminé » avec « Voir l’exécution » si vous êtes dans une autre section. Luina Harness ne change jamais d’écran à votre place.</span></span></label>
+            <label style="display:flex;gap:var(--s-2);align-items:flex-start"><input type="radio" name="fin" style="margin-top:.2rem"><span><strong>Ne rien afficher dans Luina Harness</strong><span class="help" style="display:block">L’état reste visible dans Projets et dans Agents. L’échec ou l’interruption s’affichent toujours.</span></span></label>
+          </div>
+        </div>
+        <div class="row" style="grid-template-columns:1fr auto">
+          <div><strong>Notifications de fin d’exécution</strong><p class="help" style="margin:2px 0 0">Une notification système quand un agent se termine, échoue ou est interrompu (jamais quand vous l’arrêtez vous-même). Utile si Luina Harness est en arrière-plan. <strong>Activer ou désactiver cette option ne déclenche aucune demande au système</strong> : l’autorisation de macOS est demandée au premier lancement d’un agent, après une explication (feuille 34 H).</p></div>
+          <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Notifications de fin d’exécution"></button>
+        </div>
+        <div class="row" style="grid-template-columns:1fr auto">
+          <div><strong>Inclure un extrait de la consigne</strong><p class="help" style="margin:2px 0 0">Désactivé par défaut : une notification peut être lue sur un écran verrouillé ou partagé. Sinon, elle ne contient que le nom du projet et l’état.</p></div>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Inclure un extrait de la consigne dans les notifications"></button>
+        </div>
+        <div class="row stack"><div class="result" style="background:var(--bg-hover)" role="status"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span>Notifications autorisées pour Luina Harness dans Réglages Système.</span></div></div>
+      </section>
+
+      <section class="provider" aria-labelledby="his-t">
+        <header><span class="logo" aria-hidden="true">☰</span><h2 id="his-t">Historique des exécutions</h2></header>
+        <div class="row stack">
+          <p>Les sorties des agents et un <strong>aperçu de 200 caractères</strong> de chaque consigne (la consigne complète n’est pas conservée par Luina Harness) sont gardés sur ce Mac, sans synchronisation, pendant <strong>90 jours ou 50 exécutions</strong> par projet (la limite atteinte la première s’applique), et supprimés avec le projet. Les transcriptions que le CLI garde lui-même dans <span class="cmd">~/.claude</span> ne sont pas gérées par Luina Harness. Luina Harness masque les clés de formes connues, mais un secret de forme inconnue n’est pas détecté : la sortie peut contenir des informations sensibles (extraits de fichiers, noms, variables). 14 exécutions, 3,2 Mo.</p>
+          <div class="actions"><button class="btn btn-danger" type="button">Effacer l’historique des agents…</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Autres états de l’onglet</h2><p>Mêmes cartes ; seules les parties concernées changent.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B - CLI introuvable</strong> (le guidage 35 remplace le contenu de la carte)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="Claude Code, introuvable">
+        <header><span class="logo" aria-hidden="true">&gt;_</span><h2>Claude Code (CLI)</h2><span class="badge badge-err"><i class="glyph" aria-hidden="true" style="width:auto">⊗</i>Introuvable</span></header>
+        <div class="row stack"><div class="result result-err" role="alert"><i class="glyph" aria-hidden="true" style="width:auto">⊗</i><span><strong>Claude Code n’est pas installé, ou Luina Harness ne le trouve pas.</strong> Installez-le en suivant la documentation d’Anthropic, puis vérifiez à nouveau. Luina Harness ne l’installe pas à votre place.</span></div>
+          <div class="actions"><button class="btn btn-primary" type="button">Vérifier à nouveau</button><button class="btn" type="button">Ouvrir la documentation d’installation</button><button class="btn" type="button">Choisir un autre emplacement…</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Emplacement choisi par l’utilisateur</strong></figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="Claude Code, emplacement personnalisé">
+        <header><span class="logo" aria-hidden="true">&gt;_</span><h2>Claude Code (CLI)</h2><span class="badge badge-ok"><i class="glyph" aria-hidden="true" style="width:auto">✓</i>Prêt</span></header>
+        <div class="row"><span class="row-label">Emplacement</span><span title="/Volumes/Outils/bin/claude" style="overflow-wrap:anywhere">/Volumes/Outils/bin/claude <span class="tag tag-manual" style="margin-left:var(--s-1)">Choisi par vous</span></span></div>
+        <div class="row stack"><div class="actions"><button class="btn" type="button">Vérifier à nouveau</button><button class="btn" type="button">Choisir un autre emplacement…</button><button class="btn" type="button">Revenir à la détection automatique</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Autonomie : aucun projet autorisé</strong></figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="Autonomie complète, aucun projet autorisé">
+        <header><span class="logo" aria-hidden="true" style="color:var(--warn)">⚡&#xFE0E;</span><h2>Autonomie complète, projet par projet</h2><span class="badge">Aucun projet autorisé</span></header>
+        <div class="row stack"><p>Aucun agent ne peut être lancé tant que vous n’avez pas donné votre accord pour un projet. Il vous sera demandé la première fois que vous lancerez un agent dans ce projet.</p>
+          <div class="actions"><button class="btn" type="button">Lire ce que cela implique…</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>F - Programme non reconnu</strong> (signature non conforme : voir 35 H)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><section class="provider" aria-label="Claude Code, programme non reconnu">
+        <header><span class="logo" aria-hidden="true">&gt;_</span><h2>Claude Code (CLI)</h2><span class="badge badge-err"><i class="glyph" aria-hidden="true" style="width:auto">⊗</i>Non reconnu</span></header>
+        <div class="row stack"><div class="result result-err" role="alert"><i class="glyph" aria-hidden="true" style="width:auto">⊗</i><span><strong>Ce programme n’est pas le CLI Claude Code signé par Anthropic.</strong> Luina Harness ne l’exécutera pas. Réinstallez Claude Code en suivant la documentation d’Anthropic, puis vérifiez à nouveau.</span></div>
+          <div class="actions"><button class="btn btn-primary" type="button">Vérifier à nouveau</button><button class="btn" type="button">Choisir un autre emplacement…</button></div></div>
+      </section></div></figure>
+
+    <figure class="pcell"><figcaption><strong>G - Confirmer l’activation de l’accès web pour un projet</strong> (réglage affaiblissant : feuille de confirmation, défaut Annuler ; remplace l’ancienne confirmation « Faire confiance au dépôt », supprimée le 2026-12-01 ; même modèle pour « mode normal sur un dépôt tiers »)</figcaption>
+      <div class="pstatic"><div class="dialog" role="alertdialog" aria-labelledby="g-t" aria-describedby="g-d">
+        <h2 id="g-t">Activer l’accès web de l’agent sur « api-facturation » ?</h2>
+        <p id="g-d">Avec l’accès web, l’agent peut lire des pages et chercher sur Internet, et un contenu caché dans un fichier pourrait lui faire envoyer des données de votre Mac vers Internet. Ce réglage ne vaut que pour ce projet. Vous pourrez le désactiver à tout moment. Ce n’est pas une isolation, avec ou sans ce réglage.</p>
+        <div class="actions"><button class="btn is-focus" type="button">Annuler</button><button class="btn btn-danger" type="button" style="font-weight:600">Activer l’accès web</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Notifications : états du système</strong></figcaption>
+      <div class="pstatic" style="background:var(--bg-list);display:grid;gap:var(--s-2)">
+        <div class="result" style="background:var(--bg-hover)" role="status"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i><span><strong>Pas encore demandé.</strong> Luina Harness demandera l’autorisation à macOS au premier lancement d’un agent, après vous l’avoir expliqué. Rien n’est demandé depuis cet écran. (PA-7 tranché, 2026-12-01)</span></div>
+        <div class="result result-warn" role="status"><i class="glyph" aria-hidden="true" style="width:auto">⚠&#xFE0E;</i><span><strong>Notifications refusées.</strong> Luina Harness ne peut pas vous prévenir à la fin d’une exécution tant que macOS les bloque. Pour les autoriser : Réglages Système &gt; Notifications &gt; Luina Harness. La fin reste visible dans Luina Harness. <button class="btn btn-link" type="button" style="color:inherit;text-decoration:underline">Ouvrir Réglages Système</button></span></div></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Onglet « Agents » ajouté à la barre d’onglets (3 onglets). Même carte que <code>ProviderCard</code> (badge texte + icône, lignes, boutons). Statut : « Statut : Prêt ».</li>
+      <li>Chemin : abrégé « ~/ » et complet en infobulle ; lu « Emplacement détecté, ~/.local/bin/claude ». Le chemin du CLI n’est pas un secret. Boutons : « Vérifier à nouveau, Claude Code », « Choisir un autre emplacement, Claude Code », « Retirer mon accord, autonomie complète ».</li>
+      <li>« Choisir un autre emplacement… » : sélecteur de fichier système ; Luina Harness vérifie que le fichier répond comme le CLI avant de le mémoriser (pas d’exécution d’un fichier quelconque). Voir 35.</li>
+      <li>« Retirer l’accord… » (par projet) : ConfirmSheet (défaut Annuler) « Retirer votre accord pour l’autonomie complète sur « {projet} » ? Aucun agent ne pourra y être lancé tant que vous ne l’aurez pas redonné. Un agent en cours n’est pas arrêté. » Même action depuis le détail du projet (33). Liste « Projets autorisés » : une ligne par projet (nom, date, version du texte) ; « À renouveler » (icône + texte) si la version a changé.</li>
+      <li><strong>(mis à jour 2026-12-01) Niveaux de confiance par projet, jamais globaux.</strong> Mode (normal / isolé), accès web et bac à sable des commandes sont des réglages <strong>par projet</strong> dans la liste « Projets autorisés » (interrupteurs <code>role=switch</code> avec état annoncé, nommés avec le projet). Défauts les plus prudents ; <strong>activer l’accès web</strong> ou passer en <strong>mode normal sur un dépôt tiers</strong> = réglage affaiblissant : confirmation (G), jeton à usage unique émis par le helper (F-07) ; réduire un risque n’en demande pas. Un projet affaibli affiche une pastille icône + texte (« Activé » en ⚠ pour le web).</li>
+      <li><strong>« Faire confiance à la configuration du dépôt » : NON LIVRÉ en v1 (F-04, décision utilisateur).</strong> Il n’y a plus d’interrupteur ni de confirmation ; la ligne reste visible, <strong>grisée, avec le libellé « Non disponible dans cette version »</strong> (icône ⊘ + texte, jamais seule la teinte), pour que l’utilisateur ne la cherche pas. À retirer entièrement si l’on préfère ne rien afficher (point de conception mineur). L’ancienne feuille de confirmation « Faire confiance aux dépôts » est supprimée.</li>
+      <li>Les protections (règles de refus sur chemins sensibles, accès web coupé, Git sans identifiants) sont présentées <strong>sans promesse d’isolement</strong> : étiquette « Réglages, pas une isolation » ; la phrase « limité au dossier du projet » n’apparaît nulle part. [HYPOTHÈSE] les règles de refus ne sont pas modifiables par l’utilisateur dans cette version ; leur tenue sous le mode sans confirmation du CLI reste à vérifier (spike S4).</li>
+      <li>« Effacer l’historique des agents… » : ConfirmSheet, refusé tant qu’un agent est en cours (« Arrêtez d’abord l’agent sur atelier-web. »). Efface consignes et sorties. Les fichiers des projets ne sont pas touchés.</li>
+      <li>Les interrupteurs sont de vrais <code>role=switch</code> avec état annoncé. <strong>PA-7 TRANCHÉ (2026-12-01)</strong> : l’autorisation de notification est demandée <strong>au premier lancement d’un agent</strong>, juste après la phrase d’explication de la feuille 34 ; jamais au démarrage de l’app, jamais depuis cet onglet (l’interrupteur ne fait que mémoriser le choix de l’utilisateur). États (E) : « Pas encore demandé » (info, aucun bouton qui déclenche la demande), « Autorisées » (✓), « Refusées » (avertissement ⚠ non bloquant, renvoi vers Réglages Système &gt; Notifications &gt; Luina Harness ; un bouton ouvre Réglages Système, il ne redemande rien). Le refus n’est pas une erreur de l’app : avertissement, pas ⊗.</li>
+      <li><strong>PA-20 tranché</strong> : les erreurs de cet onglet (CLI introuvable, programme non reconnu) utilisent ⊗ (<code>xmark.octagon</code>) ; les avertissements (« Dépôt tiers », « À renouveler », accès web « Activé », notifications refusées) gardent ⚠ (<code>exclamationmark.triangle</code>).</li>
+      <li>Réglage « À la fin » : groupe radio ; aucun choix ne déplace le focus ni ne change d’écran à la fin d’une exécution.</li>
+      <li>Aucun réglage de modèle, de permissions ni d’options du CLI ici : le CLI reste maître de sa configuration (point ouvert P9).</li>
+      <li>Aucun champ de saisie de jeton : un test d’audit doit confirmer l’absence de tout champ sécurisé dans cet onglet.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

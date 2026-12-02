@@ -1,0 +1,209 @@
+/* Hub - lot 4b, agents (CLI Claude Code). A charger apres hub-prune-ambre.css (palette « Prune & Ambre », remplace
+   hub.css), hub-modeles.css ET hub-projets.css. Aucun jeton nouveau : uniquement les jetons de redesign/hub-v2.css
+   (voir le tableau « Palette et jetons » de ADDENDUM-agents.md). Tout en rem (texte agrandi : ?scale=1.5).
+   Regle : la sortie de l'agent est du CONTENU (jamais de verre). Le verre reste reserve aux feuilles, menus,
+   barre d'outils, bandeau flottant et bouton « Revenir en bas ».
+   Roles : PRUNE = identite (boutons principaux, interrupteurs, focus, selection) ; AMBRE = decoratif (pastille
+   d'autonomie, point « en cours », barre d'element actif), toujours avec texte + icone ; --warn / --err = statuts
+   (icone + libelle) ; « Arreter » = --err plein, jamais l'ambre. */
+
+/* ---------- Indicateur d'autonomie complete (toujours texte + icone + contour) ----------
+   AMBRE (badge) : fond --amber-soft, texte --amber-ink, contour de la meme encre. Le sens est porte par le libelle
+   « Autonomie complete » + l'icone ; la couleur n'est qu'un renfort. */
+.auto { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-caption); font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--amber-soft); color: var(--amber-ink); border: 1px solid color-mix(in srgb, var(--amber-ink) 45%, transparent); white-space: nowrap; }
+.auto .glyph { width: auto; }
+.auto-lg { font-size: var(--t-callout); padding: 3px 10px; }
+
+/* ---------- Etat d'une execution : icone + texte, jamais la couleur seule ---------- */
+.rs { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: var(--t-callout); white-space: nowrap; }
+.rs .glyph { width: auto; }
+.rs.is-run { color: var(--accent-text); }
+.rs.is-ok { color: var(--ok); }
+.rs.is-err { color: var(--err); }
+.rs.is-stop { color: var(--fg-2); }
+.rs.is-warn { color: var(--warn); }
+.dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--amber); animation: pulse 1.2s ease-in-out infinite; flex: none; }
+
+/* Pastille « n agents » dans la barre laterale (point + chiffre + texte accessible) */
+.side-run { display: inline-flex; align-items: center; gap: 5px; font-size: var(--t-caption); font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--bg-sel); color: var(--accent-text); white-space: nowrap; }
+
+/* ---------- Bascule de sous-vue (segmented) ---------- */
+.seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 8px; background: var(--bg-hover); border: 1px solid var(--sep); }
+.seg button { border: 0; background: none; padding: 2px var(--s-3); min-height: 1.6rem; border-radius: 6px; white-space: nowrap; }
+.seg button[aria-checked="true"] { background: var(--bg-content); font-weight: 600; box-shadow: 0 0 0 1px var(--border-field), inset 0 -2px 0 var(--amber); } /* AMBRE : barre decorative, en plus du fond, du graissage et d'aria-checked */
+.seg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding: 0 var(--s-3) var(--s-2); }
+
+/* ---------- Section « Agents » du detail d'un projet ---------- */
+.aruns { display: grid; gap: 2px; padding: 0 var(--s-2) var(--s-2); }
+.arun { display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 1px var(--s-3); align-items: center; width: 100%; padding: var(--s-2) var(--s-3); border: 0; background: none; border-radius: 9px; text-align: left; }
+.arun:hover { background: var(--bg-hover); }
+.arun[aria-current="true"] { background: var(--bg-sel); box-shadow: inset 3px 0 0 var(--amber); }
+.arun .brief { min-width: 0; }
+.arun .when { font-size: var(--t-caption); color: var(--fg-2); text-align: right; white-space: nowrap; }
+.arun .sub { grid-column: 2 / -1; font-size: var(--t-caption); color: var(--fg-2); display: flex; flex-wrap: wrap; gap: 4px var(--s-2); align-items: center; }
+
+/* ---------- Detail d'une execution ---------- */
+.ahead { display: grid; gap: var(--s-3); padding: var(--s-4); background: var(--bg-list); border: 1px solid var(--sep); border-radius: var(--r-card); }
+.ahead-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+.ahead-top .grow { flex: 1 1 8rem; }
+.ahead .meta { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); color: var(--fg-2); font-size: var(--t-callout); }
+.ahead .meta b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ahead .activity { font-size: var(--t-callout); overflow-wrap: anywhere; }
+.ahead .activity .k { color: var(--fg-2); }
+/* « Arreter l'agent » : fond --err (jamais l'ambre), texte --prov-on (blanc en clair, prune tres sombre en sombre : jeton
+   existant « texte sur fond plein colore »). Libelle + icone ■ toujours presents. Effet immediat (decision P3). */
+.btn-stop-agent { background: var(--err); color: var(--prov-on); border-color: transparent; font-weight: 600; }
+.btn-stop-agent:hover { background: color-mix(in srgb, var(--err) 88%, var(--fg)); }
+
+.brief-box { font-size: var(--t-callout); color: var(--fg-2); background: var(--bg-content); border: 1px solid var(--sep); border-radius: var(--r-control); padding: var(--s-2) var(--s-3); overflow-wrap: anywhere; }
+.brief-box .k { font-weight: 600; color: var(--fg); }
+.brief-box.is-clamp .txt { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Sortie : CONTENU, hors verre */
+.aout-wrap { position: relative; }
+.aout { background: var(--bg-list); border: 1px solid var(--sep); border-radius: var(--r-card); padding: var(--s-3) var(--s-4); display: grid; gap: var(--s-2); max-height: 26rem; overflow-y: auto; align-content: start; }
+.aout:focus-visible { outline-offset: 2px; }
+.aout.is-tall { max-height: 34rem; }
+.ev { min-width: 0; }
+.ev-text { display: grid; gap: 2px; }
+.ev-text .who { font-size: var(--t-caption); font-weight: 600; color: var(--fg-2); }
+.ev-text p { overflow-wrap: anywhere; }
+.ev-tool { display: grid; grid-template-columns: 1.4rem 1fr auto; gap: 0 var(--s-2); align-items: baseline; font-size: var(--t-callout); padding: 2px 0; }
+.ev-tool .ti { text-align: center; color: var(--fg-2); }
+.ev-tool .what { min-width: 0; overflow-wrap: anywhere; }
+.ev-tool .what .verb { font-weight: 600; }
+.ev-tool .path { font-family: ui-monospace, "SF Mono", monospace; font-size: .92em; }
+.ev-tool .res { font-size: var(--t-caption); color: var(--fg-2); white-space: nowrap; display: inline-flex; gap: 4px; align-items: center; }
+.ev-tool .res.is-err { color: var(--err); font-weight: 600; }
+.ev-tool .res.is-ok { color: var(--ok); }
+.ev-tool .res .glyph { width: auto; }
+.ev-cmd { font-family: ui-monospace, "SF Mono", monospace; font-size: var(--t-callout); background: var(--bg-content); border: 1px solid var(--sep); border-radius: var(--r-control); padding: var(--s-1) var(--s-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+.ev-cmd .ps { color: var(--fg-3); user-select: none; }
+.ev-cmd-out { font-family: ui-monospace, "SF Mono", monospace; font-size: var(--t-caption); color: var(--fg-2); padding-left: var(--s-3); border-left: 2px solid var(--sep); overflow-wrap: anywhere; white-space: pre-wrap; }
+.ev-sys { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); align-items: flex-start; font-size: var(--t-callout); color: var(--fg-2); padding: var(--s-1) var(--s-2); background: var(--bg-hover); border-radius: var(--r-control); }
+.ev-sys .glyph { width: auto; }
+.ev-sys.is-warn { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+.ev-now { display: flex; align-items: center; gap: var(--s-2); color: var(--fg-2); font-size: var(--t-callout); }
+.tag-out { display: inline-flex; align-items: center; gap: 3px; font-size: var(--t-caption); font-weight: 700; color: var(--warn); background: var(--warn-bg); border-radius: 999px; padding: 0 6px; border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent); white-space: nowrap; }
+.jump { position: absolute; left: 50%; bottom: var(--s-3); transform: translateX(-50%); z-index: 2; }
+.out-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-2); font-size: var(--t-caption); color: var(--fg-2); }
+.out-foot .grow { flex: 1 1 10rem; }
+
+/* Resume de fin */
+.asum { display: grid; gap: var(--s-2); }
+.asum .final { background: var(--bg-content); border: 1px solid var(--sep); border-radius: var(--r-control); padding: var(--s-3); overflow-wrap: anywhere; }
+.stats { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; }
+.stats > div { display: grid; }
+.stats dt { font-size: var(--t-caption); color: var(--fg-2); }
+.stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- Feuille de lancement ---------- */
+.field.is-area { align-items: flex-start; padding: var(--s-2); }
+.field.is-area textarea { flex: 1; min-width: 0; border: 0; background: none; outline: none; resize: vertical; min-height: 6.5rem; max-height: 15rem; line-height: 1.38; }
+.counter { font-size: var(--t-caption); color: var(--fg-2); text-align: right; font-variant-numeric: tabular-nums; }
+.counter.is-warn { color: var(--warn); font-weight: 600; }
+.counter.is-err { color: var(--err); font-weight: 600; }
+.target { display: grid; gap: 2px; padding: var(--s-2) var(--s-3); background: var(--bg-list); border: 1px solid var(--sep); border-radius: var(--r-control); font-size: var(--t-callout); }
+.target .k { color: var(--fg-2); font-size: var(--t-caption); }
+.target .v { overflow-wrap: anywhere; }
+.consent-list { margin: 0; padding: 0; display: grid; gap: var(--s-2); list-style: none; }
+.consent-list li { display: grid; grid-template-columns: 1.4rem 1fr; gap: var(--s-2); align-items: start; }
+.consent-list .glyph { color: var(--warn); font-weight: 700; }
+.check { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2); align-items: start; padding: var(--s-2) var(--s-3); border: 1px solid var(--border-field); border-radius: var(--r-control); background: var(--bg-list); }
+.check input { width: 1.1rem; height: 1.1rem; margin: .1rem 0 0; accent-color: var(--accent); }
+.check label { font-weight: 600; }
+.sheet .privacy { font-size: var(--t-callout); }
+
+/* ---------- Guidage CLI (35) : meme composant dans la feuille et dans Reglages ---------- */
+.setup { display: grid; gap: var(--s-3); }
+.setup .kv { margin: 0; display: grid; gap: 2px; font-size: var(--t-callout); }
+.setup .kv > div { display: flex; flex-wrap: wrap; gap: 2px var(--s-3); }
+.setup .kv dt { flex: 0 0 8rem; color: var(--fg-2); }
+.setup .kv dd { margin: 0; flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.setup ol { margin: 0; padding-left: var(--s-5); display: grid; gap: var(--s-1); }
+.cmd { display: inline-flex; font-family: ui-monospace, "SF Mono", monospace; background: var(--bg-hover); border-radius: 4px; padding: 0 6px; }
+
+/* ---------- Tableau de bord ---------- */
+.atable { container-type: inline-size; }
+.atable-head, .atr { display: grid; grid-template-columns: 10rem minmax(7rem, 11rem) 1fr 5.5rem 8.5rem; gap: var(--s-1) var(--s-3); align-items: center; padding: var(--s-2) var(--s-3); }
+.atable-head { font-size: var(--t-caption); color: var(--fg-2); font-weight: 600; border-bottom: 1px solid var(--sep); }
+.atr { width: 100%; border: 0; background: none; border-radius: 9px; text-align: left; }
+.atr:hover { background: var(--bg-hover); }
+.atr[aria-current="true"] { background: var(--bg-sel); box-shadow: inset 3px 0 0 var(--amber); }
+.atr .proj-n { font-weight: 600; min-width: 0; }
+.atr .brief { min-width: 0; color: var(--fg-2); }
+.atr .num { font-variant-numeric: tabular-nums; }
+.atr .when { color: var(--fg-2); font-size: var(--t-callout); }
+.atr .mini { display: none; }
+@container (max-width: 46rem) {
+  .atable-head { display: none; }
+  .atr { grid-template-columns: 1fr auto; }
+  .atr .brief { grid-column: 1 / -1; }
+  .atr .num, .atr .when { font-size: var(--t-caption); }
+}
+.dash-sum { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: center; padding: 0 var(--s-3) var(--s-2); color: var(--fg-2); font-size: var(--t-callout); }
+
+/* ---------- Notification systeme (apercu, composant OS) ---------- */
+.notif { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: var(--s-1) var(--s-3); align-items: start; width: 24rem; max-width: 100%; padding: var(--s-3); border-radius: 18px; background: var(--bg-glass); backdrop-filter: blur(30px) saturate(1.6); box-shadow: var(--shadow-float); }
+.notif .app { width: 2.6rem; height: 2.6rem; border-radius: 10px; background: var(--accent); color: var(--fg-on-accent); display: grid; place-items: center; font-weight: 700; }
+.notif .t { font-weight: 600; overflow-wrap: anywhere; }
+.notif .b { color: var(--fg-2); font-size: var(--t-callout); overflow-wrap: anywhere; }
+.notif .when { font-size: var(--t-caption); color: var(--fg-2); }
+.notif.is-err .t::before { content: "⊗  "; color: var(--err); } /* PA-20 : erreur = ⊗ (xmark.octagon en production), distinct du triangle ⚠ de l'avertissement */
+.notif.is-ok .t::before { content: "✓  "; color: var(--ok); }
+
+/* ---------- (mis a jour 2026-12-01) Apercu avant lancement, protections, sortie inerte ----------
+   Jetons existants uniquement (aucune valeur nouvelle). Le sens est porte par l'icone + le texte de .insp-st ;
+   --ok / --warn ne sont qu'un renfort. */
+.insp-card { display: grid; gap: var(--s-2); padding: var(--s-3); background: var(--bg-list); border: 1px solid var(--sep); border-radius: var(--r-control); }
+.insp-card > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); }
+.insp-card h3 { margin: 0; font-size: var(--t-body); }
+.insp-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+.insp-list li { display: grid; grid-template-columns: minmax(8.5rem, auto) 1fr; gap: var(--s-2) var(--s-3); align-items: start; font-size: var(--t-callout); }
+.insp-list .d { display: block; color: var(--fg-2); overflow-wrap: anywhere; }
+.insp-st { display: inline-flex; align-items: center; gap: 4px; justify-self: start; font-size: var(--t-caption); font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; }
+.insp-st .glyph { width: auto; }
+.insp-st.is-ok { color: var(--ok); background: var(--ok-bg); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.insp-st.is-review { color: var(--warn); background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.na-badge { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-caption); font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--bg-hover); color: var(--fg-2); border: 1px dashed var(--border-field); white-space: nowrap; }
+.inert-note { display: flex; gap: var(--s-2); align-items: flex-start; font-size: var(--t-callout); color: var(--fg-2); }
+@media (prefers-contrast: more) {
+  .insp-st { border-color: currentColor; }
+}
+
+/* ---------- (2026-12-01, PA-20) Icones de statut distinctes ----------
+   Maquettes (glyphes texte) -> production (SF Symbols) :
+     avertissement  ⚠ (U+26A0, variante texte)  -> exclamationmark.triangle
+     erreur         ⊗ (U+2297)                  -> xmark.octagon
+     reussite       ✓ (U+2713)                  -> checkmark.circle.fill
+   Aucun jeton nouveau. L'icone differente s'ajoute a la forme du conteneur (barre gauche = avertissement,
+   cadre complet = erreur) et au libelle : jamais la couleur seule.
+   .result-warn : resultat d'avertissement (ex. notifications refusees, une limite plutot qu'une erreur). */
+.result-warn { background: var(--warn-bg); color: var(--warn); border-left: 4px solid var(--warn); }
+.glyph-err, .glyph-warn, .glyph-ok { font-style: normal; font-weight: 700; }
+
+/* ---------- (2026-12-01, PA-8, ecran 43) Service d'assistance injoignable ---------- */
+.diag { font-family: ui-monospace, "SF Mono", monospace; font-size: var(--t-caption); background: var(--bg-content); border: 1px solid var(--sep); border-radius: var(--r-control); padding: var(--s-2) var(--s-3); overflow-wrap: anywhere; white-space: pre-wrap; color: var(--fg); }
+.lost-grid { display: grid; gap: var(--s-1) var(--s-3); grid-template-columns: auto 1fr; font-size: var(--t-callout); margin: 0; }
+.lost-grid dt { color: var(--fg-2); }
+.lost-grid dd { margin: 0; overflow-wrap: anywhere; }
+.why { display: block; font-size: var(--t-caption); color: var(--fg-2); margin-top: 2px; }
+.act-col { display: grid; gap: var(--s-1); justify-items: start; }
+
+/* ---------- Divers de maquette ---------- */
+.pgrid.agr { grid-template-columns: repeat(2, 1fr); }
+.hl-box { outline: 2px dashed var(--accent); outline-offset: 3px; }
+.kbd { font-family: inherit; color: var(--fg-2); }
+.is-rail .tip { z-index: 7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .notif, .jump { background: var(--bg-content); backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .auto, .side-run, .tag-out { border: 1px solid currentColor; }
+  .aout, .ahead { border-color: var(--fg); }
+  .seg button[aria-checked="true"] { outline: 2px solid currentColor; }
+}

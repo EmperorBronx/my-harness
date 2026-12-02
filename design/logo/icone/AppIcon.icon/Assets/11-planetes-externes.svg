@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>Petites planetes de l'orbite externe</title>
+<defs>
+<radialGradient id="ambre" gradientUnits="userSpaceOnUse" cx="125.7" cy="759.7" r="54"><stop offset="0" stop-color="#caa291"/><stop offset="0.2" stop-color="#a4735b"/><stop offset="0.48" stop-color="#7f4d34"/><stop offset="0.8" stop-color="#6e3e2a"/><stop offset="1" stop-color="#6c3d2c"/></radialGradient>
+<radialGradient id="ambreLueur" gradientUnits="userSpaceOnUse" cx="147.7" cy="787.7" r="30"><stop offset="0" stop-color="#ffd592" stop-opacity="0.95"/><stop offset="0.45" stop-color="#e7a862" stop-opacity="0.6"/><stop offset="1" stop-color="#c98a50" stop-opacity="0"/></radialGradient>
+<radialGradient id="ambreBord" gradientUnits="userSpaceOnUse" cx="135.7" cy="772.7" r="31.4"><stop offset="0" stop-color="#e8b486" stop-opacity="0"/><stop offset="0.78" stop-color="#e8b486" stop-opacity="0"/><stop offset="1" stop-color="#e8b486" stop-opacity="0.75"/></radialGradient>
+<radialGradient id="prune" gradientUnits="userSpaceOnUse" cx="826" cy="821.6" r="46"><stop offset="0" stop-color="#94709b"/><stop offset="0.28" stop-color="#6c4971"/><stop offset="0.6" stop-color="#4d2e52"/><stop offset="1" stop-color="#543459"/></radialGradient>
+<radialGradient id="pruneLueur" gradientUnits="userSpaceOnUse" cx="844" cy="845.6" r="24"><stop offset="0" stop-color="#e6c2ea" stop-opacity="0.95"/><stop offset="0.45" stop-color="#bd90c0" stop-opacity="0.55"/><stop offset="1" stop-color="#a478a8" stop-opacity="0"/></radialGradient>
+<radialGradient id="pruneBord" gradientUnits="userSpaceOnUse" cx="834" cy="832.6" r="26.7"><stop offset="0" stop-color="#bb93bd" stop-opacity="0"/><stop offset="0.76" stop-color="#bb93bd" stop-opacity="0"/><stop offset="1" stop-color="#bb93bd" stop-opacity="0.8"/></radialGradient>
+</defs>
+<circle cx="135.7" cy="772.7" r="31.4" fill="url(#ambre)"/>
+<circle cx="135.7" cy="772.7" r="31.4" fill="url(#ambreLueur)"/>
+<circle cx="135.7" cy="772.7" r="31.4" fill="url(#ambreBord)"/>
+<circle cx="834" cy="832.6" r="26.7" fill="url(#prune)"/>
+<circle cx="834" cy="832.6" r="26.7" fill="url(#pruneLueur)"/>
+<circle cx="834" cy="832.6" r="26.7" fill="url(#pruneBord)"/>
+</svg>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : CLI Claude Code absent, non connecté, version incompatible, programme non reconnu</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>35 - CLI Claude Code : absent, non connecté, version incompatible, programme non reconnu</h1>
+    <p>Composant <code>AgentSetupCard</code> : le même bloc s’affiche à la place du formulaire dans la feuille « Lancer un agent » (34) et dans Réglages &gt; Agents (40). Luina Harness <strong>n’installe rien</strong>, <strong>ne se connecte pas à la place de l’utilisateur</strong> et <strong>ne lit, ne stocke ni ne transmet aucun jeton ou identifiant</strong> du CLI. Il demande seulement au CLI s’il est utilisable. Résultat calculé par le cœur (<code>ClaudeCLIStatus</code>) ; l’interface l’affiche.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness avec la feuille Lancer un agent, CLI absent" style="height:760px">
+    <aside class="sidebar" aria-hidden="true">
+      <div class="traffic"><i></i><i></i><i></i></div>
+      <nav class="side-nav"><ul>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page" tabindex="-1"><i class="glyph">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+    </aside>
+    <div class="main" aria-hidden="true">
+      <section class="list-pane"><div class="pane-head"><h2>Projets</h2></div>
+        <ul class="proj-list"><li><button class="proj" type="button" aria-current="true" tabindex="-1"><span class="proj-name truncate">atelier-web</span><span></span><span class="proj-path truncate">~/Developer/atelier-web</span></button></li></ul></section>
+      <section class="conv-pane"><div class="pane-head conv-head"><h1 class="truncate">atelier-web</h1></div></section>
+    </div>
+    <div class="sheet-scrim" style="padding-top:2rem">
+      <section class="sheet" style="width:34rem" role="dialog" aria-modal="true" aria-labelledby="a-t">
+        <div><h2 id="a-t">Lancer un agent</h2>
+          <p class="intro">Projet « atelier-web » · ~/Developer/atelier-web</p></div>
+        <div class="banner banner-warn setup" role="alert" aria-labelledby="a-h">
+          <i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>
+          <div class="setup">
+            <div><h3 id="a-h">Claude Code n’est pas installé, ou Luina Harness ne le trouve pas</h3>
+              <p>Les agents de Luina Harness sont le CLI Claude Code. Luina Harness le lance mais ne l’installe pas à votre place. Installez-le en suivant la documentation officielle d’Anthropic, puis revenez ici.</p></div>
+            <details style="font-size:var(--t-callout);color:var(--fg-2)"><summary style="min-height:1.5rem">Où Luina Harness a cherché</summary>
+              <p>Dans les emplacements habituels : ~/.local/bin, /opt/homebrew/bin, /usr/local/bin et le chemin de connexion de votre session. Si le CLI est ailleurs, choisissez son emplacement. Luina Harness ne lance que le programme « claude » signé par Anthropic.</p></details>
+            <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)">
+              <button class="btn btn-primary" type="button">Vérifier à nouveau</button>
+              <button class="btn" type="button">Ouvrir la documentation d’installation</button>
+              <button class="btn" type="button">Choisir un autre emplacement…</button>
+            </div>
+            <p class="help" style="margin:0">Le bouton ouvre la page d’Anthropic dans votre navigateur. Luina Harness ne télécharge ni n’exécute rien depuis cette page.</p>
+          </div>
+        </div>
+        <div class="actions"><button class="btn is-focus" type="button">Fermer</button></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Les autres états</h2>
+    <p>Chaque état : icône + titre + texte, jamais la couleur seule. L’annonce VoiceOver est celle du titre suivi du message, à l’apparition (rôle alerte pour les blocages, statut pour « vérification »).</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B - Vérification en cours</strong> (cache d’abord : l’état connu s’affiche, la re-vérification est en arrière-plan ; 10 s maximum)</figcaption>
+      <div class="pstatic"><div class="banner banner-info" role="status"><span class="spinner" aria-hidden="true"></span>
+        <div class="setup"><div><h3>Vérification de Claude Code…</h3><p>Luina Harness demande au CLI s’il est utilisable. Rien n’est installé ni modifié.</p></div>
+        <div class="actions" style="display:flex;gap:var(--s-2)"><button class="btn" type="button">Annuler la vérification</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Installé mais non connecté</strong></figcaption>
+      <div class="pstatic"><div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>
+        <div class="setup"><div><h3>Claude Code n’est pas connecté</h3>
+          <p>Le CLI est installé mais il n’est pas connecté à un compte. Connectez-le vous-même : ouvrez le Terminal, tapez <span class="cmd">claude</span> et suivez les étapes du CLI. Luina Harness ne se connecte pas à votre place et ne touche pas à vos identifiants.</p>
+          <p class="help" style="margin:var(--s-2) 0 0">Si vous vous connectez à Claude Code seulement par une clé <span class="cmd">ANTHROPIC_API_KEY</span> définie dans votre shell, Luina Harness ne la voit pas : il ne transmet à l’agent aucune variable de votre environnement et vous verrez « non connecté ». Connectez le CLI avec <span class="cmd">claude</span>. (mis à jour 2026-12-01, PA-10 tranché par défaut)</p></div>
+        <dl class="kv"><div><dt>Emplacement</dt><dd title="/Users/exemple/.local/bin/claude">~/.local/bin/claude</dd></div><div><dt>Version</dt><dd>2.4.0</dd></div></dl>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Vérifier à nouveau</button><button class="btn" type="button">Copier la commande « claude »</button><button class="btn" type="button">Ouvrir le Terminal</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Version trop ancienne</strong> (blocage)</figcaption>
+      <div class="pstatic"><div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>
+        <div class="setup"><div><h3>Version de Claude Code non prise en charge</h3>
+          <p>Luina Harness a détecté la version 1.0.3. Les agents de Luina Harness demandent la version 2.0.0 ou plus récente. Mettez le CLI à jour en suivant sa documentation, puis vérifiez à nouveau.</p></div>
+        <dl class="kv"><div><dt>Emplacement</dt><dd>~/.local/bin/claude</dd></div><div><dt>Version détectée</dt><dd>1.0.3</dd></div><div><dt>Version minimale</dt><dd>2.0.0</dd></div></dl>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Vérifier à nouveau</button><button class="btn" type="button">Ouvrir la documentation</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Version plus récente que celles testées</strong> (avertissement, le lancement reste possible)</figcaption>
+      <div class="pstatic"><div class="banner banner-info" role="status"><i class="glyph" aria-hidden="true">ⓘ</i>
+        <div class="setup"><div><h3>Version de Claude Code non testée avec Luina Harness</h3>
+          <p>Luina Harness a détecté la version 3.1.0, plus récente que celles qu’il connaît. Les agents peuvent fonctionner, mais l’affichage de la sortie peut être incomplet. Le texte brut reste toujours accessible.</p></div>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn" type="button">Vérifier à nouveau</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>F - Impossible de vérifier</strong> (le CLI ne répond pas dans les 10 s, ou erreur inattendue)</figcaption>
+      <div class="pstatic"><div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>
+        <div class="setup"><div><h3>Impossible de vérifier Claude Code</h3>
+          <p>Le CLI n’a pas répondu dans les 10 secondes. Vérifiez qu’il démarre dans le Terminal, puis réessayez. Les détails sont enregistrés dans les journaux de Luina Harness, sans aucune information de connexion.</p></div>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Vérifier à nouveau</button><button class="btn" type="button">Choisir un autre emplacement…</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>H - Programme non reconnu</strong> (le fichier trouvé ou choisi n’est pas le CLI signé par Anthropic : blocage, aucune exécution)</figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i>
+        <div class="setup"><div><h3>Ce programme n’est pas le CLI Claude Code signé par Anthropic</h3>
+          <p>Par sécurité, Luina Harness ne lance que le programme « claude » d’origine, signé par Anthropic. Le fichier trouvé a été modifié, ou ce n’est pas ce programme, et Luina Harness ne l’exécutera pas. Réinstallez Claude Code en suivant la documentation officielle d’Anthropic, puis vérifiez à nouveau.</p></div>
+        <dl class="kv"><div><dt>Emplacement</dt><dd title="/Users/exemple/bin/claude">~/bin/claude</dd></div><div><dt>Signature</dt><dd>Non conforme</dd></div></dl>
+        <div class="actions" style="display:flex;flex-wrap:wrap;gap:var(--s-2)"><button class="btn btn-primary" type="button">Vérifier à nouveau</button><button class="btn" type="button">Ouvrir la documentation d’installation</button><button class="btn" type="button">Choisir un autre emplacement…</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>G - Prêt</strong> (rien n’est affiché dans la feuille ; ligne de statut dans Réglages &gt; Agents)</figcaption>
+      <div class="pstatic"><div class="result result-ok" role="status"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span><strong>Claude Code est prêt.</strong> Version 2.4.0, détecté dans ~/.local/bin/claude. Vérifié aujourd’hui à 10:41.</span></div>
+        <p class="help" style="margin-top:var(--s-2)">« Prêt » signifie : installé, version prise en charge, et le CLI se déclare connecté. Cela ne garantit ni quota restant ni abonnement valide : une limite atteinte apparaît plus tard comme un échec d’exécution (37).</p></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Règles et limites (à lire par le développeur)</h2>
+    <ul>
+      <li><strong>Aucun identifiant du CLI.</strong> Luina Harness n’ouvre ni ne lit les fichiers de configuration, le Trousseau ou les variables d’environnement du CLI qui contiennent ses identifiants. La détection « connecté » est faite en <em>interrogeant le CLI</em> par une commande non interactive qui ne renvoie qu’un état (<strong>[HYPOTHÈSE]</strong> : une telle commande existe ; à vérifier dans la documentation du CLI). À défaut, « non connecté » est déduit d’un échec de lancement typé, et l’état « connu » reste « à confirmer ». Point ouvert P6.</li>
+      <li>Luina Harness ne transmet au CLI <strong>aucune clé de Luina Harness</strong> (ni celles de Réglages &gt; Comptes IA, ni le jeton GitHub). L’environnement du processus est reconstruit par le cœur, sans variable portant un secret de Luina Harness.</li>
+      <li>« Vérifier à nouveau » est toujours disponible, y compris pendant l’état « Vérification » (annuler puis relancer). Double clic = une vérification. Le résultat est annoncé : « Claude Code est prêt », « Claude Code n’est pas connecté », etc.</li>
+      <li>« Choisir un autre emplacement… » : sélecteur de fichier système. Luina Harness n’exécute le fichier choisi qu’après vérification qu’il répond comme le CLI (nom, version) ; sinon : « Ce fichier ne semble pas être Claude Code. ». L’emplacement choisi est mémorisé et réversible (Réglages &gt; Agents).</li>
+      <li>« Copier la commande » copie uniquement le mot « claude ». « Ouvrir le Terminal » ouvre l’application Terminal sans y saisir quoi que ce soit.</li>
+      <li><strong>Identité du CLI (état H).</strong> Luina Harness n’exécute que le binaire « claude » dont la signature correspond à l’éditeur attendu (Anthropic, identifiant d’équipe épinglé dans l’app). Aucun identifiant technique n’est affiché à l’utilisateur : seulement « Signature : Non conforme ». Pas de bouton « Utiliser quand même » dans ce lot (point ouvert : l’architecture le prévoyait, voir ADDENDUM-agents, section « Écarts avec l’architecture »). Message annoncé comme alerte.</li>
+      <li>Adresse de la documentation d’installation : <strong>à vérifier avant livraison</strong> (non fournie ici, rien n’est inventé).</li>
+      <li>Focus : à l’apparition d’un état bloquant, le focus reste sur le titre de la feuille ; « Vérifier à nouveau » est le premier bouton dans l’ordre de tabulation. Reduce Motion : spinner statique.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

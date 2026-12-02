@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Projets : confirmer le retrait d’un projet</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>29 - Projets : retirer un projet (ConfirmSheet)</h1>
+    <p>Feuille modale (<code>ConfirmSheet</code>, pas <code>.alert</code> : ARCHITECTURE §4). Défaut et focus initial = Annuler ; ↩ et Échap annulent. Retirer ne supprime jamais de fichier.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness avec la confirmation de retrait">
+    <aside class="sidebar" aria-hidden="true">
+      <div class="traffic"><i></i><i></i><i></i></div>
+      <nav class="side-nav"><ul>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" tabindex="-1"><i class="glyph">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page" tabindex="-1"><i class="glyph">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+    </aside>
+    <div class="main" aria-hidden="true">
+      <section class="list-pane">
+        <div class="pane-head"><h2>Projets</h2></div>
+        <ul class="proj-list">
+          <li><button class="proj" type="button" aria-current="true" tabindex="-1"><span class="proj-name truncate">atelier-web</span><span></span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li>
+          <li><button class="proj" type="button" tabindex="-1"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span><span class="proj-meta truncate">mon-compte/api-facturation · 1 conversation</span></button></li>
+        </ul>
+      </section>
+      <section class="conv-pane"><div class="pane-head conv-head"><h1 class="truncate">atelier-web</h1></div></section>
+    </div>
+
+    <div class="scrim">
+      <div class="dialog" style="width:23rem" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-d">
+        <span class="glyph" aria-hidden="true" style="font-size:2rem;color:var(--err)">▤</span>
+        <h2 id="dlg-t">Retirer « atelier-web » de Luina Harness ?</h2>
+        <p id="dlg-d">Le projet disparaît de la liste. Aucun fichier n’est supprimé : le dossier « ~/Developer/atelier-web » reste intact sur votre Mac. Les 3 conversations rattachées sont conservées dans le Chat, sans projet. <strong style="color:var(--fg)">L’historique des 4 exécutions d’agents de ce projet et votre accord d’autonomie complète pour ce projet sont supprimés.</strong> Si un agent tourne sur ce projet, « Retirer le projet » est grisé (« Arrêtez d’abord l’agent en cours »).</p>
+        <div class="actions">
+          <button class="btn btn-danger" type="button" style="font-weight:600"><span>Retirer le projet</span></button>
+          <button class="btn is-focus" type="button">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pgrid three">
+    <figure class="pcell"><figcaption><strong>B - Dossier introuvable</strong> (le texte ne promet pas un dossier qu’on ne voit plus)</figcaption>
+      <div class="pstatic"><div class="dialog" role="alertdialog" aria-labelledby="b-t" aria-describedby="b-d">
+        <h2 id="b-t">Retirer « carnet-recettes » de Luina Harness ?</h2>
+        <p id="b-d">Le projet disparaît de la liste. Luina Harness ne supprime aucun fichier. Les 2 conversations rattachées sont conservées dans le Chat, sans projet.</p>
+        <div class="actions"><button class="btn btn-danger" type="button" style="font-weight:600">Retirer le projet</button><button class="btn is-focus" type="button">Annuler</button></div></div></div></figure>
+    <figure class="pcell"><figcaption><strong>C - Aucune conversation</strong></figcaption>
+      <div class="pstatic"><div class="dialog" role="alertdialog" aria-labelledby="c-t" aria-describedby="c-d">
+        <h2 id="c-t">Retirer « scripts-maison » de Luina Harness ?</h2>
+        <p id="c-d">Le projet disparaît de la liste. Aucun fichier n’est supprimé : le dossier « ~/Developer/scripts-maison » reste intact sur votre Mac.</p>
+        <div class="actions"><button class="btn btn-danger" type="button" style="font-weight:600">Retirer le projet</button><button class="btn is-focus" type="button">Annuler</button></div></div></div></figure>
+    <figure class="pcell"><figcaption><strong>D - Nom très long</strong> (titre limité à 40 caractères + « … », nom complet dans le texte)</figcaption>
+      <div class="pstatic"><div class="dialog" role="alertdialog" aria-labelledby="d-t" aria-describedby="d-d">
+        <h2 id="d-t">Retirer « outil-de-migration-des-donnees-cl… » de Luina Harness ?</h2>
+        <p id="d-d" style="overflow-wrap:anywhere">Le projet « outil-de-migration-des-donnees-clients-version-longue » disparaît de la liste. Aucun fichier n’est supprimé : son dossier reste intact sur votre Mac. La conversation rattachée est conservée dans le Chat, sans projet.</p>
+        <div class="actions"><button class="btn btn-danger" type="button" style="font-weight:600">Retirer le projet</button><button class="btn is-focus" type="button">Annuler</button></div></div></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li><code>alertdialog</code> annoncée « Retirer atelier-web de Luina Harness ? Le projet disparaît de la liste. Aucun fichier n’est supprimé… ». Focus initial sur Annuler ; Tab atteint « Retirer le projet » (rôle destructif), Espace l’active. Retour du focus : projet suivant dans la liste, sinon précédent, sinon bouton « Cloner un dépôt… » de l’état vide.</li>
+      <li>Après retrait : annonce « Projet atelier-web retiré. 3 conversations conservées. » Les conversations perdent leur étiquette de projet (H5), sans suppression. Pas d’annulation (Undo) : le projet se rajoute en 2 clics (« Ajouter un dossier existant… »).</li>
+      <li>Le nombre de conversations et le chemin abrégé viennent du cœur. Le libellé du bouton nomme l’action (« Retirer le projet »), pas « OK » ni « Supprimer ».</li>
+      <li>Option « placer le dossier à la corbeille » : volontairement absente (point ouvert P2 de l’addendum). Si elle était ajoutée, elle serait une action distincte, avec sa propre confirmation, jamais une case cochée dans cette feuille.</li>
+      <li>Retrait pendant un clonage de ce projet : le bouton devient « Annuler le clonage » (écran 26), pas cette feuille.</li>
+      <li>Verre : la feuille est le composant système ; le texte reste en couleur primaire et secondaire de la feuille, rien n’est posé sur du verre sauf du texte.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

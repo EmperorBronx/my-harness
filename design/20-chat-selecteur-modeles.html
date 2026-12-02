@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : sélecteur de modèle avec modèles manuels</title>
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>20 - Chat : sélecteur de modèle (modèles manuels, fournisseurs sans clé)</h1>
+    <p>Menu ouvert depuis l’en-tête de la conversation (⇧⌘M). Ici Anthropic et OpenAI ont une clé ; Google Gemini n’en a pas et n’apparaît donc pas. Remplace le comportement « entrées grisées » de la SPEC par un masquage, avec un accès au bas du menu.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label>
+        </div>
+        <ul class="conv-list" aria-label="Liste des conversations">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Plan de migration SwiftData</span><time datetime="2026-11-30T10:42">10:42</time><span class="conv-snippet">Voici un plan en trois temps pour migrer sans…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Test du modèle affiné</span><time datetime="2026-11-29">Hier</time><span class="conv-snippet">Résume ce texte en trois points.</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Mon modèle affiné</span></button></li>
+        </ul>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv">
+        <div class="pane-head conv-head">
+          <h1 id="h-conv" class="truncate">Plan de migration SwiftData</h1>
+          <button class="btn model-btn is-focus" type="button" aria-haspopup="menu" aria-expanded="true" aria-label="Modèle : Claude Sonnet. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Afficher l’inspecteur" aria-pressed="false"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+
+        <div class="transcript" role="log" aria-label="Messages de la conversation">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 10:40"><p>Propose-moi un plan de migration de mon stockage Core Data vers SwiftData.</p></article>
+            <article class="msg-ai" aria-label="Claude Sonnet, 10:42">
+              <div class="who"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</div>
+              <p>Voici un plan en trois temps pour migrer sans interrompre l’usage : inventaire, double lecture, puis bascule par lots.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu picker" role="menu" aria-label="Modèles">
+          <div class="pick-group" role="group" aria-labelledby="g-anth">
+            <div class="pick-title" id="g-anth">Anthropic</div>
+            <div class="pick-item hl is-focus" role="menuitemradio" aria-checked="true"><span class="chk" aria-hidden="true">✓</span><span class="nm">Claude Sonnet</span></div>
+            <div class="pick-item" role="menuitemradio" aria-checked="false"><span class="chk" aria-hidden="true"></span><span class="nm">Claude Opus</span></div>
+            <div class="pick-item" role="menuitemradio" aria-checked="false" aria-label="Claude préversion, Anthropic, ajouté manuellement"><span class="chk" aria-hidden="true"></span><span class="nm">Claude préversion</span><span class="tag tag-manual" aria-hidden="true">Ajouté manuellement</span><span class="pick-sub" aria-hidden="true">claude-exemple-preview</span></div>
+          </div>
+          <div class="pick-group" role="group" aria-labelledby="g-oai">
+            <div class="pick-title" id="g-oai">OpenAI</div>
+            <div class="pick-item" role="menuitemradio" aria-checked="false"><span class="chk" aria-hidden="true"></span><span class="nm">gpt-exemple-1</span></div>
+            <div class="pick-item" role="menuitemradio" aria-checked="false"><span class="chk" aria-hidden="true"></span><span class="nm">gpt-exemple-mini</span></div>
+            <div class="pick-item" role="menuitemradio" aria-checked="false" aria-label="Mon modèle affiné, OpenAI, ajouté manuellement"><span class="chk" aria-hidden="true"></span><span class="nm">Mon modèle affiné</span><span class="tag tag-manual" aria-hidden="true">Ajouté manuellement</span><span class="pick-sub" aria-hidden="true">ft-exemple-perso</span></div>
+          </div>
+          <hr>
+          <div class="pick-foot" role="menuitem">Gérer les modèles…</div>
+          <div class="pick-foot" role="menuitem">Ajouter une clé d’API…</div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message">
+            <label class="sr-only" for="msg20">Message</label>
+            <textarea id="msg20" rows="1" placeholder="Écrire un message à Claude Sonnet…"></textarea>
+            <button class="btn-send" type="submit" aria-label="Envoyer le message" disabled><span aria-hidden="true">↑</span></button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="menus3">
+    <figure class="fig">
+      <figcaption><strong>B. Modèle de la conversation masqué ou supprimé.</strong> Il reste affiché et coché, en tête, pour ne pas disparaître sous les pieds de l’utilisateur.</figcaption>
+      <div class="menu picker is-static" role="menu" aria-label="Modèles">
+        <div class="pick-group" role="group" aria-labelledby="b-cur">
+          <div class="pick-title" id="b-cur">Modèle de cette conversation</div>
+          <div class="pick-item hl" role="menuitemradio" aria-checked="true" aria-label="Claude Opus (ancienne version), Anthropic, masqué dans les Réglages"><span class="chk" aria-hidden="true">✓</span><span class="nm">Claude Opus (ancienne version)</span><span class="tag" aria-hidden="true">Masqué</span><span class="pick-note" aria-hidden="true">Masqué dans les Réglages. Il reste utilisable ici.</span></div>
+        </div>
+        <hr>
+        <div class="pick-group" role="group" aria-labelledby="b-anth">
+          <div class="pick-title" id="b-anth">Anthropic</div>
+          <div class="pick-item" role="menuitemradio" aria-checked="false"><span class="chk" aria-hidden="true"></span><span class="nm">Claude Sonnet</span></div>
+          <div class="pick-item" role="menuitemradio" aria-checked="false"><span class="chk" aria-hidden="true"></span><span class="nm">Claude Opus</span></div>
+        </div>
+        <hr>
+        <div class="pick-foot" role="menuitem">Gérer les modèles…</div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>C. Aucun fournisseur avec clé.</strong> Menu réduit à une explication et à l’action (même chemin que l’état vide, écran 02).</figcaption>
+      <div class="menu picker is-static" role="menu" aria-label="Modèles">
+        <div class="pick-item is-off" role="menuitem" aria-disabled="true"><span class="chk" aria-hidden="true"></span><span class="nm">Aucun modèle disponible</span><span class="pick-note">Ajoutez une clé d’API pour utiliser un modèle.</span></div>
+        <hr>
+        <div class="pick-foot" role="menuitem">Ajouter une clé d’API…</div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>D. Deux modèles au nom identique.</strong> Quand deux entrées d’un fournisseur ont le même nom d’affichage, l’identifiant est montré sous chacune.</figcaption>
+      <div class="menu picker is-static" role="menu" aria-label="Modèles">
+        <div class="pick-group" role="group" aria-labelledby="d-oai">
+          <div class="pick-title" id="d-oai">OpenAI</div>
+          <div class="pick-item" role="menuitemradio" aria-checked="false" aria-label="Mon modèle, OpenAI, identifiant ft-exemple-a, ajouté manuellement"><span class="chk" aria-hidden="true"></span><span class="nm">Mon modèle</span><span class="tag tag-manual" aria-hidden="true">Ajouté manuellement</span><span class="pick-sub" aria-hidden="true">ft-exemple-a</span></div>
+          <div class="pick-item" role="menuitemradio" aria-checked="false" aria-label="Mon modèle, OpenAI, identifiant ft-exemple-b, ajouté manuellement"><span class="chk" aria-hidden="true"></span><span class="nm">Mon modèle</span><span class="tag tag-manual" aria-hidden="true">Ajouté manuellement</span><span class="pick-sub" aria-hidden="true">ft-exemple-b</span></div>
+        </div>
+        <hr>
+        <div class="pick-foot" role="menuitem">Gérer les modèles…</div>
+      </div>
+    </figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Ouverture : clic, ↩, Espace ou ↓ sur le bouton, ou ⇧⌘M depuis la conversation. Les flèches parcourent les entrées, la frappe saute à l’entrée correspondante, ↩ choisit, Échap ferme et rend le focus au bouton. Désactivé pendant la génération (inchangé).</li>
+      <li>Structure : groupes par fournisseur, dans l’ordre des Réglages ; dans un groupe, d’abord les modèles du fournisseur, puis les modèles ajoutés manuellement. Les modèles masqués ne sont pas listés, sauf celui de la conversation courante (B).</li>
+      <li><strong>Fournisseur sans clé : masqué.</strong> Son groupe n’apparaît pas, même s’il contient des modèles manuels. Si au moins un fournisseur n’a pas de clé, le menu se termine par « Ajouter une clé d’API… » (ouvre Réglages &gt; Comptes IA) ; le pied est calculé depuis la liste des fournisseurs, donc valable pour les fournisseurs futurs. Aucun fournisseur avec clé : C.</li>
+      <li>Marquage « Ajouté manuellement » : étiquette texte à droite de l’entrée, identifiant en dessous. Nom accessible d’une entrée : « {nom}, {fournisseur}, ajouté manuellement » ; entrée cochée = trait « sélectionné » ; groupe nommé par le fournisseur. L’étiquette visuelle est masquée au lecteur d’écran pour éviter la double lecture.</li>
+      <li>Le bouton d’en-tête affiche le nom d’affichage, tronqué en milieu à 14 rem ; son nom accessible reste complet. Un modèle manuel sans nom affiche son identifiant.</li>
+      <li>Changer le modèle ne touche que la conversation courante ; le modèle choisi (avec son identifiant) est enregistré avec la conversation. Supprimer un modèle ne modifie pas les conversations existantes (B, puis écran 21 si le fournisseur ne le reconnaît plus).</li>
+      <li>Verre : le menu est un composant système (verre natif) ; ne pas ajouter d’effet. Reduce Transparency : menu opaque. Texte agrandi : le menu s’élargit jusqu’à 70 % de la fenêtre puis les noms passent à la ligne ; il défile s’il dépasse la hauteur de la fenêtre.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

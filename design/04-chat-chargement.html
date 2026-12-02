@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : états de chargement</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>04 - Chat : chargement</h1>
+    <p>Deux chargements dans une même vue : (a) liste en squelette au lancement, (b) attente du premier jeton après l’envoi.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation (⌘N)"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label>
+        </div>
+        <div class="conv-list" role="status" aria-busy="true" aria-label="Chargement des conversations">
+          <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv">
+        <div class="pane-head conv-head">
+          <h1 id="h-conv" class="truncate">Plan de migration SwiftData</h1>
+          <button class="btn model-btn" type="button" aria-haspopup="menu" aria-label="Modèle : Claude Sonnet. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Afficher l’inspecteur" aria-pressed="false"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+        <div class="transcript" role="log" aria-label="Messages de la conversation">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 11:05"><p>Résume les risques d’une migration par lots.</p></article>
+            <article class="msg-ai" aria-label="Claude Sonnet, en attente de réponse">
+              <div class="who"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</div>
+              <p class="status-line" role="status"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>Claude Sonnet prépare une réponse…</p>
+            </article>
+          </div>
+        </div>
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message">
+            <label class="sr-only" for="msg4">Message</label>
+            <textarea id="msg4" rows="1" placeholder="Écrire un message à Claude Sonnet…" disabled></textarea>
+            <button class="btn-send btn-stop" type="button" aria-label="Arrêter la génération"><span aria-hidden="true">■</span><span>Arrêter</span></button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Règles de chargement</h2>
+    <ul>
+      <li>Squelettes de liste : conteneur <code>role=status aria-busy=true</code> nommé « Chargement des conversations » ; lignes <code>aria-hidden</code>. Remplacés dès que la base locale répond (attendu quasi instantané : si &lt; 200 ms, ne pas afficher de squelette).</li>
+      <li>Attente du premier jeton : texte « Claude Sonnet prépare une réponse… » (annoncé une fois) + points ; Arrêter est actif dès l’envoi. Au-delà de 30 s sans jeton (hypothèse), ajouter « Cela prend plus de temps que prévu » sans retirer Arrêter.</li>
+      <li>Double envoi impossible : champ désactivé et Envoyer remplacé par Arrêter.</li>
+      <li>Reduce Motion : points et squelettes statiques (opacité fixe), aucun défilement automatique animé ; le fil suit le bas sans animation.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

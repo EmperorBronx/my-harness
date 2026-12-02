@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : agent en cours, sortie en direct</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>36 - Agent en cours : sortie lisible en direct</h1>
+    <p>Le bouton « Arrêter l’agent » est dans la barre de titre du détail : il ne défile jamais et reste atteignable au clavier (Tab, puis ⌥⌘. depuis n’importe où). <strong>Il agit tout de suite, sans confirmation</strong> (décision P3) ; l’écran 38 montre l’état qui suit. L’application reste utilisable : le reste de la fenêtre n’est pas bloqué. Seul l’agent travaille en direct ; l’historique vient du cache local.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Projets, agent en cours">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page" aria-label="Projets, 1 agent en cours"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="side-run" aria-hidden="true" title="1 agent en cours"><span class="dot"></span>1</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head"><h2 id="h-list">Projets</h2>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="seg-bar"><div class="seg" role="radiogroup" aria-label="Vue de la section Projets"><button type="button" role="radio" aria-checked="true">Projets</button><button type="button" role="radio" aria-checked="false">Agents</button></div></div>
+        <ul class="proj-list" aria-label="Liste des projets">
+          <li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">atelier-web</span><span class="proj-ind is-busy"><span class="dot" aria-hidden="true"></span>Agent en cours</span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li>
+          <li><button class="proj" type="button"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span><span class="proj-meta truncate">mon-compte/api-facturation · 1 conversation</span></button></li>
+        </ul>
+        <p class="list-foot">2 projets</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead">
+          <h1 id="h-detail">Agent sur atelier-web</h1>
+          <button class="btn btn-stop-agent" type="button" aria-label="Arrêter l’agent sur atelier-web" aria-keyshortcuts="Alt+Meta+Period" title="Arrêter l’agent (⌥⌘.)"><span class="glyph" aria-hidden="true" style="width:auto">■</span>Arrêter l’agent</button>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour cette exécution"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--s-3);padding:0 var(--s-5) var(--s-4)">
+          <button class="btn btn-link" type="button" style="align-self:flex-start;padding-left:0">‹ Projet atelier-web</button>
+
+          <div class="ahead" role="group" aria-label="État de l’exécution">
+            <div class="ahead-top">
+              <span class="rs is-run" role="status"><span class="dot" aria-hidden="true"></span>En cours</span>
+              <span class="auto auto-lg"><i class="glyph" aria-hidden="true" style="font-size:inherit">⚡&#xFE0E;</i>Autonomie complète</span>
+            </div>
+            <div class="meta"><span>Durée <b>2 min 14 s</b></span><span>Démarré à <b>09:12</b></span><span>Durée maximale <b>2 h</b></span><span>Dossier <b title="/Users/exemple/Developer/atelier-web">~/Developer/atelier-web</b></span></div>
+            <p class="activity"><span class="k">Activité en cours :</span> édition de Sources/Markdown/Parser.swift</p>
+            <div class="brief-box is-clamp"><span class="k">Consigne (aperçu, 200 premiers caractères).</span> <span class="txt">Ajoute des tests unitaires pour le parseur Markdown, en particulier pour les listes imbriquées, puis lance la suite de tests et corrige les échecs.</span></div>
+          </div>
+
+          <p class="inert-note" id="inert-n"><i class="glyph" aria-hidden="true" style="width:auto">ⓘ</i><span>Sortie affichée en <strong>texte brut</strong> : aucun lien n’est cliquable, aucune mise en forme ni image n’est interprétée, aucune ressource distante n’est chargée. (mis à jour 2026-12-01)</span></p>
+
+          <div class="aout-wrap" style="flex:1;min-height:0;display:flex;flex-direction:column">
+            <div class="aout" style="flex:1;max-height:none" tabindex="0" role="log" aria-label="Sortie de l’agent, 11 entrées" aria-describedby="inert-n" aria-live="off">
+              <div class="ev ev-text"><span class="who">Agent</span><p>Je commence par examiner la structure du parseur Markdown et les tests existants.</p></div>
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">▭</span><span class="what"><span class="verb">Lecture</span> <span class="path">Sources/Markdown/Parser.swift</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>412 lignes</span></div>
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">⌕</span><span class="what"><span class="verb">Recherche</span> « ListItem » dans <span class="path">Sources</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>14 résultats</span></div>
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">▭</span><span class="what"><span class="verb">Lecture</span> <span class="path">Tests/MarkdownTests/ParserTests.swift</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>138 lignes</span></div>
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">▭</span><span class="what"><span class="verb">Lecture</span> <span class="path">/usr/local/include/cmark.h</span> <span class="tag-out"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i>Hors du dossier du projet</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>96 lignes</span></div>
+              <div class="ev ev-text"><span class="who">Agent</span><p>Les tests actuels ne couvrent pas les listes imbriquées sur plus de deux niveaux. J’ajoute un fichier de tests dédié.</p></div>
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">＋</span><span class="what"><span class="verb">Création</span> <span class="path">Tests/MarkdownTests/NestedListTests.swift</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>86 lignes</span></div>
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">❯</span><span class="what"><span class="verb">Commande</span></span><span class="res is-err"><i class="glyph" aria-hidden="true">⊗</i>Code de sortie 1</span></div>
+              <div class="ev ev-cmd"><span class="ps">$ </span>swift test --filter NestedListTests</div>
+              <div class="ev ev-cmd-out">3 tests exécutés, 2 échecs. Sortie de la commande : 24 lignes (afficher)…</div>
+              <div class="ev ev-text"><span class="who">Agent</span><p>Deux tests échouent : le parseur aplatit le troisième niveau de liste. Je corrige <code>Parser.swift</code>.</p></div>
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">✎</span><span class="what"><span class="verb">Édition</span> <span class="path">Sources/Markdown/Parser.swift</span></span><span class="res"><span class="spinner" aria-hidden="true" style="width:.8rem;height:.8rem"></span>en cours</span></div>
+              <div class="ev ev-now"><span class="dot" aria-hidden="true"></span>L’agent travaille…</div>
+            </div>
+          </div>
+          <div class="out-foot" style="margin-top:0">
+            <span class="grow">Suivi automatique de la fin de la sortie : actif. Pour lire plus haut, faites défiler ; le suivi reprend quand vous revenez en bas.</span>
+            <button class="btn" type="button" disabled aria-disabled="true">Copier la sortie</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Variantes et états voisins</h2>
+    <p>La sortie est du contenu : fond de liste, jamais de verre. Le verre n’est utilisé que par le bouton flottant « Revenir en bas » (couche fonctionnelle) et les feuilles.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B - Défilement collant interrompu</strong> (l’utilisateur a remonté : plus de saut ; bouton flottant, pas d’annonce)</figcaption>
+      <div class="pstatic"><div class="aout-wrap"><div class="aout" style="max-height:15rem" tabindex="0" role="log" aria-label="Sortie de l’agent, 11 entrées">
+        <div class="ev ev-tool"><span class="ti" aria-hidden="true">▭</span><span class="what"><span class="verb">Lecture</span> <span class="path">Sources/Markdown/Parser.swift</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>412 lignes</span></div>
+        <div class="ev ev-tool"><span class="ti" aria-hidden="true">⌕</span><span class="what"><span class="verb">Recherche</span> « ListItem »</span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>14 résultats</span></div>
+        <div class="ev ev-text"><span class="who">Agent</span><p>Les tests actuels ne couvrent pas les listes imbriquées sur plus de deux niveaux…</p></div>
+        <div class="ev ev-tool"><span class="ti" aria-hidden="true">＋</span><span class="what"><span class="verb">Création</span> <span class="path">Tests/MarkdownTests/NestedListTests.swift</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>86 lignes</span></div>
+        <div class="ev ev-tool"><span class="ti" aria-hidden="true">▭</span><span class="what"><span class="verb">Lecture</span> <span class="path">Package.swift</span></span><span class="res is-ok"><i class="glyph" aria-hidden="true">✓</i>31 lignes</span></div>
+      </div>
+      <button class="btn btn-glass jump" type="button">↓ Revenir en bas · 7 nouvelles entrées</button></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Démarrage</strong> (« Préparation », avant la première sortie ; max. quelques secondes)</figcaption>
+      <div class="pstatic"><div class="ahead">
+        <div class="ahead-top"><span class="rs is-run" role="status"><span class="spinner" aria-hidden="true"></span>Démarrage…</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span></div>
+        <p class="activity"><span class="k">Activité en cours :</span> lancement de Claude Code dans ~/Developer/atelier-web</p>
+        <div class="actions"><button class="btn btn-stop-agent" type="button">■ Arrêter l’agent</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Arrêt en cours</strong> (dès le clic sur « Arrêter l’agent », sans confirmation ; le bouton est remplacé par l’état, pas désactivé en silence)</figcaption>
+      <div class="pstatic"><div class="ahead">
+        <div class="ahead-top"><span class="rs is-warn" role="status"><span class="spinner" aria-hidden="true"></span>Arrêt en cours…</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span></div>
+        <p class="activity">Luina Harness demande à l’agent et à ses commandes de s’arrêter. Au bout de 5 secondes sans réponse, Luina Harness force l’arrêt.</p>
+        <div class="actions"><button class="btn btn-stop-agent" type="button">Forcer l’arrêt maintenant</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Quitter Luina Harness (⌘Q) pendant l’exécution</strong> (feuille de confirmation, défaut = continuer)</figcaption>
+      <div class="pstatic"><div class="dialog" role="alertdialog" aria-labelledby="q-t" aria-describedby="q-d">
+        <h2 id="q-t">Quitter Luina Harness et arrêter l’agent ?</h2>
+        <p id="q-d">Un agent est en cours sur « atelier-web ». Quitter Luina Harness arrête l’agent (5 secondes pour s’arrêter, puis arrêt forcé). Les fichiers qu’il a déjà modifiés ne sont pas remis en l’état. (PA-2 TRANCHÉ 2026-12-01 : cette confirmation est conservée ; l’arrêt direct d’un agent n’en demande pas.)</p>
+        <div class="actions"><button class="btn btn-danger" type="button">Quitter et arrêter l’agent</button><button class="btn is-focus" type="button">Continuer l’exécution</button></div></div></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Sortie lisible : ce que Luina Harness affiche et ce qu’il n’affiche pas</h2>
+    <ul>
+      <li>Le cœur transforme le flux du CLI en <strong>entrées typées</strong> : <code>texte</code> (l’agent parle), <code>outil</code> (lecture, recherche, création, édition, commande, web, autre) avec résultat résumé, <code>sortieDeCommande</code> (repliée, 3 lignes visibles puis « afficher »), <code>système</code> (notes de Luina Harness). Un type inconnu s’affiche comme « Étape de l’agent » ; jamais de JSON ni de texte brut du CLI à l’écran (<strong>[HYPOTHÈSE]</strong> : le CLI offre une sortie structurée en flux ; sinon, repli sur le texte brut, point ouvert P6).</li>
+      <li>Chemins affichés <strong>relatifs au dossier du projet</strong>. Un chemin hors du dossier du projet porte l’étiquette « Hors du dossier du projet » (icône + texte + contour). Cette détection est <strong>partielle</strong> : une commande peut agir ailleurs sans que Luina Harness le voie. Ne jamais en déduire que le reste est confiné.</li>
+      <li>Aucune annonce VoiceOver pendant le flux : région <code>log</code> avec <code>aria-live="off"</code>. L’« Activité en cours » et la durée sont lisibles à la demande (rotor, focus), pas annoncées. Annonces ponctuelles : début, fin, échec, arrêt.</li>
+      <li>Durée : compteur visuel mis à jour chaque seconde, <strong>masqué à VoiceOver</strong> ; la valeur lue est « Durée, 2 minutes 14 secondes » au moment du focus.</li>
+      <li>Défilement collant : suivi tant que l’utilisateur est à moins de 24 pt du bas ; sinon bouton « Revenir en bas · N nouvelles entrées » (N non annoncé). ⌘↓ ou Fin = bas. Reduce Motion : saut sans animation.</li>
+      <li>La zone de sortie est focusable (Tab) et défile aux flèches ; texte sélectionnable. Un clic dans la sortie ne fait pas défiler.</li>
+      <li>Ordre de focus : liste, titre « Agent sur atelier-web », <strong>Arrêter l’agent</strong>, ⋯, « ‹ Projet atelier-web », état, sortie, Copier la sortie (désactivé tant qu’il n’y a rien à copier).</li>
+      <li><strong>Arrêt immédiat (P3).</strong> « Arrêter l’agent » (bouton ou ⌥⌘.) envoie tout de suite la demande d’arrêt (SIGTERM au groupe de processus, forcé après 5 s) puis affiche l’état « Arrêt en cours… » (D), annoncé « Arrêt de l’agent en cours ». Pas de feuille « Êtes-vous sûr ? ». Comme le geste est irréversible et peut être déclenché par erreur, ⌥⌘. exige le modificateur ⌥ et le bouton est isolé dans la barre de titre ; deux clics rapides = un seul arrêt (idempotent).</li>
+      <li><strong>Durée maximale 2 h.</strong> Affichée dans l’en-tête (« Durée maximale 2 h ») ; à l’échéance, le cœur arrête l’agent et l’exécution se termine en échec « Durée maximale atteinte » (37). Aucun plafond de coût dans l’interface : <strong>TRANCHÉ</strong> (PA-1, 2026-12-01 ; un plafond éventuel existe côté helper seulement et n’est pas affiché).</li>
+      <li><strong>(mis à jour 2026-12-01) Sortie inerte (F-15).</strong> La sortie est un texte brut : pas de Markdown actif (les <code>**</code>, titres, listes et blocs de code restent des caractères), pas de lien cliquable (une adresse reste du texte ; la copier est possible, l’ouvrir ne l’est pas depuis la sortie), aucune image ni ressource distante (aucune requête réseau à l’affichage), pas d’exécution de commande depuis la sortie. La note « Sortie affichée en texte brut » est lue avant la sortie (description du journal) ; elle n’est pas répétée à chaque entrée. L’avertissement avant « Copier la sortie » est conservé (voir 37). Le <code>SecretScrubber</code> s’applique à l’affichage, à la copie et au stockage.</li>
+      <li><strong>(mis à jour 2026-12-01) Consigne.</strong> Seul un aperçu de 200 caractères est conservé et affiché (PA-4 TRANCHÉ) ; « Relancer… » redemande la consigne, préremplie avec cet aperçu (voir 34 E).</li>
+      <li>Application utilisable : changer de section, de projet, ouvrir le Chat reste possible. Les indicateurs (42) rappellent l’agent. Aucune modale n’est ouverte par l’agent lui-même.</li>
+      <li>Performance : le cœur regroupe les mises à jour (au plus ~10 par seconde) et la vue n’affiche que les 1 000 dernières entrées (voir 41) ; à mesurer.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

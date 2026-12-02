@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : erreur de quota</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>06 - Chat : quota ou limite de débit atteint</h1>
+    <p>Distinct de l’erreur réseau : ton « avertissement », message explicatif, actions Réessayer, Changer de modèle, Voir le compte.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label>
+        </div>
+        <ul class="conv-list" aria-label="Liste des conversations">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Revue de code du parseur Markdown</span><time datetime="2026-11-30T11:10">11:10</time><span class="conv-snippet">Le cas des listes imbriquées sur plus de trois niveaux…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Opus</span></button></li>
+        </ul>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv">
+        <div class="pane-head conv-head">
+          <h1 id="h-conv" class="truncate">Revue de code du parseur Markdown</h1>
+          <button class="btn model-btn" type="button" aria-haspopup="menu" aria-label="Modèle : Claude Opus. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Opus</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Afficher l’inspecteur" aria-pressed="false"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+        <div class="transcript" role="log" aria-label="Messages de la conversation">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 11:10"><p>Peux-tu relire la fonction de parsing des listes imbriquées ?</p></article>
+            <div class="banner banner-warn" role="alert">
+              <i class="glyph" aria-hidden="true">⚠</i>
+              <div>
+                <h3>Limite d’utilisation atteinte</h3>
+                <p>Anthropic a refusé la requête : votre quota ou votre limite de débit est atteint pour ce modèle. Patientez un moment avant de réessayer, ou continuez avec un autre modèle.</p>
+                <p class="help">Prochaine tentative possible vers 11:14 (si l’API fournit le délai).</p>
+                <div class="actions">
+                  <button class="btn btn-primary" type="button">Réessayer</button>
+                  <button class="btn" type="button" aria-haspopup="menu">Changer de modèle <span aria-hidden="true">⌄</span></button>
+                  <button class="btn" type="button">Ouvrir Comptes IA</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message">
+            <label class="sr-only" for="msg6">Message</label>
+            <textarea id="msg6" rows="1" placeholder="Écrire un message à Claude Opus…"></textarea>
+            <button class="btn-send" type="submit" aria-label="Envoyer le message" disabled><span aria-hidden="true">↑</span></button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Bandeau <code>role=alert</code> : « Limite d’utilisation atteinte. Anthropic a refusé la requête… ». Le fournisseur est nommé dynamiquement (Anthropic ou Google).</li>
+      <li>Réessayer : toujours actif. Si le délai est connu, il est affiché en texte (heure absolue, pas de compte à rebours animé) ; pas de blocage du bouton, pour ne pas piéger l’utilisateur.</li>
+      <li>Changer de modèle : menu des modèles disponibles ; choisir un modèle relance la requête sur le nouveau modèle après confirmation implicite (le choix vaut action).</li>
+      <li>Distinguer côté code : 429 de limite de débit (réessayable) et épuisement de crédit/quota (non réessayable avant action sur le compte). Même composant, texte différent ; texte du second : « Crédit ou quota épuisé sur votre compte Anthropic. Rechargez-le sur le site du fournisseur, puis réessayez. »</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

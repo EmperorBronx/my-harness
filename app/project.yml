@@ -1,0 +1,144 @@
+name: Hub
+options:
+  bundleIdPrefix: com.bricecourault.luinaharness
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "26.0"
+  developmentLanguage: fr
+# Signature et equipe : Config/Base.xcconfig (signature ad hoc par defaut ; Config/Local.xcconfig, non versionne, apporte l'identite
+# « Apple Development » et HUB_TEAM_ID). Jamais d'equipe codee en dur ici ni dans les sources.
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CODE_SIGNING_ALLOWED: YES
+packages:
+  HubCore:
+    path: HubCore
+  # Contrat app <-> helper : l'interface lit les types du contrat (RepositoryReference, CloneProgress...). Le mock est sous #if DEBUG.
+  HubShared:
+    path: HubShared
+  # Implementation privilegiee du helper (PathPolicy, GitEngine, askpass, journal, Reaper, serveur XPC). L'APP n'en depend JAMAIS :
+  # seul le service HubHelper.xpc l'embarque (check-release-binary.sh le verifie dans les deux sens).
+  HubHelperKit:
+    path: HubHelperKit
+  # Charte graphique (jetons, polices, composants) : presentation pure, sans dependance. Cible Hub SEULE, jamais le helper
+  # (check-release-binary.sh le verifie).
+  HubDesign:
+    path: HubDesign
+targets:
+  Hub:
+    type: application
+    platform: macOS
+    productName: Luina Harness
+    sources:
+      - path: Hub
+    dependencies:
+      - package: HubCore
+      - package: HubShared
+      - package: HubDesign
+      # Service XPC non sandboxe, embarque dans Luina Harness.app/Contents/XPCServices et signe a la copie (meme identite que l'app).
+      - target: HubHelper
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/XPCServices
+    info:
+      path: Hub/Info.plist
+      properties:
+        # Equipe de signature de CETTE build (xcconfig) : base de l'exigence XPC cote app ; verifiee contre la signature reelle.
+        HubTeamIdentifier: $(HUB_TEAM_ID)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bricecourault.luinaharness
+        PRODUCT_NAME: Luina Harness
+        # Nom de module Swift conserve (nom de code interne) : `@testable import Hub`.
+        PRODUCT_MODULE_NAME: Hub
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_CFBundleDisplayName: Luina Harness
+        CODE_SIGN_ENTITLEMENTS: Hub/Hub.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "0.1.0"
+        SWIFT_EMIT_LOC_STRINGS: YES
+        # Accent prune (Assets.xcassets/AccentColor) : selections systeme (barre laterale, listes), controles AppKit.
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs:
+        Release:
+          # Pas de get-task-allow injecte en Release (incompatible avec la notarisation).
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+  HubHelper:
+    type: xpc-service
+    platform: macOS
+    sources:
+      - path: HubHelper
+        excludes:
+          - Info.plist
+          - HubHelper.entitlements
+    dependencies:
+      - package: HubHelperKit
+      - package: HubShared
+    info:
+      path: HubHelper/Info.plist
+      properties:
+        CFBundleDisplayName: Luina Harness Helper
+        CFBundleDevelopmentRegion: fr
+        LSMinimumSystemVersion: "26.0"
+        # Service prive du bundle, une instance par processus app (spike S1).
+        XPCService:
+          ServiceType: Application
+          # F-35 : `JoinExistingSession` N'EST PLUS DEMANDE. git n'accede pas au trousseau (credential.helper vide, jeton par askpass) ;
+          # la cle ne sera reintroduite que si le spike S4 prouve que `claude` en a besoin (ARCHITECTURE-PROJETS §10.1.1).
+          # check-release-binary.sh echoue si elle reapparait.
+        HubTeamIdentifier: $(HUB_TEAM_ID)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bricecourault.luinaharness.helper
+        PRODUCT_NAME: HubHelper
+        PRODUCT_MODULE_NAME: HubHelperService
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        CODE_SIGN_ENTITLEMENTS: HubHelper/HubHelper.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        # Non sandboxe PAR CONCEPTION (architecture §3) : aucun entitlement, pas d'App Sandbox.
+        ENABLE_APP_SANDBOX: NO
+        # Executable autonome (pas de stub + dylib de debug) : un seul binaire a signer et a controler.
+        ENABLE_DEBUG_DYLIB: NO
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "0.1.0"
+        SWIFT_EMIT_LOC_STRINGS: YES
+      configs:
+        Release:
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+  HubTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: HubTests
+    dependencies:
+      - target: Hub
+      - package: HubCore
+      - package: HubShared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bricecourault.luinaharness.tests
+        GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Luina Harness.app/Contents/MacOS/Luina Harness"
+schemes:
+  Hub:
+    build:
+      targets:
+        Hub: all
+        HubTests: [test]
+    test:
+      targets:
+        - HubTests

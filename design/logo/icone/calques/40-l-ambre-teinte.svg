@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>L biseaute, variante teintee</title>
+<defs>
+
+</defs>
+<path fill="#cfcfcf" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="#ffffff" d="M394.6 332.6L486.8 332.6L473.8 345.6L407.6 345.6Z"/>
+<path fill="#ededed" d="M394.6 332.6L407.6 345.6L407.6 677.4L394.6 690.4Z"/>
+<path fill="#bdbdbd" d="M486.8 332.6L486.8 617.2L473.8 630.2L473.8 345.6Z"/>
+<path fill="#f2f2f2" d="M486.8 617.2L646 617.2L633 630.2L473.8 630.2Z"/>
+<path fill="#b0b0b0" d="M646 617.2L646 690.4L633 677.4L633 630.2Z"/>
+<path fill="#a8a8a8" d="M394.6 690.4L407.6 677.4L633 677.4L646 690.4Z"/>
+<path fill="#ffffff" d="M407.6 345.6L473.8 345.6L473.8 630.2L633 630.2L633 677.4L407.6 677.4Z"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="420" height="96" fill="none">
+  <defs>
+    <linearGradient id="w-bg" x1="8" y1="4" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3a2440"/>
+      <stop offset="100%" stop-color="#19121c"/>
+    </linearGradient>
+    <linearGradient id="w-arc-a" x1="20" y1="16" x2="70" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6eff5" stop-opacity="0.94"/>
+      <stop offset="45%" stop-color="#e8b0d2" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#9e5a87" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="w-arc-b" x1="76" y1="80" x2="26" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8b0d2" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#7d3f69" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="w-amber" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#fff4db"/>
+      <stop offset="40%" stop-color="#f4c97e"/>
+      <stop offset="100%" stop-color="#e8a02c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Icône -->
+  <rect x="8" y="8" width="80" height="80" rx="19" fill="url(#w-bg)"/>
+  <rect x="8.75" y="8.75" width="78.5" height="78.5" rx="18.25" stroke="#f6eff5" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path
+    d="M 51.7 23 C 36.7 21 23.3 32.7 23.3 48 C 23.3 61.7 34.3 72.7 48 72.7 C 53 72.7 57.7 71.2 61.7 68.5 C 57.7 69.5 53.7 69.5 49.7 68.5 C 39 66 31.7 56.7 32.3 45.7 C 33 35 41 26.7 51.7 23 Z"
+    fill="url(#w-arc-a)"
+  />
+  <path
+    d="M 44.3 73 C 59.3 75 72.7 63.3 72.7 48 C 72.7 34.3 61.7 23.3 48 23.3 C 43 23.3 38.3 24.8 34.3 27.5 C 38.3 26.5 42.3 26.5 46.3 27.5 C 57 30 64.3 39.3 63.7 50.3 C 63 61 55 69.3 44.3 73 Z"
+    fill="url(#w-arc-b)"
+  />
+  <circle cx="48" cy="48" r="7.8" fill="url(#w-amber)"/>
+
+  <!-- Typographie -->
+  <text x="108" y="49" fill="#2a1c2d" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif" font-size="30" font-weight="600" letter-spacing="-0.6">Luina</text>
+  <text x="192" y="49" fill="#7d3f69" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif" font-size="30" font-weight="400" letter-spacing="-0.4">Harness</text>
+  <text x="109" y="70" fill="#6b566e" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif" font-size="12.5" font-weight="500" letter-spacing="0.4">ESPACE IA &amp; AGENTS • MACOS</text>
+</svg>

@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Luina Harness — Design System Tokens (macOS 26 / Liquid Glass)
+   Palette : Prune & Ambre (Orbite Solaire)
+   Polices libres de droit (SIL OFL 1.1) :
+     - Display / Titres : Plus Jakarta Sans
+     - Interface / Prose : Inter
+     - Code / Agents CLI : JetBrains Mono
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ---------- 1. Échelles chromatiques primitives ---------- */
+  /* Prune (Identité principale — progression harmonisée de 50 à 950) */
+  --plum-50:  #fbf9fa;
+  --plum-100: #f4eff2;
+  --plum-150: #ece3e9;
+  --plum-200: #f0d8e7; /* Teinte claire harmonisée avant 300 */
+  --plum-300: #e8b0d2; /* Rehausse sombre */
+  --plum-400: #c484ad;
+  --plum-500: #9e5a87; /* Accent sombre */
+  --plum-600: #7d3f69; /* Accent clair (identité) */
+  --plum-700: #6a3258; /* Hover clair */
+  --plum-800: #3a2440; /* Bulle clair / halo */
+  --plum-900: #2a1c2d; /* Encre primaire clair / surface sombre */
+  --plum-925: #211826; /* Liste sombre */
+  --plum-950: #19121c; /* Fenêtre sombre */
+
+  /* Ambre (Accent secondaire solaire — jamais fond de bouton primaire) */
+  --amber-50:  #fff9eb;
+  --amber-100: #fef0ce;
+  --amber-200: #f9dc98;
+  --amber-300: #f4c97e; /* Encre ambre sombre / spéculaire logo */
+  --amber-400: #e8a02c; /* Ambre lumineux sombre / cœur du L */
+  --amber-500: #d98e1f;
+  --amber-600: #b36a00; /* Ambre UI clair (≥ 3:1) */
+  --amber-700: #8a4f00;
+  --amber-800: #7a4a00; /* Encre ambre clair (≥ 6:1) */
+
+  /* ---------- 2. Jetons sémantiques — THÈME CLAIR ---------- */
+  --bg-desktop: radial-gradient(125% 95% at 15% 10%, #efe6ed 0%, #f8f3ee 52%, #e8e1ec 100%);
+  --bg-window: #fbf9fa;
+  --bg-content: #fbf9fa;
+  --bg-list: #f4eff2;
+  --bg-sidebar: rgba(240, 231, 237, 0.84);
+  --bg-elevated: #ffffff;
+  --bg-field: rgba(255, 255, 255, 0.96);
+  --bg-field-muted: rgba(42, 28, 45, 0.055);
+  --bg-hover: rgba(42, 28, 45, 0.06);
+  --bg-active: rgba(42, 28, 45, 0.11);
+  --bg-sel: rgba(125, 63, 105, 0.13);
+  --bg-sel-strong: rgba(125, 63, 105, 0.20);
+  --scrim: rgba(26, 15, 30, 0.30);
+
+  /* Matière Liquid Glass (couche fonctionnelle uniquement) */
+  --glass-bg: rgba(251, 249, 250, 0.80);
+  --glass-bg-strong: rgba(253, 251, 252, 0.94);
+  --glass-border: rgba(255, 255, 255, 0.86);
+  --glass-stroke: rgba(42, 28, 45, 0.12);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(42, 28, 45, 0.06);
+
+  /* Encre & hiérarchie */
+  --fg: #2a1c2d;
+  --fg-2: #5a465d;
+  --fg-3: #6b566e;
+  --fg-on-accent: #ffffff;
+  --fg-on-err: #ffffff;
+  --prov-on: #ffffff;
+
+  /* Séparateurs & contours */
+  --sep: rgba(42, 28, 45, 0.10);
+  --sep-strong: rgba(42, 28, 45, 0.18);
+  --border-field: rgba(42, 28, 45, 0.55);
+
+  /* Identité Prune & Accent Ambre */
+  --accent: #7d3f69;
+  --accent-hover: #6a3258;
+  --accent-text: #6f3260;
+  --focus-ring: #7d3f69;
+  --amber: #b36a00;
+  --amber-soft: rgba(217, 142, 31, 0.18);
+  --amber-ink: #7a4a00;
+  --bubble-user-bg: linear-gradient(180deg, #3a2440 0%, #2a1c2d 100%);
+
+  /* Fournisseurs IA */
+  --prov-anthropic: #b4532f;
+  --prov-gemini: #3d6a96;
+  --prov-openai: #3d7355;
+
+  /* Coloration syntaxique (WCAG AA sur --bg-list) */
+  --tok-kw: #6f3260;
+  --tok-ty: #8a4f00;
+  --tok-str: #1f6648;
+  --tok-cmt: #6b566e;
+
+  /* Statuts (toujours doublés d'une icône PA-20 + libellé) */
+  --ok: #1f6648;
+  --ok-bg: rgba(31, 102, 72, 0.12);
+  --warn: #7a4a00;
+  --warn-bg: rgba(217, 142, 31, 0.18);
+  --err: #a63232;
+  --err-bg: rgba(166, 50, 50, 0.11);
+  --info: #5a465d;
+  --info-bg: rgba(125, 63, 105, 0.10);
+
+  /* Ombres multi-couches (profondeur physique macOS) */
+  --shadow-window:
+    0 32px 80px -12px rgba(42, 28, 45, 0.24),
+    0 12px 28px -8px rgba(42, 28, 45, 0.12),
+    0 0 0 1px rgba(42, 28, 45, 0.12);
+  --shadow-glass:
+    0 14px 34px -8px rgba(42, 28, 45, 0.15),
+    0 2px 6px rgba(42, 28, 45, 0.06),
+    0 0 0 1px var(--glass-stroke);
+  --shadow-popover:
+    0 22px 48px -10px rgba(42, 28, 45, 0.22),
+    0 4px 12px rgba(42, 28, 45, 0.08),
+    0 0 0 1px rgba(42, 28, 45, 0.12);
+  --shadow-card:
+    0 1px 2px rgba(42, 28, 45, 0.05),
+    0 0 0 1px var(--sep);
+
+  /* ---------- 3. Typographie libre de droit (SIL OFL 1.1) ---------- */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Échelle typographique macOS (base 13px = 1rem) */
+  --t-caption: 11px;
+  --t-callout: 12px;
+  --t-body: 13px;
+  --t-prose: 14px;
+  --t-title3: 15px;
+  --t-title2: 18px;
+  --t-title1: 22px;
+  --t-large: 28px;
+
+  /* ---------- 4. Grille spatiale (4 pt) & Rayons concentriques ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+
+  --r-sm: 6px;       /* Contrôles, champs, badges */
+  --r-md: 10px;      /* Cartes, lignes de liste */
+  --r-lg: 14px;      /* Popovers, feuilles, blocs de code */
+  --r-bubble: 16px;  /* Bulles de message */
+  --r-window: 18px;  /* Fenêtre macOS */
+  --r-alert: 20px;   /* Alerte modale macOS */
+  --r-capsule: 22px; /* Zone de saisie flottante */
+  --r-pill: 999px;   /* Pastilles, interrupteurs */
+
+  /* ---------- 5. Mouvement (Ressorts Apple / Emil Kowalski) ---------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 110ms;
+  --dur-ui: 180ms;
+  --dur-panel: 240ms;
+}
+
+/* ---------- THÈME SOMBRE (Prune Obsidienne & Ambre Solaire) ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-desktop: radial-gradient(125% 95% at 15% 10%, #2d1c34 0%, #140e17 55%, #201526 100%);
+  --bg-window: #19121c;
+  --bg-content: #19121c;
+  --bg-list: #211826;
+  --bg-sidebar: rgba(46, 31, 50, 0.80);
+  --bg-elevated: #2a1f30;
+  --bg-field: rgba(42, 31, 48, 0.92);
+  --bg-field-muted: rgba(246, 239, 245, 0.06);
+  --bg-hover: rgba(246, 239, 245, 0.07);
+  --bg-active: rgba(246, 239, 245, 0.12);
+  --bg-sel: rgba(158, 90, 135, 0.26);
+  --bg-sel-strong: rgba(158, 90, 135, 0.34);
+  --scrim: rgba(10, 6, 12, 0.56);
+
+  --glass-bg: rgba(40, 27, 46, 0.78);
+  --glass-bg-strong: rgba(44, 30, 50, 0.94);
+  --glass-border: rgba(246, 239, 245, 0.14);
+  --glass-stroke: rgba(246, 239, 245, 0.13);
+  --glass-specular: inset 0 1px 0 rgba(246, 239, 245, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.38);
+
+  --fg: #f6eff5;
+  --fg-2: #cdbccd;
+  --fg-3: #b7a3ba;
+  --fg-on-accent: #ffffff;
+  --fg-on-err: #1d1220;
+  --prov-on: #1d1220;
+
+  --sep: rgba(246, 239, 245, 0.10);
+  --sep-strong: rgba(246, 239, 245, 0.18);
+  --border-field: rgba(246, 239, 245, 0.43);
+
+  --accent: #9e5a87;
+  --accent-hover: #8f4e7b;
+  --accent-text: #e8b0d2;
+  --focus-ring: #e8b0d2;
+  --amber: #e8a02c;
+  --amber-soft: rgba(232, 160, 44, 0.18);
+  --amber-ink: #f4c97e;
+  --bubble-user-bg: linear-gradient(180deg, #7f4570 0%, #6a3560 100%);
+
+  --prov-anthropic: #f0a37e;
+  --prov-gemini: #8ec0ee;
+  --prov-openai: #86d0a4;
+
+  --tok-kw: #e8b0d2;
+  --tok-ty: #f4c97e;
+  --tok-str: #6fd1a0;
+  --tok-cmt: #b7a3ba;
+
+  --ok: #6fd1a0;
+  --ok-bg: rgba(111, 209, 160, 0.15);
+  --warn: #f4c97e;
+  --warn-bg: rgba(232, 160, 44, 0.18);
+  --err: #f28a8a;
+  --err-bg: rgba(242, 138, 138, 0.15);
+  --info: #cdbccd;
+  --info-bg: rgba(158, 90, 135, 0.18);
+
+  --shadow-window:
+    0 36px 84px -12px rgba(0, 0, 0, 0.65),
+    0 12px 28px -8px rgba(0, 0, 0, 0.40),
+    0 0 0 1px rgba(246, 239, 245, 0.10);
+  --shadow-glass:
+    0 18px 40px -8px rgba(0, 0, 0, 0.52),
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    0 0 0 1px var(--glass-stroke);
+  --shadow-popover:
+    0 24px 56px -10px rgba(0, 0, 0, 0.62),
+    0 6px 16px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(246, 239, 245, 0.12);
+  --shadow-card:
+    0 1px 3px rgba(0, 0, 0, 0.25),
+    0 0 0 1px var(--sep);
+}

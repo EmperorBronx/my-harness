@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<title>L ambre biseaute</title>
+<defs>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="0" y1="332.6" x2="0" y2="690.4"><stop offset="0.0375" stop-color="#fff5df"/><stop offset="0.1884" stop-color="#fbe6b8"/><stop offset="0.3561" stop-color="#f8d288"/><stop offset="0.5238" stop-color="#f0b95f"/><stop offset="0.6914" stop-color="#eca943"/><stop offset="0.8591" stop-color="#ec9b2c"/><stop offset="1" stop-color="#f1a534"/></linearGradient>
+<linearGradient id="gauche" gradientUnits="userSpaceOnUse" x1="0" y1="332.6" x2="0" y2="690.4"><stop offset="0.0375" stop-color="#fde7a9"/><stop offset="0.1884" stop-color="#fddb88"/><stop offset="0.3561" stop-color="#fdd27d"/><stop offset="0.5238" stop-color="#f6ba6a"/><stop offset="0.6914" stop-color="#da8623"/><stop offset="0.8591" stop-color="#ba5e0a"/><stop offset="1" stop-color="#a94e04"/></linearGradient>
+<linearGradient id="droite" gradientUnits="userSpaceOnUse" x1="0" y1="332.6" x2="0" y2="630.2"><stop offset="0" stop-color="#9a4707"/><stop offset="0.25" stop-color="#b25e0e"/><stop offset="0.45" stop-color="#cb781d"/><stop offset="0.65" stop-color="#e2912d"/><stop offset="0.85" stop-color="#e99a34"/><stop offset="1" stop-color="#d58624"/></linearGradient>
+<linearGradient id="dessusPied" gradientUnits="userSpaceOnUse" x1="486.8" y1="0" x2="646" y2="0"><stop offset="0" stop-color="#f9bc51"/><stop offset="0.45" stop-color="#f3b34c"/><stop offset="1" stop-color="#fac86c"/></linearGradient>
+<linearGradient id="dessous" gradientUnits="userSpaceOnUse" x1="394.6" y1="0" x2="646" y2="0"><stop offset="0" stop-color="#8e3c04"/><stop offset="0.5" stop-color="#883a03"/><stop offset="1" stop-color="#954003"/></linearGradient>
+</defs>
+<path fill="#b8661a" d="M394.6 332.6L486.8 332.6L486.8 617.2L646 617.2L646 690.4L394.6 690.4Z"/>
+<path fill="#fdf1d6" d="M394.6 332.6L486.8 332.6L473.8 345.6L407.6 345.6Z"/>
+<path fill="url(#gauche)" d="M394.6 332.6L407.6 345.6L407.6 677.4L394.6 690.4Z"/>
+<path fill="url(#droite)" d="M486.8 332.6L486.8 617.2L473.8 630.2L473.8 345.6Z"/>
+<path fill="url(#dessusPied)" d="M486.8 617.2L646 617.2L633 630.2L473.8 630.2Z"/>
+<path fill="#9f4c04" d="M646 617.2L646 690.4L633 677.4L633 630.2Z"/>
+<path fill="url(#dessous)" d="M394.6 690.4L407.6 677.4L633 677.4L646 690.4Z"/>
+<path fill="url(#face)" d="M407.6 345.6L473.8 345.6L473.8 630.2L633 630.2L633 677.4L407.6 677.4Z"/>
+</svg>

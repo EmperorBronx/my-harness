@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : arrêt immédiat et état « Agent arrêté »</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>38 - Arrêt immédiat : état « Agent arrêté » (post-arrêt)</h1>
+    <p>Décision P3 : « Arrêter l’agent » <strong>agit tout de suite, sans confirmation préalable</strong>. Cet écran ne montre donc plus une feuille de confirmation mais ce qui suit le clic : l’état « Arrêt en cours… » (variante B), puis le bandeau d’information « Agent arrêté. Les fichiers déjà modifiés n’ont pas été annulés » avec ses actions (A). Le fichier a été renommé en <code>38-agents-arret-immediat.html</code> (ancien nom : <code>38-agents-arret-confirmation.html</code>).</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Projets, agent arrêté">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane"><div class="pane-head"><h2>Projets</h2><button class="btn btn-icon" type="button" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="seg-bar"><div class="seg" role="radiogroup" aria-label="Vue de la section Projets"><button type="button" role="radio" aria-checked="true">Projets</button><button type="button" role="radio" aria-checked="false">Agents</button></div></div>
+        <ul class="proj-list"><li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">atelier-web</span><span></span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate">mon-compte/atelier-web · 3 conversations</span></button></li></ul></section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead">
+          <h1 id="h-detail">Agent sur atelier-web</h1>
+          <button class="btn btn-primary" type="button">Relancer…</button>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Actions pour cette exécution"><span class="glyph" aria-hidden="true">⋯</span></button>
+        </div>
+        <div class="pbody"><div class="pcol">
+          <button class="btn btn-link" type="button" style="justify-self:start;padding-left:0">‹ Projet atelier-web</button>
+
+          <div class="banner banner-warn" role="status" aria-labelledby="stp-t">
+            <i class="glyph" aria-hidden="true">■</i>
+            <div>
+              <h3 id="stp-t">Agent arrêté. Les fichiers déjà modifiés n’ont pas été annulés.</h3>
+              <p>Vous avez arrêté l’agent à 09:15, après 2 min 40 s. L’agent et les commandes lancées dans son groupe de processus ont été terminés. <strong>Un processus lancé par l’agent pourrait encore tourner</strong> (un programme détaché, par exemple). Luina Harness n’annule rien : vérifiez le dossier, par exemple avec Git, avant de continuer.</p>
+              <div class="actions"><button class="btn btn-primary" type="button">Relancer…</button><button class="btn" type="button">Voir les modifications dans le Finder</button><button class="btn" type="button">Rechercher les processus restants</button><button class="btn" type="button">Fermer ce message</button></div>
+            </div>
+          </div>
+
+          <div class="ahead" role="group" aria-label="État de l’exécution">
+            <div class="ahead-top"><span class="rs is-stop"><i class="glyph" aria-hidden="true">■</i>Arrêté</span>
+              <span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Lancé en autonomie complète</span></div>
+            <div class="meta"><span>Durée <b>2 min 40 s</b></span><span>Début <b>aujourd’hui 09:12</b></span><span>Arrêt <b>09:15</b></span></div>
+            <div class="brief-box is-clamp"><span class="k">Consigne (aperçu, 200 premiers caractères).</span> <span class="txt">Ajoute des tests unitaires pour le parseur Markdown, en particulier pour les listes imbriquées, puis lance la suite de tests et corrige les échecs.</span></div>
+          </div>
+          <section class="pcard" aria-labelledby="h-out">
+            <header><h2 id="h-out">Sortie</h2><span class="count">31 entrées</span></header>
+            <div class="pad"><div class="aout" style="max-height:9rem" tabindex="0" role="log" aria-label="Sortie de l’agent, 31 entrées">
+              <div class="ev ev-tool"><span class="ti" aria-hidden="true">✎</span><span class="what"><span class="verb">Édition</span> <span class="path">Sources/Markdown/Parser.swift</span></span><span class="res"><i class="glyph" aria-hidden="true">■</i>interrompue par l’arrêt</span></div>
+              <div class="ev ev-sys"><i class="glyph" aria-hidden="true">■</i><span>Arrêté à la demande de l’utilisateur à 09:15.</span></div>
+            </div></div>
+          </section>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Avant le bandeau : l’arrêt lui-même</h2>
+    <p>Le clic sur « Arrêter l’agent » (36) ou ⌥⌘. envoie tout de suite la demande d’arrêt. Aucune feuille ne s’ouvre. L’écran passe par B ; C et D sont les cas où l’arrêt ne se passe pas comme prévu.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>B - Arrêt en cours</strong> (dès le clic ; 5 s maximum avant l’arrêt forcé)</figcaption>
+      <div class="pstatic"><div class="ahead" role="status">
+        <div class="ahead-top"><span class="rs is-warn"><span class="spinner" aria-hidden="true"></span>Arrêt en cours…</span><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span></div>
+        <p class="activity">Luina Harness demande à l’agent et à ses commandes de s’arrêter. Au bout de 5 secondes sans réponse, Luina Harness force l’arrêt. L’agent peut encore modifier des fichiers pendant ce délai.</p>
+        <div class="actions"><button class="btn btn-stop-agent" type="button"><span class="glyph" aria-hidden="true" style="width:auto">■</span>Forcer l’arrêt maintenant</button></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Arrêt non confirmé</strong> (après 5 s + arrêt forcé sans réponse)</figcaption>
+      <div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Luina Harness n’a pas pu arrêter l’agent</h3>
+        <p>Le processus de l’agent ne répond pas à la demande d’arrêt. Il agit peut-être encore sur vos fichiers. Réessayez, ou cherchez le processus « claude » dans le Moniteur d’activité.</p>
+        <div class="actions"><button class="btn btn-stop-agent" type="button"><span class="glyph" aria-hidden="true" style="width:auto">■</span>Réessayer d’arrêter l’agent</button><button class="btn" type="button">Ouvrir le Moniteur d’activité</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - L’agent avait déjà fini</strong> (le clic arrive après la fin : rien n’est arrêté, l’état réel est affiché)</figcaption>
+      <div class="pstatic"><div class="banner banner-info" role="status"><i class="glyph" aria-hidden="true">ⓘ</i><div><h3>L’agent vient de se terminer</h3>
+        <p>L’exécution sur « atelier-web » s’est terminée avant votre arrêt. Il n’y avait plus rien à arrêter.</p>
+        <div class="actions"><button class="btn btn-primary" type="button">Voir le résultat</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>E - Arrêt depuis un autre projet</strong> (le nom du projet est dans le libellé et dans le bandeau)</figcaption>
+      <div class="pstatic"><div class="banner banner-warn" role="status"><i class="glyph" aria-hidden="true">■</i><div><h3>Agent sur « api-facturation » arrêté. Les fichiers déjà modifiés n’ont pas été annulés.</h3>
+        <div class="actions"><button class="btn" type="button">Voir les modifications dans le Finder</button><button class="btn" type="button">Voir l’exécution</button></div></div></div></div></figure>
+  </div>
+
+  <div class="pvariant"><h2>Ce que signifie « Arrêter »</h2>
+    <p>À reprendre dans l’aide de Luina Harness (page « Arrêter un agent »). Comme l’arrêt est immédiat, le texte est lisible <em>avant</em> de lancer (feuille 34, consentement) et <em>après</em> l’arrêt (ce bandeau).</p></div>
+  <div class="pgrid">
+    <div class="pstatic"><h3 style="font-size:var(--t-body);margin-bottom:var(--s-2)">Ce que Luina Harness fait</h3>
+      <ol style="padding-left:var(--s-5);display:grid;gap:var(--s-1)">
+        <li>Dès le clic, Luina Harness demande l’arrêt du processus du CLI <strong>et de tout son groupe de processus</strong> (les commandes lancées par l’agent).</li>
+        <li>Il attend jusqu’à <strong>5 secondes</strong>.</li>
+        <li>Sans réponse, il <strong>force</strong> l’arrêt, puis vérifie qu’il ne reste plus de processus du groupe.</li>
+        <li>L’état devient « Arrêté » ; la sortie obtenue jusque-là est conservée.</li></ol></div>
+    <div class="pstatic"><h3 style="font-size:var(--t-body);margin-bottom:var(--s-2)">Ce que Luina Harness ne fait pas</h3>
+      <ul style="list-style:disc;padding-left:var(--s-5);display:grid;gap:var(--s-1)">
+        <li><strong>Il n’annule aucune modification de fichier</strong>, ni création, ni suppression.</li>
+        <li>Il n’annule pas les commandes déjà terminées (installations, commits Git, fichiers générés).</li>
+        <li>Il ne rappelle pas ce qui a déjà été envoyé à Anthropic par le CLI.</li>
+        <li>Il ne peut pas garantir l’arrêt d’un programme volontairement détaché du groupe de processus.</li>
+        <li>Il ne demande pas de confirmation : un arrêt est toujours possible, tout de suite.</li></ul></div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Le bandeau (A) est un <code>role="status"</code> annoncé une fois à l’apparition : « Agent arrêté sur atelier-web. Les fichiers déjà modifiés n’ont pas été annulés. » Il ne prend pas le focus. Il reste affiché jusqu’à « Fermer ce message » ou jusqu’à la fermeture du détail ; l’état « Arrêté » du détail porte la même information durablement. Le bandeau n’est pas une alerte : l’utilisateur a lui-même demandé l’arrêt.</li>
+      <li>Annonces : « Arrêt de l’agent en cours » (au clic), puis « Agent arrêté sur atelier-web » ; en cas d’échec : « Luina Harness n’a pas pu arrêter l’agent » (alerte). Pas d’annonce intermédiaire.</li>
+      <li>Le focus reste sur « Arrêter l’agent » pendant l’arrêt (bouton remplacé par l’état « Arrêt en cours… », annoncé) puis passe au titre de l’exécution quand l’état « Arrêté » apparaît. « Relancer… » est le premier bouton du bandeau dans l’ordre de tabulation.</li>
+      <li>Source de vérité : le cœur. L’interface affiche le résultat de <code>AgentRunService.stop(id)</code> ; elle ne décide pas si l’agent est arrêté. Double action : « Arrêter l’agent » activé deux fois = un seul arrêt (idempotent).</li>
+      <li><strong>Garde-fous à la place de la confirmation</strong> : le bouton est nommé (« Arrêter l’agent », jamais « OK » ni icône seule), isolé dans la barre de titre ; ⌥⌘. (pas ⌘., voir ADDENDUM-agents §7) ; arrêter ne détruit rien de plus. « Relancer… » rouvre la feuille de lancement préremplie (34) et n’exécute jamais.</li>
+      <li><strong>PA-2 TRANCHÉ (2026-12-01).</strong> ⌘Q avec un agent actif garde une confirmation (36 E), parce que quitter l’app arrête l’agent ; l’arrêt direct d’un agent n’en demande pas. Délai d’arrêt : 5 s puis arrêt forcé, partout (la valeur de 10 s de l’architecture est abandonnée, PA-6 tranché).</li>
+      <li><strong>(mis à jour 2026-12-01)</strong> Les spikes montrent que les enfants d’un agent survivent à la mort de l’app et que le groupe de processus ne couvre pas un descendant détaché : le bandeau ne dit plus « tout est terminé » mais « un processus lancé par l’agent pourrait encore tourner ». « Rechercher les processus restants » [HYPOTHÈSE] : voir la justification dans 37 et dans l’addendum ; absent si le développeur ne la livre pas.</li>
+      <li>« Voir les modifications dans le Finder » révèle le dossier du projet (aucun diff dans Luina Harness). Grisé avec motif si le dossier est introuvable.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

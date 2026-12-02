@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Projets : erreurs de clonage</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>27 - Projets : erreurs de clonage (un gabarit, sept cas)</h1>
+    <p>Un seul composant paramétré, <code>CloneFailureCard</code> (titre, message, action principale, actions secondaires, « Fermer »), qui prend la place de la carte de progression dans le détail. Le cas 1 est montré en contexte ; les autres cas sont dans la grille.</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, échec du clonage">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head"><h2 id="h-list">Projets</h2><button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Ajouter un projet"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les projets</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="proj-list" aria-label="Liste des projets">
+          <li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">atelier-web</span><span class="proj-ind is-err"><i class="glyph" aria-hidden="true">⊗</i>Échec</span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta">Clonage non terminé</span></button></li>
+          <li><button class="proj" type="button"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span><span class="proj-meta truncate">mon-compte/api-facturation · 1 conversation</span></button></li>
+        </ul>
+        <p class="list-foot">1 projet, 1 clonage échoué</p>
+      </section>
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead"><h1 id="h-detail" class="truncate">atelier-web</h1></div>
+        <div class="pbody"><div class="pcol">
+          <div class="banner banner-err" role="alert">
+            <i class="glyph" aria-hidden="true">⊗</i>
+            <div>
+              <h3>Dépôt introuvable ou inaccessible</h3>
+              <p>GitHub ne trouve pas « mon-compte/atelier-web », ou ce dépôt est privé et vous n’y avez pas accès. Aucun compte GitHub n’est configuré. Vérifiez l’adresse ; pour un dépôt privé, ajoutez un compte GitHub qui y a accès.</p>
+              <div class="actions"><button class="btn btn-primary" type="button">Modifier l’adresse…</button><button class="btn" type="button">Ouvrir Réglages &gt; GitHub</button><button class="btn" type="button">Fermer</button></div>
+            </div>
+          </div>
+          <p class="help">« Fermer » retire l’essai de la liste. Rien n’a été écrit sur le disque : le dossier de destination n’a pas été créé.</p>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Les autres cas (même gabarit)</h2>
+    <p>Rouge = erreur (icône ⊗ + titre + texte ; PA-20 : l’erreur n’utilise plus le triangle ⚠, réservé à l’avertissement, comme 6 bis). Gris = information (annulation). Aucun texte de la commande git n’est affiché ; le détail technique va dans les journaux, sans jeton.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>2 - Jeton refusé</strong></figcaption><div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>GitHub a refusé votre jeton d’accès</h3><p>Il a peut-être expiré, été révoqué, ou ne donne pas accès à ce dépôt. Modifiez-le dans Réglages &gt; GitHub, puis réessayez.</p><div class="actions"><button class="btn btn-primary" type="button">Ouvrir Réglages &gt; GitHub</button><button class="btn" type="button">Réessayer</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>1 bis - Dépôt introuvable, avec compte configuré</strong> (phrase d’accès différente)</figcaption><div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Dépôt introuvable ou inaccessible</h3><p>GitHub ne trouve pas « mon-compte/atelier-web », ou votre compte GitHub n’y a pas accès. Vérifiez l’adresse et les droits du jeton sur ce dépôt.</p><div class="actions"><button class="btn btn-primary" type="button">Modifier l’adresse…</button><button class="btn" type="button">Ouvrir Réglages &gt; GitHub</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>3 - Pas de réseau</strong></figcaption><div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Impossible de joindre GitHub</h3><p>Vérifiez votre connexion Internet, puis réessayez. Le dossier incomplet a été supprimé.</p><div class="actions"><button class="btn btn-primary" type="button">Réessayer</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>4 - Dossier de destination déjà existant ou non vide</strong> (le dossier existant n’est jamais touché)</figcaption><div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Le dossier de destination existe déjà</h3><p>Le dossier « atelier-web » existe déjà dans « ~/Developer » et n’est pas vide. Luina Harness ne l’écrase jamais et ne l’a pas modifié. Choisissez un autre nom ou un autre dossier.</p><div class="actions"><button class="btn btn-primary" type="button">Modifier la destination…</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>5 - Espace disque insuffisant</strong></figcaption><div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Espace disque insuffisant</h3><p>Il n’y a pas assez d’espace libre sur ce Mac pour copier ce dépôt. Libérez de l’espace ou choisissez un autre disque, puis réessayez. Le dossier incomplet a été supprimé.</p><div class="actions"><button class="btn btn-primary" type="button">Choisir un autre dossier…</button><button class="btn" type="button">Réessayer</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>6 - Clonage annulé</strong> (information, pas une erreur)</figcaption><div class="pstatic"><div class="banner banner-info" role="status"><i class="glyph" aria-hidden="true">ⓘ</i><div><h3>Clonage annulé</h3><p>Vous avez annulé le clonage. Le dossier incomplet « atelier-web » a été supprimé de ce Mac.</p><div class="actions"><button class="btn btn-primary" type="button">Recommencer</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>6 bis - Annulé, nettoyage impossible</strong></figcaption><div class="pstatic"><div class="banner banner-warn" role="alert"><i class="glyph" aria-hidden="true">⚠&#xFE0E;</i><div><h3>Clonage annulé, dossier incomplet conservé</h3><p>Luina Harness n’a pas pu supprimer le dossier incomplet « atelier-web ». Vous pouvez le placer à la corbeille depuis le Finder.</p><div class="actions"><button class="btn btn-primary" type="button">Afficher dans le Finder</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+
+    <figure class="pcell"><figcaption><strong>7 - Autre échec</strong></figcaption><div class="pstatic"><div class="banner banner-err" role="alert"><i class="glyph" aria-hidden="true">⊗</i><div><h3>Le clonage a échoué</h3><p>Une erreur inattendue est survenue. Vérifiez l’adresse et votre connexion, puis réessayez. Le dossier incomplet a été supprimé. Si cela se reproduit, les détails sont enregistrés dans les journaux de Luina Harness, sans aucun jeton.</p><div class="actions"><button class="btn btn-primary" type="button">Réessayer</button><button class="btn" type="button">Fermer</button></div></div></div></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Pourquoi un gabarit paramétré plutôt qu’un bandeau par cas</h2>
+    <ul>
+      <li>Sept cas (neuf messages avec les variantes) partagent la même structure, le même emplacement (le détail du projet en échec) et le même comportement clavier. Un composant, une table de messages côté cœur : ajouter un cas = une ligne, pas un écran. Le Chat utilise déjà ce principe (<code>StatusBanner</code> + <code>ChatFailureKind</code>, SPEC §4).</li>
+      <li>L’action principale (bouton teinté) est toujours l’action qui corrige la cause : Modifier l’adresse (1), Réglages &gt; GitHub (2), Réessayer (3, 7), Modifier la destination (4), Choisir un autre dossier (5), Recommencer (6), Afficher dans le Finder (6 bis).</li>
+      <li>Accessibilité : <code>role=alert</code> pour les erreurs, <code>role=status</code> pour l’annulation ; annonce « {Titre}. {Message} » à l’apparition ; focus déplacé sur le titre du bandeau seulement si l’utilisateur est sur ce projet ; sinon annonce seule. Icône masquée aux lecteurs d’écran ; sens porté par titre + texte, jamais par la couleur.</li>
+      <li>Précondition hors des sept causes : « Les outils en ligne de commande d’Apple sont requis » (Git absent) n’est pas un échec de clonage ; il est détecté avant la feuille et affiché comme en 25, variante H. Si l’absence n’est découverte qu’au clonage, le même message remplace la carte d’échec.</li>
+      <li>Le cas 4 n’est pas un échec de réseau : le cœur le calcule avant de lancer le clonage (feuille 25, variante D) ; il n’apparaît ici que si le dossier a été créé entre-temps. Le cœur ne supprime jamais un dossier qu’il n’a pas créé lui-même.</li>
+      <li>Distinguer « introuvable » de « privé sans accès » est impossible côté GitHub (même réponse) : un seul message à deux causes ([HYPOTHÈSE] à valider avec le développeur).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

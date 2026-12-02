@@ -1,0 +1,5686 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "« %@ » est prêt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is ready."
+          }
+        }
+      }
+    },
+    "« Fermer » retire l’essai de la liste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Close” removes the attempt from the list."
+          }
+        }
+      }
+    },
+    "%@ : clé refusée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: key rejected"
+          }
+        }
+      }
+    },
+    "%@ : connexion réussie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: connection successful"
+          }
+        }
+      }
+    },
+    "%@ (aucune clé)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (no key)"
+          }
+        }
+      }
+    },
+    "%@ (dossier introuvable)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (folder not found)"
+          }
+        }
+      }
+    },
+    "%@ a refusé la clé d’API. Vérifiez-la dans Réglages > Comptes IA." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ rejected the API key. Check it in Settings > AI Accounts."
+          }
+        }
+      }
+    },
+    "%@ a refusé la requête : votre limite de débit est atteinte. Patientez un moment avant de réessayer, ou continuez avec un autre modèle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ declined the request: your rate limit has been reached. Wait a moment before retrying, or continue with another model."
+          }
+        }
+      }
+    },
+    "%@ est indisponible ou a refusé la requête. Réessayez, ou continuez avec un autre modèle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is unavailable or declined the request. Try again, or continue with another model."
+          }
+        }
+      }
+    },
+    "%@ est prêt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is ready"
+          }
+        }
+      }
+    },
+    "%@ n’a pas répondu dans les 10 secondes. Réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ did not respond within 10 seconds. Try again."
+          }
+        }
+      }
+    },
+    "%@ ne reconnaît pas l’identifiant « %@ », ou votre clé n’y a pas accès. Vérifiez son orthographe dans la documentation de %@, ou choisissez un autre modèle. Votre message est conservé." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ does not recognize the identifier “%@”, or your key does not have access to it. Check its spelling in %@’s documentation, or choose another model. Your message is kept."
+          }
+        }
+      }
+    },
+    "%@ prépare une réponse…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is preparing a response…"
+          }
+        }
+      }
+    },
+    "%@ répond" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is responding"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@"
+          }
+        }
+      }
+    },
+    "%@, %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@, %@"
+          }
+        }
+      }
+    },
+    "%@, %@, %@. %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@, %@. %@"
+          }
+        }
+      }
+    },
+    "%@, %@, ajouté manuellement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@, added manually"
+          }
+        }
+      }
+    },
+    "%@, %@, arrêtée. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@, stopped. %@"
+          }
+        }
+      }
+    },
+    "%@, %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@. %@"
+          }
+        }
+      }
+    },
+    "%@, %@/%@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@/%@. %@"
+          }
+        }
+      }
+    },
+    "%@, bientôt disponible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, coming soon"
+          }
+        }
+      }
+    },
+    "%@, clonage en cours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, cloning in progress"
+          }
+        }
+      }
+    },
+    "%@, dossier introuvable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, folder not found"
+          }
+        }
+      }
+    },
+    "%@, échec du clonage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, clone failed"
+          }
+        }
+      }
+    },
+    "%@, erreur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, error"
+          }
+        }
+      }
+    },
+    "%@, réponse en cours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, response in progress"
+          }
+        }
+      }
+    },
+    "%@, réponse incomplète. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, incomplete response. %@"
+          }
+        }
+      }
+    },
+    "%lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      }
+    },
+    "%lld %%, téléchargement des fichiers" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%, downloading files"
+          }
+        }
+      }
+    },
+    "%lld conversations" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conversation"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conversations"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conversation"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conversations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld conversations trouvées" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conversation found"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conversations found"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conversation trouvée"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld conversations trouvées"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld masqué" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hidden"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hidden"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld masqué"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld masqués"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld modèles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld model"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld models"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld modèle"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld modèles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld modèles récupérés" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld model fetched"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld models fetched"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld modèle récupéré"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld modèles récupérés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld projets" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld project"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projects"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projet"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld projets"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld résultats" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld result"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld results"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld résultat"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld résultats"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld."
+          }
+        }
+      }
+    },
+    "⇧⌘O pour cloner, ⌘O pour ajouter un dossier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⇧⌘O to clone, ⌘O to add a folder."
+          }
+        }
+      }
+    },
+    "1 à 60 caractères. Le dossier sur le disque n’est pas renommé." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 to 60 characters. The folder on disk is not renamed."
+          }
+        }
+      }
+    },
+    "1 à 60 caractères. Par défaut, le nom du dépôt. Le dossier garde le nom du dépôt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 to 60 characters. Defaults to the repository name. The folder keeps the repository name."
+          }
+        }
+      }
+    },
+    "1 clonage échoué" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 failed clone"
+          }
+        }
+      }
+    },
+    "à venir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "upcoming"
+          }
+        }
+      }
+    },
+    "Accès GitHub. Un dépôt public se clone sans compte. Un dépôt privé demande un compte GitHub configuré dans Réglages > GitHub." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub access. A public repository can be cloned without an account. A private repository needs a GitHub account set up in Settings > GitHub."
+          }
+        }
+      }
+    },
+    "Actions" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actions"
+          }
+        }
+      }
+    },
+    "Actions du projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project actions"
+          }
+        }
+      }
+    },
+    "Actions pour %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actions for %@"
+          }
+        }
+      }
+    },
+    "Actions pour le projet %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actions for project %@"
+          }
+        }
+      }
+    },
+    "Actualisation…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refreshing…"
+          }
+        }
+      }
+    },
+    "Actualiser la liste" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh list"
+          }
+        }
+      }
+    },
+    "Actualiser la liste, %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh list, %@"
+          }
+        }
+      }
+    },
+    "Adresse de la forme https://github.com/propriétaire/dépôt (avec ou sans .git)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address in the form https://github.com/owner/repository (with or without .git)."
+          }
+        }
+      }
+    },
+    "Adresse du dépôt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repository address"
+          }
+        }
+      }
+    },
+    "Afficher dans le Finder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder"
+          }
+        }
+      }
+    },
+    "Afficher dans le Finder, indisponible : dossier introuvable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder, unavailable: folder not found"
+          }
+        }
+      }
+    },
+    "Afficher dans le sélecteur" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in picker"
+          }
+        }
+      }
+    },
+    "Afficher dans le sélecteur, %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in picker, %@"
+          }
+        }
+      }
+    },
+    "Afficher l’inspecteur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Inspector"
+          }
+        }
+      }
+    },
+    "Afficher l’inspecteur (⌥⌘I)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Inspector (⌥⌘I)"
+          }
+        }
+      }
+    },
+    "Ajout du projet à Luina Harness" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adding the project to Luina Harness"
+          }
+        }
+      }
+    },
+    "Ajouté le" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added on"
+          }
+        }
+      }
+    },
+    "ajouté manuellement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "added manually"
+          }
+        }
+      }
+    },
+    "Ajouté manuellement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added manually"
+          }
+        }
+      }
+    },
+    "Ajouter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
+          }
+        }
+      }
+    },
+    "Ajouter le projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add project"
+          }
+        }
+      }
+    },
+    "Ajouter un dossier existant" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add an existing folder"
+          }
+        }
+      }
+    },
+    "Ajouter un dossier existant…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add an Existing Folder…"
+          }
+        }
+      }
+    },
+    "Ajouter un fournisseur…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a Provider…"
+          }
+        }
+      }
+    },
+    "Ajouter un jeton, GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a token, GitHub"
+          }
+        }
+      }
+    },
+    "Ajouter un jeton…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a Token…"
+          }
+        }
+      }
+    },
+    "Ajouter un modèle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a model"
+          }
+        }
+      }
+    },
+    "Ajouter un modèle manuellement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a model manually"
+          }
+        }
+      }
+    },
+    "Ajouter un modèle, %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a model, %@"
+          }
+        }
+      }
+    },
+    "Ajouter un modèle…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a Model…"
+          }
+        }
+      }
+    },
+    "Ajouter un projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a project"
+          }
+        }
+      }
+    },
+    "Ajouter un projet. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a project. %@"
+          }
+        }
+      }
+    },
+    "Ajouter une clé d’API…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add an API Key…"
+          }
+        }
+      }
+    },
+    "Ajouter une clé, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a key, %@"
+          }
+        }
+      }
+    },
+    "Ajouter une clé…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a Key…"
+          }
+        }
+      }
+    },
+    "Ajoutez d’abord une clé d’API" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add an API key first"
+          }
+        }
+      }
+    },
+    "Ajoutez une clé d’API d’un fournisseur d’IA. Elle est enregistrée sur ce Mac, dans le Trousseau, et n’est jamais affichée en entier." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add an API key from an AI provider. It is stored on this Mac, in the Keychain, and is never shown in full."
+          }
+        }
+      }
+    },
+    "Ajoutez une clé pour récupérer la liste du fournisseur." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a key to fetch the provider’s list."
+          }
+        }
+      }
+    },
+    "Aller à %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to %@"
+          }
+        }
+      }
+    },
+    "Annulation…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelling…"
+          }
+        }
+      }
+    },
+    "Annulé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelled"
+          }
+        }
+      }
+    },
+    "Annuler" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Annuler le clonage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel Clone"
+          }
+        }
+      }
+    },
+    "Annuler le test" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel Test"
+          }
+        }
+      }
+    },
+    "Arrêtée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped"
+          }
+        }
+      }
+    },
+    "Arrêter la génération" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Generating"
+          }
+        }
+      }
+    },
+    "Arrêter la génération (⌘.)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop generating (⌘.)"
+          }
+        }
+      }
+    },
+    "Aucun" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        }
+      }
+    },
+    "Aucun compte GitHub configuré." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No GitHub account set up."
+          }
+        }
+      }
+    },
+    "aucun dossier choisi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no folder chosen"
+          }
+        }
+      }
+    },
+    "Aucun dossier choisi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No folder chosen"
+          }
+        }
+      }
+    },
+    "Aucun jeton enregistré. Ajoutez un jeton pour cloner des dépôts privés. Les dépôts publics n’en ont pas besoin." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No token saved. Add a token to clone private repositories. Public repositories do not need one."
+          }
+        }
+      }
+    },
+    "Aucun modèle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No models"
+          }
+        }
+      }
+    },
+    "Aucun modèle disponible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No models available"
+          }
+        }
+      }
+    },
+    "Aucun modèle ne correspond au filtre." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No model matches the filter."
+          }
+        }
+      }
+    },
+    "Aucun modèle. Ajoutez-en un manuellement ou actualisez la liste." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No models. Add one manually or refresh the list."
+          }
+        }
+      }
+    },
+    "Aucun projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No projects"
+          }
+        }
+      }
+    },
+    "Aucun projet ne correspond à « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No project matches “%@”."
+          }
+        }
+      }
+    },
+    "Aucun projet pour l’instant" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No projects yet"
+          }
+        }
+      }
+    },
+    "Aucun résultat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Results"
+          }
+        }
+      }
+    },
+    "Aucune clé enregistrée. Ajoutez une clé d’API %@ pour utiliser ses modèles dans le Chat." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No key stored. Add a %@ API key to use its models in Chat."
+          }
+        }
+      }
+    },
+    "Aucune clé n’est enregistrée pour %@. Ajoutez-la dans Réglages > Comptes IA." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No key is stored for %@. Add one in Settings > AI Accounts."
+          }
+        }
+      }
+    },
+    "Aucune conversation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Conversations"
+          }
+        }
+      }
+    },
+    "Aucune conversation dans ce projet. « Nouvelle conversation dans ce projet » en crée une, ou rattachez-en une depuis le Chat." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No conversations in this project. “New conversation in this project” creates one, or attach one from Chat."
+          }
+        }
+      }
+    },
+    "Aucune conversation ne correspond à « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No conversation matches “%@”."
+          }
+        }
+      }
+    },
+    "Aucune conversation sélectionnée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Conversation Selected"
+          }
+        }
+      }
+    },
+    "Aucune vérification n’est faite ici : si le fournisseur ne reconnaît pas l’identifiant, l’erreur s’affichera au premier envoi." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is checked here: if the provider does not recognize the identifier, the error will appear on the first send."
+          }
+        }
+      }
+    },
+    "Autres fournisseurs" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Providers"
+          }
+        }
+      }
+    },
+    "Base locale inaccessible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local Database Unavailable"
+          }
+        }
+      }
+    },
+    "Base temporaire : vos conversations et vos projets ne seront pas conservés à la fermeture." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporary database: your conversations and projects will not be kept when you quit."
+          }
+        }
+      }
+    },
+    "Bientôt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soon"
+          }
+        }
+      }
+    },
+    "Bientôt disponible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coming soon"
+          }
+        }
+      }
+    },
+    "Branche courante" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current branch"
+          }
+        }
+      }
+    },
+    "Ce dépôt est déjà dans vos projets sous le nom « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This repository is already in your projects as “%@”."
+          }
+        }
+      }
+    },
+    "Ce dépôt est déjà un projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This repository is already a project"
+          }
+        }
+      }
+    },
+    "Ce dossier est déjà un projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is already a project"
+          }
+        }
+      }
+    },
+    "Ce dossier est déjà un projet : « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is already a project: “%@”."
+          }
+        }
+      }
+    },
+    "Ce dossier n’est pas un dépôt Git" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is not a Git repository"
+          }
+        }
+      }
+    },
+    "Ce dossier ne correspond pas à ce projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder does not match this project"
+          }
+        }
+      }
+    },
+    "Ce dossier ne peut pas être ajouté" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder cannot be added"
+          }
+        }
+      }
+    },
+    "Ce jeton semble donner des droits d’écriture. Pour cloner, la lecture seule suffit : un jeton en lecture seule limite les dégâts s’il fuit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This token seems to grant write access. Read-only is enough to clone: a read-only token limits the damage if it leaks."
+          }
+        }
+      }
+    },
+    "Ce modèle n’apparaîtra dans le Chat qu’après l’ajout d’une clé." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This model will only appear in Chat once a key has been added."
+          }
+        }
+      }
+    },
+    "Cette adresse de dépôt n’est pas valide." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This repository address is not valid."
+          }
+        }
+      }
+    },
+    "Cette adresse de dépôt n’est pas valide. Exemple : https://github.com/propriétaire/dépôt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This repository address is not valid. Example: https://github.com/owner/repository"
+          }
+        }
+      }
+    },
+    "Cette clé ne ressemble pas au format attendu. Vous pouvez tout de même la tester." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This key does not look like the expected format. You can still test it."
+          }
+        }
+      }
+    },
+    "Cette section arrivera dans une prochaine version de Luina Harness." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This section will arrive in a future version of Luina Harness."
+          }
+        }
+      }
+    },
+    "Changer de modèle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Model"
+          }
+        }
+      }
+    },
+    "Changer de modèle pour cette conversation (⇧⌘M)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the model for this conversation (⇧⌘M)"
+          }
+        }
+      }
+    },
+    "Chargement des conversations" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading conversations"
+          }
+        }
+      }
+    },
+    "Chat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chat"
+          }
+        }
+      }
+    },
+    "Choisir" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
+          }
+        }
+      }
+    },
+    "Choisir un autre dossier…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Another Folder…"
+          }
+        }
+      }
+    },
+    "Choisir un autre modèle…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Another Model…"
+          }
+        }
+      }
+    },
+    "Choisir un autre projet…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Another Project…"
+          }
+        }
+      }
+    },
+    "Choisir un dossier de destination" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a destination folder"
+          }
+        }
+      }
+    },
+    "Choisir…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose…"
+          }
+        }
+      }
+    },
+    "Choisissez le dossier dans lequel le dépôt sera copié." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the folder the repository will be copied into."
+          }
+        }
+      }
+    },
+    "Choisissez le dossier du dépôt à ajouter." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the folder of the repository to add."
+          }
+        }
+      }
+    },
+    "Choisissez le nouveau dossier de « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the new folder for “%@”."
+          }
+        }
+      }
+    },
+    "Choisissez un dossier de destination." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a destination folder."
+          }
+        }
+      }
+    },
+    "Choisissez un jeton à portée limitée (« fine-grained ») et une date d’expiration." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a limited-scope (“fine-grained”) token and an expiration date."
+          }
+        }
+      }
+    },
+    "Choisissez une conversation dans la liste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a conversation from the list."
+          }
+        }
+      }
+    },
+    "Clé %@ supprimée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ key deleted"
+          }
+        }
+      }
+    },
+    "Clé d’API" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API Key"
+          }
+        }
+      }
+    },
+    "Clé d’API enregistrée, se terminant par %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API key stored, ending in %@"
+          }
+        }
+      }
+    },
+    "Clé d’API manquante" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API Key Missing"
+          }
+        }
+      }
+    },
+    "Clé d’API refusée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API Key Rejected"
+          }
+        }
+      }
+    },
+    "Clé enregistrée. Testez la connexion pour la vérifier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key stored. Test the connection to verify it."
+          }
+        }
+      }
+    },
+    "clé refusée" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "key rejected"
+          }
+        }
+      }
+    },
+    "Clé refusée par %@. Elle n’a pas été enregistrée. Vérifiez que la clé est complète et qu’elle n’a pas été révoquée, puis corrigez-la." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key rejected by %@. It was not saved. Check that the key is complete and has not been revoked, then correct it."
+          }
+        }
+      }
+    },
+    "Clé refusée par %@. Vérifiez que la clé est complète et qu’elle n’a pas été révoquée, puis modifiez la clé." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key rejected by %@. Check that the key is complete and has not been revoked, then edit the key."
+          }
+        }
+      }
+    },
+    "Clonage annulé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone cancelled"
+          }
+        }
+      }
+    },
+    "Clonage annulé, dossier incomplet conservé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone cancelled, incomplete folder kept"
+          }
+        }
+      }
+    },
+    "Clonage de « %@ »" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloning “%@”"
+          }
+        }
+      }
+    },
+    "Clonage de %@ commencé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloning %@ started"
+          }
+        }
+      }
+    },
+    "Clonage échoué : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone failed: %@"
+          }
+        }
+      }
+    },
+    "Clonage en cours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloning in progress"
+          }
+        }
+      }
+    },
+    "Clonage en cours, %lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloning in progress, %lld%%"
+          }
+        }
+      }
+    },
+    "Clonage interrompu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone interrupted"
+          }
+        }
+      }
+    },
+    "Clonage interrompu : service d’assistance injoignable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone interrupted: helper service unreachable"
+          }
+        }
+      }
+    },
+    "Clonage non terminé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone not finished"
+          }
+        }
+      }
+    },
+    "Clonage…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloning…"
+          }
+        }
+      }
+    },
+    "Clonage… %lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloning… %lld%%"
+          }
+        }
+      }
+    },
+    "Cloner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone"
+          }
+        }
+      }
+    },
+    "Cloner un dépôt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone a repository"
+          }
+        }
+      }
+    },
+    "Cloner un dépôt et ajouter un dossier demandent le service d’assistance de Luina Harness, qui n’est pas inclus dans cette version. Vos conversations et vos réglages ne sont pas affectés." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloning a repository and adding a folder require the Luina Harness helper service, which is not included in this version. Your conversations and settings are not affected."
+          }
+        }
+      }
+    },
+    "Cloner un dépôt…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone a Repository…"
+          }
+        }
+      }
+    },
+    "Code" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
+          }
+        }
+      }
+    },
+    "Collez la clé complète. Elle n’est enregistrée qu’après un test de connexion réussi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste the full key. It is only stored after a successful connection test."
+          }
+        }
+      }
+    },
+    "Collez la clé complète. Elle remplace la clé actuelle (se terminant par %@) une fois le test réussi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste the full key. It replaces the current key (ending in %@) once the test succeeds."
+          }
+        }
+      }
+    },
+    "Collez le jeton complet ; il commence en général par « github_pat_ » ou « ghp_ ». Ce préfixe est une aide, jamais une règle de blocage." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste the full token; it usually starts with “github_pat_” or “ghp_”. This prefix is a hint, never a blocking rule."
+          }
+        }
+      }
+    },
+    "Collez le jeton complet. Il commence en général par « github_pat_ » ou « ghp_ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste the full token. It usually starts with “github_pat_” or “ghp_”."
+          }
+        }
+      }
+    },
+    "Comment créer un jeton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to create a token"
+          }
+        }
+      }
+    },
+    "Compte GitHub : configuré." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub account: set up."
+          }
+        }
+      }
+    },
+    "Comptes IA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI Accounts"
+          }
+        }
+      }
+    },
+    "Confidentialité. Le jeton sert uniquement à télécharger des dépôts depuis GitHub. Luina Harness ne l’affiche jamais, ne le copie nulle part et ne l’écrit pas dans ses journaux. Luina Harness n’envoie pas le contenu de vos dépôts aux modèles d’IA. Un agent lancé sur un projet (le CLI Claude Code) envoie, lui, à Anthropic ce qu’il lit. Un agent en autonomie complète agit avec vos droits et pourrait accéder à d’autres données de votre Mac, y compris au Trousseau où ce jeton est enregistré." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy. The token is only used to download repositories from GitHub. Luina Harness never displays it, never copies it anywhere and does not write it to its logs. Luina Harness does not send the contents of your repositories to AI models. An agent run on a project (the Claude Code CLI) does send what it reads to Anthropic. An agent in full autonomy acts with your rights and could access other data on your Mac, including the Keychain where this token is stored."
+          }
+        }
+      }
+    },
+    "Connectez un modèle d’IA pour commencer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect an AI model to get started"
+          }
+        }
+      }
+    },
+    "Connexion à GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting to GitHub"
+          }
+        }
+      }
+    },
+    "Connexion à GitHub en cours… (10 s maximum)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting to GitHub… (10 s maximum)"
+          }
+        }
+      }
+    },
+    "Connexion interrompue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection Interrupted"
+          }
+        }
+      }
+    },
+    "Connexion réussie. Testée aujourd’hui à %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection successful. Tested today at %@."
+          }
+        }
+      }
+    },
+    "Continuer avec une base temporaire" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue with a Temporary Database"
+          }
+        }
+      }
+    },
+    "Continuer le clonage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue Cloning"
+          }
+        }
+      }
+    },
+    "Conversation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation"
+          }
+        }
+      }
+    },
+    "Conversation détachée du projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation detached from the project"
+          }
+        }
+      }
+    },
+    "Conversation précédente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Conversation"
+          }
+        }
+      }
+    },
+    "Conversation rattachée au projet %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation attached to project %@"
+          }
+        }
+      }
+    },
+    "Conversation suivante" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Conversation"
+          }
+        }
+      }
+    },
+    "Conversation supprimée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation deleted"
+          }
+        }
+      }
+    },
+    "Conversations" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversations"
+          }
+        }
+      }
+    },
+    "Conversations du projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project conversations"
+          }
+        }
+      }
+    },
+    "Copié" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        }
+      }
+    },
+    "Copier" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy"
+          }
+        }
+      }
+    },
+    "Copier la commande" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Command"
+          }
+        }
+      }
+    },
+    "Copier la réponse partielle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Partial Response"
+          }
+        }
+      }
+    },
+    "Copier le bloc de code" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy code block"
+          }
+        }
+      }
+    },
+    "Copier le diagnostic" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Diagnostic"
+          }
+        }
+      }
+    },
+    "Copiez le jeton affiché une seule fois et collez-le dans « Modifier le jeton… »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy the token, which is shown only once, and paste it into “Edit Token…”."
+          }
+        }
+      }
+    },
+    "Crédit ou quota épuisé sur votre compte %@. Rechargez-le sur le site du fournisseur, puis réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Credit or quota exhausted on your %@ account. Top it up on the provider’s website, then try again."
+          }
+        }
+      }
+    },
+    "Créée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Created"
+          }
+        }
+      }
+    },
+    "Créer un jeton sur GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a token on GitHub"
+          }
+        }
+      }
+    },
+    "D’autres fournisseurs d’IA pourront être ajoutés plus tard. Ils apparaîtront ici avec le même fonctionnement." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More AI providers may be added later. They will appear here and work the same way."
+          }
+        }
+      }
+    },
+    "Démarrez une conversation avec l’un de vos modèles." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start a conversation with one of your models."
+          }
+        }
+      }
+    },
+    "Dépôt : %@ · Destination : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repository: %@ · Destination: %@"
+          }
+        }
+      }
+    },
+    "Dépôt cloné, projet non enregistré" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repository cloned, project not saved"
+          }
+        }
+      }
+    },
+    "Dépôt d’origine" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origin repository"
+          }
+        }
+      }
+    },
+    "Dépôt d’origine détecté : github.com/%@/%@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origin repository detected: github.com/%@/%@."
+          }
+        }
+      }
+    },
+    "Dépôt introuvable ou inaccessible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repository not found or inaccessible"
+          }
+        }
+      }
+    },
+    "Dernier dossier connu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last known folder"
+          }
+        }
+      }
+    },
+    "Détacher du projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detach from Project"
+          }
+        }
+      }
+    },
+    "Détail du fournisseur" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider details"
+          }
+        }
+      }
+    },
+    "Développer la liste des conversations" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expand Conversation List"
+          }
+        }
+      }
+    },
+    "Développer la liste des conversations (⌥⌘L)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expand Conversation List (⌥⌘L)"
+          }
+        }
+      }
+    },
+    "Donnez la permission la plus basse : lecture seule du contenu des dépôts. N’accordez aucune permission d’écriture." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grant the lowest permission: read-only access to repository contents. Do not grant any write permission."
+          }
+        }
+      }
+    },
+    "dont %lld ajouté manuellement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "including %lld added manually"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "including %lld added manually"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "dont %lld ajouté manuellement"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "dont %lld ajoutés manuellement"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dont %lld masqué" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "including %lld hidden"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "including %lld hidden"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "dont %lld masqué"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "dont %lld masqués"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Dossier" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder"
+          }
+        }
+      }
+    },
+    "Dossier de destination" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destination folder"
+          }
+        }
+      }
+    },
+    "Dossier de destination, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destination folder, %@"
+          }
+        }
+      }
+    },
+    "Dossier du projet %@ retrouvé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder of project %@ found"
+          }
+        }
+      }
+    },
+    "Dossier du projet introuvable. La conversation reste utilisable." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project folder cannot be found. The conversation remains usable."
+          }
+        }
+      }
+    },
+    "Dossier introuvable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder not found"
+          }
+        }
+      }
+    },
+    "Dossier introuvable. Luina Harness ne trouve plus le dossier de ce projet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder not found. Luina Harness can no longer find this project’s folder."
+          }
+        }
+      }
+    },
+    "Dossier retrouvé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder found"
+          }
+        }
+      }
+    },
+    "Dossier toujours introuvable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder still not found"
+          }
+        }
+      }
+    },
+    "Dossier, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder, %@"
+          }
+        }
+      }
+    },
+    "Échec" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed"
+          }
+        }
+      }
+    },
+    "Échec du clonage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone failed"
+          }
+        }
+      }
+    },
+    "Écrire un message à %@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write a message to %@…"
+          }
+        }
+      }
+    },
+    "Écrivez votre premier message ci-dessous." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write your first message below."
+          }
+        }
+      }
+    },
+    "Effacer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear"
+          }
+        }
+      }
+    },
+    "Elle commence en général par « %@ »." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It usually starts with “%@”."
+          }
+        }
+      }
+    },
+    "en cours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in progress"
+          }
+        }
+      }
+    },
+    "En cours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In progress"
+          }
+        }
+      }
+    },
+    "En cours, durée inconnue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In progress, duration unknown"
+          }
+        }
+      }
+    },
+    "En cours…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In progress…"
+          }
+        }
+      }
+    },
+    "Enregistrement local impossible." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save locally."
+          }
+        }
+      }
+    },
+    "Enregistrer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Enregistrer et tester" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save and Test"
+          }
+        }
+      }
+    },
+    "Entrée pour envoyer, ⇧ Entrée pour un retour à la ligne" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return to send, ⇧ Return for a new line"
+          }
+        }
+      }
+    },
+    "Envoyer (↩)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send (↩)"
+          }
+        }
+      }
+    },
+    "Envoyer le message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Message"
+          }
+        }
+      }
+    },
+    "Espace disque insuffisant" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough disk space"
+          }
+        }
+      }
+    },
+    "Étapes du clonage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone steps"
+          }
+        }
+      }
+    },
+    "Fermer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Filtrer les modèles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter models"
+          }
+        }
+      }
+    },
+    "Fournisseur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider"
+          }
+        }
+      }
+    },
+    "fournisseur indisponible" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "provider unavailable"
+          }
+        }
+      }
+    },
+    "Fournisseur indisponible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider Unavailable"
+          }
+        }
+      }
+    },
+    "G" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "G"
+          }
+        }
+      }
+    },
+    "Génération arrêtée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generation stopped"
+          }
+        }
+      }
+    },
+    "Génération en cours…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generating…"
+          }
+        }
+      }
+    },
+    "Gérer les comptes IA…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage AI Accounts…"
+          }
+        }
+      }
+    },
+    "Gérer les modèles…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Models…"
+          }
+        }
+      }
+    },
+    "GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub"
+          }
+        }
+      }
+    },
+    "GitHub : connexion réussie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub: connection successful"
+          }
+        }
+      }
+    },
+    "GitHub : jeton refusé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub: token rejected"
+          }
+        }
+      }
+    },
+    "GitHub : jeton refusé, non enregistré" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub: token rejected, not saved"
+          }
+        }
+      }
+    },
+    "GitHub a refusé votre jeton d’accès" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub rejected your access token"
+          }
+        }
+      }
+    },
+    "GitHub n’a pas répondu dans les 10 secondes. Réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub did not respond within 10 seconds. Try again."
+          }
+        }
+      }
+    },
+    "GitHub ne trouve pas « %@ », ou ce dépôt est privé et vous n’y avez pas accès. Aucun compte GitHub n’est configuré. Vérifiez l’adresse ; pour un dépôt privé, ajoutez un compte GitHub qui y a accès." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub cannot find “%@”, or this repository is private and you do not have access to it. No GitHub account is set up. Check the address; for a private repository, add a GitHub account that has access to it."
+          }
+        }
+      }
+    },
+    "GitHub ne trouve pas « %@ », ou votre compte GitHub n’y a pas accès. Vérifiez l’adresse et les droits du jeton sur ce dépôt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub cannot find “%@”, or your GitHub account does not have access to it. Check the address and the token’s permissions on this repository."
+          }
+        }
+      }
+    },
+    "Hier" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yesterday"
+          }
+        }
+      }
+    },
+    "https://github.com/propriétaire/dépôt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://github.com/owner/repository"
+          }
+        }
+      }
+    },
+    "Identifiant du modèle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model identifier"
+          }
+        }
+      }
+    },
+    "Identifiant du modèle, obligatoire" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model identifier, required"
+          }
+        }
+      }
+    },
+    "Identifiant exact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exact identifier"
+          }
+        }
+      }
+    },
+    "Il a peut-être expiré, été révoqué, ou ne donne pas accès à ce dépôt. Modifiez-le dans Réglages > GitHub, puis réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It may have expired, been revoked, or may not give access to this repository. Edit it in Settings > GitHub, then try again."
+          }
+        }
+      }
+    },
+    "Il n’y a pas assez d’espace libre sur ce Mac pour copier ce dépôt. Libérez de l’espace ou choisissez un autre disque, puis réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is not enough free space on this Mac to copy this repository. Free up space or choose another disk, then try again."
+          }
+        }
+      }
+    },
+    "Impossible de joindre GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot reach GitHub"
+          }
+        }
+      }
+    },
+    "Impossible de tester : %@ est momentanément indisponible. Réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot test: %@ is temporarily unavailable. Try again."
+          }
+        }
+      }
+    },
+    "Impossible de tester : GitHub est momentanément indisponible. Réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot test: GitHub is temporarily unavailable. Try again."
+          }
+        }
+      }
+    },
+    "Impossible de tester : pas de connexion Internet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot test: no Internet connection."
+          }
+        }
+      }
+    },
+    "Indisponible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unavailable"
+          }
+        }
+      }
+    },
+    "Indisponible pendant un clonage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unavailable while cloning"
+          }
+        }
+      }
+    },
+    "Informations" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Information"
+          }
+        }
+      }
+    },
+    "Inspecteur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspector"
+          }
+        }
+      }
+    },
+    "Interrompre le clonage de « %@ » ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrupt the clone of “%@”?"
+          }
+        }
+      }
+    },
+    "Invalide" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid"
+          }
+        }
+      }
+    },
+    "invalide. %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "invalid. %@"
+          }
+        }
+      }
+    },
+    "Jeton d’accès" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Access token"
+          }
+        }
+      }
+    },
+    "Jeton d’accès enregistré, se terminant par %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Access token saved, ending in %@"
+          }
+        }
+      }
+    },
+    "Jeton enregistré. Testez la connexion pour le vérifier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token saved. Test the connection to verify it."
+          }
+        }
+      }
+    },
+    "Jeton GitHub supprimé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub token deleted"
+          }
+        }
+      }
+    },
+    "Jeton refusé par GitHub. Il est peut-être expiré ou révoqué. Créez un nouveau jeton, puis modifiez-le ici." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token rejected by GitHub. It may have expired or been revoked. Create a new token, then edit it here."
+          }
+        }
+      }
+    },
+    "Jeton refusé par GitHub. Il n’a pas été enregistré. Vérifiez qu’il est complet et qu’il n’a pas expiré, puis corrigez-le." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token rejected by GitHub. It was not saved. Check that it is complete and has not expired, then correct it."
+          }
+        }
+      }
+    },
+    "Jeton refusé par GitHub. Votre jeton actuel est conservé. Vérifiez que le nouveau est complet et qu’il n’a pas expiré, puis corrigez-le." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token rejected by GitHub. Your current token is kept. Check that the new one is complete and has not expired, then correct it."
+          }
+        }
+      }
+    },
+    "La clé est valide mais la limite d’utilisation est atteinte." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key is valid but the usage limit has been reached."
+          }
+        }
+      }
+    },
+    "La clé est vide ou mal formée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key is empty or malformed."
+          }
+        }
+      }
+    },
+    "La clé se terminant par %@ sera retirée du Trousseau de ce Mac. Vos conversations sont conservées, mais les modèles de %@ ne répondront plus tant qu’une nouvelle clé n’est pas ajoutée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key ending in %@ will be removed from this Mac’s Keychain. Your conversations are kept, but %@ models will not respond until a new key is added."
+          }
+        }
+      }
+    },
+    "La conversation rattachée est conservée dans le Chat, sans projet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The attached conversation is kept in Chat, without a project."
+          }
+        }
+      }
+    },
+    "La mise à jour de vos données a échoué" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating your data failed"
+          }
+        }
+      }
+    },
+    "La réponse n’a pas pu être obtenue. Réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The response could not be obtained. Try again."
+          }
+        }
+      }
+    },
+    "La réponse s’est arrêtée avant la fin. Vérifiez votre connexion Internet, puis réessayez. Votre message est conservé." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The response stopped before the end. Check your Internet connection, then try again. Your message is kept."
+          }
+        }
+      }
+    },
+    "La restauration automatique a échoué aussi. Une sauvegarde de vos données est conservée dans le dossier « .backups » voisin de la base : n’en supprimez rien." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The automatic restore failed too. A backup of your data is kept in the “.backups” folder next to the database: do not delete anything from it."
+          }
+        }
+      }
+    },
+    "La version du service d’assistance ne correspond plus à celle de l’application, probablement parce que Luina Harness a été mis à jour pendant qu’il était ouvert. Quittez puis rouvrez Luina Harness pour continuer. En attendant, le clonage est indisponible." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The helper service version no longer matches the app’s, probably because Luina Harness was updated while it was open. Quit and reopen Luina Harness to continue. Until then, cloning is unavailable."
+          }
+        }
+      }
+    },
+    "Le bouton ouvre la page de GitHub dans votre navigateur. Les intitulés exacts de la page GitHub peuvent changer : en cas de doute, suivez l’aide de GitHub." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The button opens the GitHub page in your browser. The exact labels on the GitHub page may change: if in doubt, follow GitHub’s help."
+          }
+        }
+      }
+    },
+    "Le clonage a échoué" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clone failed"
+          }
+        }
+      }
+    },
+    "Le dépôt a été copié sur ce Mac, mais Luina Harness n’a pas pu l’enregistrer dans vos projets. Rien n’a été supprimé. Utilisez « Ajouter un dossier existant… » pour l’ajouter." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The repository was copied to this Mac, but Luina Harness could not save it in your projects. Nothing was deleted. Use “Add an Existing Folder…” to add it."
+          }
+        }
+      }
+    },
+    "Le dépôt sera copié dans « %@/%@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The repository will be copied to “%@/%@”."
+          }
+        }
+      }
+    },
+    "Le dossier « %@ » existe déjà dans « %@ » et n’est pas vide. Luina Harness ne l’écrase jamais et ne l’a pas modifié. Choisissez un autre nom ou un autre dossier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder “%@” already exists in “%@” and is not empty. Luina Harness never overwrites it and did not change it. Choose another name or another folder."
+          }
+        }
+      }
+    },
+    "Le dossier choisi contient un autre dépôt (github.com/%@/%@). Choisissez le dossier de « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The chosen folder contains another repository (github.com/%@/%@). Choose the folder of “%@”."
+          }
+        }
+      }
+    },
+    "Le dossier choisi est déjà utilisé par le projet « %@ ». Un même dossier ne peut être ajouté qu’une fois." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The chosen folder is already used by the project “%@”. A folder can only be added once."
+          }
+        }
+      }
+    },
+    "Le dossier de destination existe déjà" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The destination folder already exists"
+          }
+        }
+      }
+    },
+    "Le dossier incomplet a été supprimé." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The incomplete folder was deleted."
+          }
+        }
+      }
+    },
+    "Le dossier n’est pas accessible." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder is not accessible."
+          }
+        }
+      }
+    },
+    "Le jeton est vide ou mal formé." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The token is empty or malformed."
+          }
+        }
+      }
+    },
+    "Le jeton GitHub n’a pas pu être lu dans le Trousseau. Vérifiez-le dans Réglages > GitHub, puis réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The GitHub token could not be read from the Keychain. Check it in Settings > GitHub, then try again."
+          }
+        }
+      }
+    },
+    "Le jeton GitHub n’a pas pu être utilisé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The GitHub token could not be used"
+          }
+        }
+      }
+    },
+    "Le projet « %@ » a été retiré de Luina Harness. Cette conversation est conservée, sans projet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project “%@” was removed from Luina Harness. This conversation is kept, without a project."
+          }
+        }
+      }
+    },
+    "Le projet « %@ » disparaît de la liste. Aucun fichier n’est supprimé : son dossier reste intact sur votre Mac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project “%@” disappears from the list. No file is deleted: its folder stays intact on your Mac."
+          }
+        }
+      }
+    },
+    "Le projet disparaît de la liste. Aucun fichier n’est supprimé : le dossier « %@ » reste intact sur votre Mac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project disappears from the list. No file is deleted: the folder “%@” stays intact on your Mac."
+          }
+        }
+      }
+    },
+    "Le projet disparaît de la liste. Luina Harness ne supprime aucun fichier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project disappears from the list. Luina Harness does not delete any file."
+          }
+        }
+      }
+    },
+    "Le projet n’a pas pu être ajouté" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project could not be added"
+          }
+        }
+      }
+    },
+    "Le projet pointe maintenant vers « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project now points to “%@”."
+          }
+        }
+      }
+    },
+    "Le service d’assistance n’a pas confirmé la suppression du dossier incomplet ; s’il subsiste, il commence par « .hub-partial- » dans « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The helper service did not confirm that the incomplete folder was deleted; if it is still there, it starts with “.hub-partial-” in “%@”."
+          }
+        }
+      }
+    },
+    "Le service d’assistance n’est pas disponible dans cette version" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The helper service is not available in this version"
+          }
+        }
+      }
+    },
+    "Le Trousseau a refusé l’enregistrement de la clé." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Keychain refused to store the key."
+          }
+        }
+      }
+    },
+    "Le Trousseau a refusé l’enregistrement du jeton." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Keychain refused to save the token."
+          }
+        }
+      }
+    },
+    "Les %lld conversations rattachées sont conservées dans le Chat, sans projet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %lld attached conversations are kept in Chat, without a project."
+          }
+        }
+      }
+    },
+    "Les clés d’API sont enregistrées dans le Trousseau de ce Mac. Luina Harness ne les affiche jamais en entier et ne les envoie qu’au fournisseur concerné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API keys are stored in this Mac’s Keychain. Luina Harness never shows them in full and only sends them to the provider concerned."
+          }
+        }
+      }
+    },
+    "Les conversations existantes gardent l’ancien identifiant." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Existing conversations keep the old identifier."
+          }
+        }
+      }
+    },
+    "Les conversations qui utilisent ce modèle le conservent. Il disparaît seulement de la liste ; vous pourrez le rajouter plus tard." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversations that use this model keep it. It only disappears from the list; you can add it again later."
+          }
+        }
+      }
+    },
+    "Les dépôts déjà clonés ne sont pas touchés. Vous ne pourrez plus cloner de dépôts privés." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repositories already cloned are not affected. You will no longer be able to clone private repositories."
+          }
+        }
+      }
+    },
+    "Les dépôts privés demandent un compte GitHub :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Private repositories need a GitHub account:"
+          }
+        }
+      }
+    },
+    "Les messages de cette conversation seront supprimés de ce Mac. Cette action est définitive." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This conversation’s messages will be deleted from this Mac. This cannot be undone."
+          }
+        }
+      }
+    },
+    "Les outils en ligne de commande d’Apple sont requis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple’s command line tools are required"
+          }
+        }
+      }
+    },
+    "limite atteinte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "limit reached"
+          }
+        }
+      }
+    },
+    "Limite d’utilisation atteinte" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usage Limit Reached"
+          }
+        }
+      }
+    },
+    "Limitez l’accès aux seuls dépôts privés que vous voulez cloner." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit access to only the private repositories you want to clone."
+          }
+        }
+      }
+    },
+    "Lire le chemin complet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read full path"
+          }
+        }
+      }
+    },
+    "Liste actualisée le %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List refreshed on %@."
+          }
+        }
+      }
+    },
+    "Liste actualisée, %lld modèles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "List refreshed, %lld model"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "List refreshed, %lld models"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Liste actualisée, %lld modèle"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Liste actualisée, %lld modèles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Liste de secours : le fournisseur n’a pas répondu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fallback list: the provider did not respond."
+          }
+        }
+      }
+    },
+    "Liste des conversations" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation list"
+          }
+        }
+      }
+    },
+    "Liste des projets" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project list"
+          }
+        }
+      }
+    },
+    "Liste développée" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List expanded"
+          }
+        }
+      }
+    },
+    "Liste non actualisée" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List not refreshed"
+          }
+        }
+      }
+    },
+    "Liste non actualisée : %@. Dernière liste du %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List not refreshed: %@. Last list from %@."
+          }
+        }
+      }
+    },
+    "Liste non actualisée : dernière liste enregistrée." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List not refreshed: last saved list shown."
+          }
+        }
+      }
+    },
+    "Liste réduite" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List collapsed"
+          }
+        }
+      }
+    },
+    "Lue dans le dossier, en lecture seule. Luina Harness ne la modifie pas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read from the folder, read-only. Luina Harness does not change it."
+          }
+        }
+      }
+    },
+    "Luina Harness" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness"
+          }
+        }
+      }
+    },
+    "Luina Harness a perdu la connexion avec son service d’assistance pendant le clonage de « %@ ». Le clonage est interrompu et rien n’a été ajouté à vos projets. Le dossier incomplet sera nettoyé au prochain démarrage du service ; Luina Harness ne le supprime pas lui-même, et ne dit « supprimé » qu’une fois le nettoyage confirmé. Vous n’avez rien à faire dessus : il commence par « .hub-partial- » dans « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness lost its connection to its helper service while cloning “%@”. The clone is interrupted and nothing was added to your projects. The incomplete folder will be cleaned up when the service next starts; Luina Harness does not delete it itself, and only says “deleted” once the cleanup is confirmed. There is nothing for you to do with it: it starts with “.hub-partial-” in “%@”."
+          }
+        }
+      }
+    },
+    "Luina Harness n’a pas pu ouvrir sa base locale. Elle n’a pas été modifiée ni remplacée." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness could not open its local database. It was not modified or replaced."
+          }
+        }
+      }
+    },
+    "Luina Harness n’a pas pu sauvegarder votre base locale avant de la mettre à jour. La mise à jour n’a pas été tentée : vos conversations et vos projets sont intacts sur ce Mac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness could not back up your local database before updating it. The update was not attempted: your conversations and projects are intact on this Mac."
+          }
+        }
+      }
+    },
+    "Luina Harness n’a pas pu supprimer le dossier incomplet « %@ ». Vous pouvez le placer à la corbeille depuis le Finder." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness could not delete the incomplete folder “%@”. You can move it to the Trash from the Finder."
+          }
+        }
+      }
+    },
+    "Luina Harness n’ajoute que des dossiers qui contiennent un dépôt Git. Choisissez le dossier du dépôt lui-même, pas un dossier qui le contient." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness only adds folders that contain a Git repository. Choose the repository’s own folder, not a folder that contains it."
+          }
+        }
+      }
+    },
+    "Luina Harness ne parvient pas à joindre son service d’assistance. Cloner un dépôt et ajouter un dossier sont indisponibles. Vos projets et vos conversations restent consultables." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness cannot reach its helper service. Cloning a repository and adding a folder are unavailable. Your projects and conversations remain viewable."
+          }
+        }
+      }
+    },
+    "Luina Harness ne peut pas utiliser ce dossier. Choisissez un autre dossier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness cannot use this folder. Choose another folder."
+          }
+        }
+      }
+    },
+    "Luina Harness ne trouve plus le dossier de ce projet. Il a peut-être été déplacé, renommé ou supprimé, un disque externe est peut-être déconnecté, ou Luina Harness n’y a plus accès. Vos conversations rattachées sont conservées." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness can no longer find this project’s folder. It may have been moved, renamed or deleted, an external disk may be disconnected, or Luina Harness may no longer have access to it. Your attached conversations are kept."
+          }
+        }
+      }
+    },
+    "Luina Harness retient l’emplacement de ce dossier. Aucun fichier n’est copié, déplacé ou modifié." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness remembers this folder’s location. No file is copied, moved or changed."
+          }
+        }
+      }
+    },
+    "Luina Harness s’est arrêté pendant le clonage de « %@ ». Le dossier incomplet est nettoyé par le service d’assistance ; il commence par « .hub-partial- » dans « %@ »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness stopped while cloning “%@”. The incomplete folder is cleaned up by the helper service; it starts with “.hub-partial-” in “%@”."
+          }
+        }
+      }
+    },
+    "Luina Harness télécharge une copie du dépôt GitHub dans un dossier de ce Mac. Luina Harness n’envoie pas le contenu du dépôt aux modèles d’IA. Si vous lancez ensuite un agent, le CLI Claude Code enverra à Anthropic ce qu’il lit." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness downloads a copy of the GitHub repository into a folder on this Mac. Luina Harness does not send the repository’s contents to AI models. If you later run an agent, the Claude Code CLI will send what it reads to Anthropic."
+          }
+        }
+      }
+    },
+    "Luina Harness utilise une base temporaire : vos conversations ne seront pas conservées à la fermeture." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luina Harness is using a temporary database: your conversations will not be kept when you quit."
+          }
+        }
+      }
+    },
+    "Mails" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mail"
+          }
+        }
+      }
+    },
+    "masqué" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hidden"
+          }
+        }
+      }
+    },
+    "Masqué" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hidden"
+          }
+        }
+      }
+    },
+    "Masquer l’inspecteur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide Inspector"
+          }
+        }
+      }
+    },
+    "Masquer l’inspecteur (⌥⌘I)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide Inspector (⌥⌘I)"
+          }
+        }
+      }
+    },
+    "Message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message"
+          }
+        }
+      }
+    },
+    "Messages" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messages"
+          }
+        }
+      }
+    },
+    "Messages de la conversation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation messages"
+          }
+        }
+      }
+    },
+    "Mise à jour des données impossible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot update your data"
+          }
+        }
+      }
+    },
+    "Mise à jour requise : relancez Luina Harness" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update required: relaunch Luina Harness"
+          }
+        }
+      }
+    },
+    "Modèle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model"
+          }
+        }
+      }
+    },
+    "Modèle : %@. Changer de modèle pour cette conversation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model: %@. Change the model for this conversation"
+          }
+        }
+      }
+    },
+    "Modèle %@ affiché" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model %@ shown"
+          }
+        }
+      }
+    },
+    "Modèle %@ ajouté à %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model %@ added to %@"
+          }
+        }
+      }
+    },
+    "Modèle %@ masqué" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model %@ hidden"
+          }
+        }
+      }
+    },
+    "Modèle %@ modifié" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model %@ edited"
+          }
+        }
+      }
+    },
+    "Modèle %@ supprimé" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model %@ deleted"
+          }
+        }
+      }
+    },
+    "Modèle introuvable chez %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model not found at %@"
+          }
+        }
+      }
+    },
+    "Modèle masqué" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hidden model"
+          }
+        }
+      }
+    },
+    "Modèle supprimé" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted model"
+          }
+        }
+      }
+    },
+    "Modèles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Models"
+          }
+        }
+      }
+    },
+    "Modèles %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ models"
+          }
+        }
+      }
+    },
+    "Modèles, %@. %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Models, %@. %@"
+          }
+        }
+      }
+    },
+    "Modification en cours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editing"
+          }
+        }
+      }
+    },
+    "Modifier ce modèle…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit This Model…"
+          }
+        }
+      }
+    },
+    "Modifier l’adresse…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Address…"
+          }
+        }
+      }
+    },
+    "Modifier la clé, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit key, %@"
+          }
+        }
+      }
+    },
+    "Modifier la clé…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Key…"
+          }
+        }
+      }
+    },
+    "Modifier la destination…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change Destination…"
+          }
+        }
+      }
+    },
+    "Modifier le jeton, GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit the token, GitHub"
+          }
+        }
+      }
+    },
+    "Modifier le jeton…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Token…"
+          }
+        }
+      }
+    },
+    "Modifier le modèle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit model"
+          }
+        }
+      }
+    },
+    "Modifier le modèle…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Model…"
+          }
+        }
+      }
+    },
+    "Nom d’affichage (facultatif)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display name (optional)"
+          }
+        }
+      }
+    },
+    "Nom d’affichage, facultatif" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display name, optional"
+          }
+        }
+      }
+    },
+    "Nom du dépôt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repository name"
+          }
+        }
+      }
+    },
+    "Nom du projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project name"
+          }
+        }
+      }
+    },
+    "Non configuré" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set up"
+          }
+        }
+      }
+    },
+    "Non configurée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not configured"
+          }
+        }
+      }
+    },
+    "Non proposé dans le Chat : aucune clé" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not offered in Chat: no key"
+          }
+        }
+      }
+    },
+    "Non testée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not tested"
+          }
+        }
+      }
+    },
+    "Non traité par %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not processed by %@"
+          }
+        }
+      }
+    },
+    "Non vérifié" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not verified"
+          }
+        }
+      }
+    },
+    "Non vérifiée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverified"
+          }
+        }
+      }
+    },
+    "Notes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes"
+          }
+        }
+      }
+    },
+    "Nouveau jeton d’accès" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New access token"
+          }
+        }
+      }
+    },
+    "Nouvelle clé d’API" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New API Key"
+          }
+        }
+      }
+    },
+    "Nouvelle conversation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Conversation"
+          }
+        }
+      }
+    },
+    "Nouvelle conversation (⌘N)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New conversation (⌘N)"
+          }
+        }
+      }
+    },
+    "Nouvelle conversation dans ce projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Conversation in This Project"
+          }
+        }
+      }
+    },
+    "Nouvelle conversation dans le projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Conversation in Project"
+          }
+        }
+      }
+    },
+    "Nouvelle conversation dans le projet (⇧⌘N)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New conversation in project (⇧⌘N)"
+          }
+        }
+      }
+    },
+    "Obtenir une clé chez %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get a key from %@"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Où trouver ma clé %@ ?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where do I find my %@ key?"
+          }
+        }
+      }
+    },
+    "Ouvre la conversation dans le Chat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the conversation in Chat"
+          }
+        }
+      }
+    },
+    "Ouvre la fenêtre Réglages (⌘,)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the Settings window (⌘,)"
+          }
+        }
+      }
+    },
+    "Ouvre la fenêtre Réglages, ⌘," : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the Settings window, ⌘,"
+          }
+        }
+      }
+    },
+    "Ouvre la page d’aide dans le navigateur" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the help page in your browser"
+          }
+        }
+      }
+    },
+    "Ouvre la page de GitHub dans le navigateur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the GitHub page in the browser"
+          }
+        }
+      }
+    },
+    "Ouvrez les réglages de jetons d’accès personnels sur GitHub (bouton ci-dessous)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the personal access token settings on GitHub (button below)."
+          }
+        }
+      }
+    },
+    "Ouvrir Comptes IA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open AI Accounts"
+          }
+        }
+      }
+    },
+    "Ouvrir le projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Project"
+          }
+        }
+      }
+    },
+    "Ouvrir le projet « %@ »" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Project “%@”"
+          }
+        }
+      }
+    },
+    "Ouvrir le Terminal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Terminal"
+          }
+        }
+      }
+    },
+    "Ouvrir Réglages > Comptes IA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings > AI Accounts"
+          }
+        }
+      }
+    },
+    "Ouvrir Réglages > GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings > GitHub"
+          }
+        }
+      }
+    },
+    "Par défaut : l’identifiant" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default: the identifier"
+          }
+        }
+      }
+    },
+    "Par quoi commençons-nous ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What shall we start with?"
+          }
+        }
+      }
+    },
+    "pas de connexion Internet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no Internet connection"
+          }
+        }
+      }
+    },
+    "Pour cloner un dépôt, Luina Harness utilise Git, qui fait partie des outils en ligne de commande d’Apple. Ils ne sont pas installés sur ce Mac. Ouvrez le Terminal, tapez %@ et suivez les étapes d’Apple, puis revenez ici. Luina Harness n’installe rien à votre place. Ajouter un dossier existant reste possible." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To clone a repository, Luina Harness uses Git, which is part of Apple’s command line tools. They are not installed on this Mac. Open Terminal, type %@ and follow Apple’s steps, then come back here. Luina Harness does not install anything for you. Adding an existing folder remains possible."
+          }
+        }
+      }
+    },
+    "Préparation du dossier" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparing the folder"
+          }
+        }
+      }
+    },
+    "Prochaine tentative possible vers %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next attempt possible around %@."
+          }
+        }
+      }
+    },
+    "Progression du clonage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clone progress"
+          }
+        }
+      }
+    },
+    "Projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project"
+          }
+        }
+      }
+    },
+    "Projet : %@. Changer de projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project: %@. Change project"
+          }
+        }
+      }
+    },
+    "Projet : aucun. Rattacher à un projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project: none. Attach to a project"
+          }
+        }
+      }
+    },
+    "projet %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "project %@"
+          }
+        }
+      }
+    },
+    "Projet %@ ajouté" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project %@ added"
+          }
+        }
+      }
+    },
+    "Projet %@ cloné" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project %@ cloned"
+          }
+        }
+      }
+    },
+    "Projet %@ retiré. %@ conservées." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project %@ removed. %@ kept."
+          }
+        }
+      }
+    },
+    "projet %@, dossier introuvable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "project %@, folder not found"
+          }
+        }
+      }
+    },
+    "Projet renommé : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project renamed: %@"
+          }
+        }
+      }
+    },
+    "Projets" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Projects"
+          }
+        }
+      }
+    },
+    "Quitter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit"
+          }
+        }
+      }
+    },
+    "Quitter et annuler le clonage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit and Cancel Clone"
+          }
+        }
+      }
+    },
+    "Quitter Luina Harness" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit Luina Harness"
+          }
+        }
+      }
+    },
+    "Raccourci : ⌘," : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shortcut: ⌘,"
+          }
+        }
+      }
+    },
+    "Rattacher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attach"
+          }
+        }
+      }
+    },
+    "Rattacher à un projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attach to a Project"
+          }
+        }
+      }
+    },
+    "Rattacher à un projet…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attach to a Project…"
+          }
+        }
+      }
+    },
+    "Rechercher dans les conversations" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Conversations"
+          }
+        }
+      }
+    },
+    "Rechercher dans les conversations (⌘F)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Conversations (⌘F)"
+          }
+        }
+      }
+    },
+    "Rechercher dans les projets" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Projects"
+          }
+        }
+      }
+    },
+    "Rechercher dans les projets (⌘F)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search projects (⌘F)"
+          }
+        }
+      }
+    },
+    "Rechercher dans les projets, indisponible : aucun projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search projects, unavailable: no projects"
+          }
+        }
+      }
+    },
+    "Recommencer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Over"
+          }
+        }
+      }
+    },
+    "Réduire la liste des conversations" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collapse Conversation List"
+          }
+        }
+      }
+    },
+    "Réduire la liste des conversations (⌥⌘L)" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collapse Conversation List (⌥⌘L)"
+          }
+        }
+      }
+    },
+    "Réessayer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        }
+      }
+    },
+    "Réessayer la connexion" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry Connection"
+          }
+        }
+      }
+    },
+    "Réessayer la dernière réponse" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try the last response again"
+          }
+        }
+      }
+    },
+    "Réessayer le test" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry Test"
+          }
+        }
+      }
+    },
+    "Réessayer le test, GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry test, GitHub"
+          }
+        }
+      }
+    },
+    "Réglages" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Réglages…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings…"
+          }
+        }
+      }
+    },
+    "rejeté au dernier envoi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rejected on last send"
+          }
+        }
+      }
+    },
+    "Rejeté par %@ au dernier envoi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejected by %@ on last send"
+          }
+        }
+      }
+    },
+    "Relocaliser" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relocate"
+          }
+        }
+      }
+    },
+    "Relocaliser…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relocate…"
+          }
+        }
+      }
+    },
+    "Renommer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
+          }
+        }
+      }
+    },
+    "Renommer le projet…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Project…"
+          }
+        }
+      }
+    },
+    "Réponse incomplète" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incomplete response"
+          }
+        }
+      }
+    },
+    "Réponse terminée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Response complete"
+          }
+        }
+      }
+    },
+    "Résultats de recherche, %lld conversations" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Search results, %lld conversation"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Search results, %lld conversations"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Résultats de recherche, %lld conversation"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Résultats de recherche, %lld conversations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Résultats de recherche, %lld projets" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Search results, %lld project"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Search results, %lld projects"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Résultats de recherche, %lld projet"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Résultats de recherche, %lld projets"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Retirer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
+    "Retirer « %@ » de Luina Harness ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove “%@” from Luina Harness?"
+          }
+        }
+      }
+    },
+    "Retirer de la liste" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from List"
+          }
+        }
+      }
+    },
+    "Retirer le projet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Project"
+          }
+        }
+      }
+    },
+    "Retirer le projet…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Project…"
+          }
+        }
+      }
+    },
+    "Sections" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sections"
+          }
+        }
+      }
+    },
+    "Service d’assistance injoignable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helper service unreachable"
+          }
+        }
+      }
+    },
+    "Si cela se reproduit, les détails sont enregistrés dans les journaux de Luina Harness, sans aucun jeton." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If it happens again, the details are recorded in Luina Harness’s logs, without any token."
+          }
+        }
+      }
+    },
+    "Si vous quittez maintenant, le clonage est annulé et le service d’assistance supprimera le dossier incomplet, au plus tard au prochain démarrage. Vous pourrez recommencer plus tard." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you quit now, the clone is cancelled and the helper service will delete the incomplete folder, at the latest the next time it starts. You can start over later."
+          }
+        }
+      }
+    },
+    "Statut : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status: %@"
+          }
+        }
+      }
+    },
+    "Supprimer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Supprimer « %@ » ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”?"
+          }
+        }
+      }
+    },
+    "Supprimer la clé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Key"
+          }
+        }
+      }
+    },
+    "Supprimer la clé d’API %@ ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the %@ API key?"
+          }
+        }
+      }
+    },
+    "Supprimer la clé, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete key, %@"
+          }
+        }
+      }
+    },
+    "Supprimer la clé…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Key…"
+          }
+        }
+      }
+    },
+    "Supprimer la conversation…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Conversation…"
+          }
+        }
+      }
+    },
+    "Supprimer le jeton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Token"
+          }
+        }
+      }
+    },
+    "Supprimer le jeton GitHub se terminant par %@ ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the GitHub token ending in %@?"
+          }
+        }
+      }
+    },
+    "Supprimer le jeton, GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the token, GitHub"
+          }
+        }
+      }
+    },
+    "Supprimer le jeton…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Token…"
+          }
+        }
+      }
+    },
+    "Supprimer le modèle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete model"
+          }
+        }
+      }
+    },
+    "Supprimer le modèle « %@ » ?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the model “%@”?"
+          }
+        }
+      }
+    },
+    "Supprimer le modèle…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Model…"
+          }
+        }
+      }
+    },
+    "Supprimer…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete…"
+          }
+        }
+      }
+    },
+    "Téléchargement des fichiers" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading files"
+          }
+        }
+      }
+    },
+    "terminé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "done"
+          }
+        }
+      }
+    },
+    "Test en cours…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testing…"
+          }
+        }
+      }
+    },
+    "Tester la connexion" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test Connection"
+          }
+        }
+      }
+    },
+    "Tester la connexion, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test connection, %@"
+          }
+        }
+      }
+    },
+    "Tester la connexion, GitHub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test the connection, GitHub"
+          }
+        }
+      }
+    },
+    "Un compte GitHub n’est nécessaire que pour cloner des dépôts privés. Les dépôts publics se clonent sans compte. Le jeton est enregistré dans le Trousseau de ce Mac ; Luina Harness ne l’affiche jamais en entier et ne l’envoie qu’à GitHub." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A GitHub account is only needed to clone private repositories. Public repositories can be cloned without an account. The token is saved in this Mac’s Keychain; Luina Harness never shows it in full and only sends it to GitHub."
+          }
+        }
+      }
+    },
+    "Un projet est un dépôt GitHub copié dans un dossier de ce Mac. Clonez un dépôt, ou ajoutez un dossier déjà présent, puis rattachez-y vos conversations." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A project is a GitHub repository copied into a folder on this Mac. Clone a repository, or add a folder that is already there, then attach your conversations to it."
+          }
+        }
+      }
+    },
+    "Une erreur est survenue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An Error Occurred"
+          }
+        }
+      }
+    },
+    "Une erreur inattendue est survenue. Vérifiez l’adresse et votre connexion, puis réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An unexpected error occurred. Check the address and your connection, then try again."
+          }
+        }
+      }
+    },
+    "Valide" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valid"
+          }
+        }
+      }
+    },
+    "Vérification de la clé auprès de %@… (10 s maximum)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking the key with %@… (10 s maximum)"
+          }
+        }
+      }
+    },
+    "Vérification du service d’assistance en cours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking the helper service"
+          }
+        }
+      }
+    },
+    "Vérifier à nouveau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Again"
+          }
+        }
+      }
+    },
+    "Vérifiez votre connexion Internet, puis réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your Internet connection, then try again."
+          }
+        }
+      }
+    },
+    "Vos conversations apparaîtront ici." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your conversations will appear here."
+          }
+        }
+      }
+    },
+    "Vos données ont été restaurées à l’identique : rien n’est perdu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data was restored exactly as it was: nothing is lost."
+          }
+        }
+      }
+    },
+    "Vos projets apparaîtront ici." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your projects will appear here."
+          }
+        }
+      }
+    },
+    "Vous avez annulé le clonage. Le dossier incomplet « %@ » a été supprimé de ce Mac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You cancelled the clone. The incomplete folder “%@” was deleted from this Mac."
+          }
+        }
+      }
+    },
+    "Vous pouvez continuer à utiliser Luina Harness pendant le clonage. Le projet s’ouvrira dès qu’il sera prêt. Annuler arrête le clonage et demande au service d’assistance de supprimer le dossier incomplet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can keep using Luina Harness while cloning. The project will open as soon as it is ready. Cancelling stops the clone and asks the helper service to delete the incomplete folder."
+          }
+        }
+      }
+    },
+    "Vous pouvez quitter pour réessayer, ou continuer avec une base temporaire : ce que vous ferez dans cette session ne sera pas conservé." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can quit and try again, or continue with a temporary database: what you do in this session will not be kept."
+          }
+        }
+      }
+    },
+    "Vous, %@. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You, %@. %@"
+          }
+        }
+      }
+    },
+    "Vous, %@. %@. Non traité par %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You, %@. %@. Not processed by %@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

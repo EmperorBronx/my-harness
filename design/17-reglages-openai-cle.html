@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Réglages : ajout d’une clé OpenAI (saisie, test, valide, refusée)</title>
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage wide">
+  <div class="stage-head" style="max-width:1320px">
+    <h1>17 - Réglages &gt; Comptes IA : ajout d’une clé OpenAI</h1>
+    <p>Premier ajout, même parcours qu’Anthropic et Gemini. Quatre états du bloc OpenAI, présentés seuls. Le test précède l’enregistrement : une clé refusée n’est jamais conservée.</p>
+  </div>
+
+  <div class="duo">
+
+    <figure class="fig">
+      <figcaption><strong>A. Saisie.</strong> Focus dans le champ sécurisé ; « Enregistrer et tester » désactivé tant que le champ est vide.</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, saisie">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body">
+          <section class="provider" aria-labelledby="a-t">
+            <header><span class="logo" aria-hidden="true">O</span><h2 id="a-t">OpenAI</h2><span class="badge">Ajout en cours</span></header>
+            <div class="row">
+              <label for="a-key">Clé d’API</label>
+              <div>
+                <div class="field is-focus"><input id="a-key" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="sk-exemple-0000" aria-describedby="a-help"></div>
+                <p class="help" id="a-help">Collez la clé complète ; elle commence en général par « sk- ». Une clé d’API OpenAI est distincte d’un abonnement ChatGPT. Elle ne sera enregistrée qu’une fois le test réussi.</p>
+                <button class="btn btn-link" type="button" style="margin-top:2px;padding-left:0" aria-label="Où trouver ma clé OpenAI ? Ouvre la page d’aide dans le navigateur">Où trouver ma clé ?</button>
+              </div>
+            </div>
+            <div class="row stack"><div class="actions" style="justify-content:flex-end"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="button">Enregistrer et tester</button></div></div>
+          </section>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>B. Test en cours.</strong> Champ et boutons de mutation désactivés ; seul « Annuler le test » reste actif. 10 s maximum.</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, test en cours">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body">
+          <section class="provider" aria-labelledby="b-t">
+            <header><span class="logo" aria-hidden="true">O</span><h2 id="b-t">OpenAI</h2><span class="badge badge-busy"><span class="spinner" aria-hidden="true"></span>Test en cours…</span></header>
+            <div class="row">
+              <label for="b-key">Clé d’API</label>
+              <div class="field is-readonly"><input id="b-key" type="password" value="sk-exemple-0000" disabled aria-disabled="true"></div>
+            </div>
+            <div class="row stack">
+              <div class="result result-busy" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>Vérification de la clé auprès d’OpenAI… (10 s maximum). La clé n’est enregistrée qu’une fois le test réussi.</span></div>
+              <div class="actions" style="justify-content:flex-end"><button class="btn" type="button" aria-disabled="true" disabled>Enregistrer et tester</button><button class="btn" type="button">Annuler le test</button></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>C. Valide.</strong> Clé enregistrée dans le Trousseau, affichage masqué, liste des modèles récupérée.</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, clé valide">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body">
+          <section class="provider" aria-labelledby="c-t">
+            <header><span class="logo" aria-hidden="true">O</span><h2 id="c-t">OpenAI</h2><span class="badge badge-ok"><i class="glyph" aria-hidden="true" style="width:auto">✓</i>Valide</span></header>
+            <div class="row"><span class="row-label">Clé d’API</span><span class="value" role="text" aria-label="Clé d’API enregistrée, se terminant par t, 4, Z, k">••••••••••••••••t4Zk</span></div>
+            <div class="row stack">
+              <div class="result result-ok" role="status"><i class="glyph" aria-hidden="true" style="width:auto">✓</i><span><strong>Connexion réussie.</strong> Testée aujourd’hui à 11:08. 14 modèles récupérés.</span></div>
+              <div class="actions"><button class="btn" type="button">Tester la connexion</button><button class="btn" type="button">Modifier la clé…</button><button class="btn btn-danger" type="button">Supprimer la clé…</button></div>
+            </div>
+            <div class="models"><div class="models-head"><div class="grow"><button class="disclosure" type="button" aria-expanded="false"><span class="chev" aria-hidden="true">▸</span>Modèles</button><p class="meta">14 modèles, aucun ajouté manuellement</p></div><button class="btn" type="button">Ajouter un modèle…</button></div></div>
+          </section>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><strong>D. Clé refusée.</strong> Rien n’est enregistré ; le bloc reste en saisie, le message est sous le champ, le focus y revient.</figcaption>
+      <div class="settings" role="group" aria-label="Fenêtre Réglages, clé refusée">
+        <div class="settings-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="tabs" role="tablist" aria-label="Réglages"><button class="tab" role="tab" aria-selected="true" type="button"><i class="glyph" aria-hidden="true">◆</i>Comptes IA</button></div><span></span></div>
+        <div class="settings-body">
+          <section class="provider" aria-labelledby="d-t">
+            <header><span class="logo" aria-hidden="true">O</span><h2 id="d-t">OpenAI</h2><span class="badge">Ajout en cours</span></header>
+            <div class="row">
+              <label for="d-key">Clé d’API</label>
+              <div>
+                <div class="field is-focus is-error"><input id="d-key" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="sk-exemple-0000" aria-invalid="true" aria-describedby="d-err d-help"></div>
+                <div class="result result-err" id="d-err" role="alert" style="margin-top:var(--s-2)"><i class="glyph" aria-hidden="true" style="width:auto">⚠</i><span><strong>Clé refusée par OpenAI.</strong> Elle n’a pas été enregistrée. Vérifiez que la clé est complète et qu’elle n’a pas été révoquée, puis corrigez-la.</span></div>
+                <p class="help" id="d-help">Collez la clé complète ; elle commence en général par « sk- ».</p>
+              </div>
+            </div>
+            <div class="row stack"><div class="actions" style="justify-content:flex-end"><button class="btn" type="button">Annuler</button><button class="btn btn-primary" type="button">Enregistrer et tester</button></div></div>
+          </section>
+        </div>
+      </div>
+    </figure>
+
+  </div>
+
+  <div class="notes" style="max-width:1320px">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Identique aux écrans 11 et 12 pour Anthropic et Gemini : champ sécurisé « Clé d’API » (aide liée en description), aucun bouton « afficher », correction automatique et majuscules automatiques désactivées, coller autorisé, jamais de clé en clair ni dans le presse-papiers, l’accessibilité ou les journaux. Seuls les 4 derniers caractères sont lus, épelés.</li>
+      <li>Libellé du badge pendant le premier ajout : « Ajout en cours » (extension du libellé « Modification en cours » de la SPEC, qui reste utilisé pour le remplacement d’une clé existante). Le format « sk- » est une aide, jamais une règle bloquante.</li>
+      <li>Annonces VoiceOver : début du test « Test de la connexion OpenAI en cours » (polite) ; succès « OpenAI : connexion réussie, 14 modèles » ; échec « OpenAI : clé refusée, non enregistrée » (alerte) ; le focus revient au champ en cas d’échec, sur « Tester la connexion » en cas de succès.</li>
+      <li>Échec réseau ou délai pendant un premier ajout : même zone que D, texte « Impossible de tester : pas de connexion Internet. La clé n’a pas été enregistrée. » ou « OpenAI n’a pas répondu dans les 10 secondes. Réessayez. », badge inchangé (jamais « Invalide »). Le champ conserve la saisie tant que la fenêtre reste ouverte.</li>
+      <li>Si le test réussit mais que la récupération de la liste échoue : la clé est enregistrée (statut Valide), la section Modèles affiche « Liste indisponible, réessayez » et le bouton « Actualiser la liste ».</li>
+      <li>Une clé déjà enregistrée qui devient invalide suit l’écran 10 (badge Invalide, « Modifier la clé… » en bouton principal) ; modification et suppression : écrans 11 et 12.</li>
+      <li>Reduce Motion : spinners remplacés par un anneau fixe ; Reduce Transparency et clair/sombre : aucun élément nouveau n’utilise de verre (couche de contenu).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

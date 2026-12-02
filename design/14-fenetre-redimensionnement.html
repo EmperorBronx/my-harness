@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Fenêtre à la taille minimale et redimensionnement</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+<style>.gap { height: var(--s-6); }</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>14 - Redimensionnement : taille minimale 900 x 600</h1>
+    <p>(a) Taille minimale, inspecteur auto-masqué. (b) Même taille, barre latérale masquée (⌃⌘S) pour gagner de la place.</p>
+  </div>
+
+  <div class="window is-compact" role="group" aria-label="Fenêtre Luina Harness à la taille minimale, barre latérale visible">
+    <aside class="sidebar" style="--s-2:.5rem">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main">
+      <section class="list-pane" aria-label="Conversations">
+        <div class="pane-head"><h2>Conversations</h2><button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="conv-list">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Plan de migration SwiftData</span><time>10:42</time><span class="conv-snippet">Voici un plan en trois temps…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Idées pour le second cerveau</span><time>Hier</time><span class="conv-snippet">Trois pistes : liens bidirectionnels…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Pro</span></button></li>
+        </ul>
+      </section>
+      <section class="conv-pane" aria-label="Conversation">
+        <div class="pane-head conv-head"><h1 class="truncate">Plan de migration SwiftData</h1><button class="btn model-btn" type="button"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button><button class="btn btn-icon" type="button" aria-label="Afficher l’inspecteur"><span class="glyph" aria-hidden="true">◫</span></button></div>
+        <div class="transcript"><div class="thread"><article class="msg-user"><p>Propose-moi un plan de migration.</p></article><article class="msg-ai"><div class="who"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</div><p>Voici un plan en trois temps : inventaire, double lecture, puis bascule par lots.</p></article></div></div>
+        <div class="composer-wrap"><form class="composer"><label class="sr-only" for="m14a">Message</label><textarea id="m14a" rows="1" placeholder="Écrire un message…"></textarea><button class="btn-send" type="submit" aria-label="Envoyer le message" disabled><span aria-hidden="true">↑</span></button></form></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="gap"></div>
+
+  <div class="window is-compact" style="grid-template-columns:1fr" role="group" aria-label="Fenêtre Luina Harness à la taille minimale, barre latérale masquée">
+    <div class="main" style="grid-template-columns:var(--list-w) 1fr">
+      <section class="list-pane" aria-label="Conversations">
+        <div class="pane-head"><span style="width:60px" aria-hidden="true"></span><h2>Conversations</h2><button class="btn btn-icon" type="button" aria-label="Nouvelle conversation"><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="conv-list">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Plan de migration SwiftData</span><time>10:42</time><span class="conv-snippet">Voici un plan en trois temps…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+        </ul>
+      </section>
+      <section class="conv-pane" aria-label="Conversation">
+        <div class="pane-head conv-head"><h1 class="truncate">Plan de migration SwiftData</h1><button class="btn model-btn" type="button"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button></div>
+        <div class="transcript"><div class="thread"><article class="msg-user"><p>Propose-moi un plan de migration.</p></article></div></div>
+        <div class="composer-wrap"><form class="composer"><label class="sr-only" for="m14b">Message</label><textarea id="m14b" rows="1" placeholder="Écrire un message…"></textarea><button class="btn-send" type="submit" aria-label="Envoyer le message" disabled><span aria-hidden="true">↑</span></button></form></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Règles de redimensionnement</h2>
+    <ul>
+      <li>Taille minimale de fenêtre : 900 x 600 pt. Taille par défaut au premier lancement : 1280 x 800 (hypothèse), centrée.</li>
+      <li>Largeurs : barre latérale 200 à 280 (idéal 220) ; liste des conversations 260 à 360 (idéal 300) ; conversation 440 minimum, lisible jusqu’à 46 rem de large (colonne centrée au-delà) ; inspecteur 260 à 320 (idéal 280).</li>
+      <li>Sous 1100 pt de large, l’inspecteur s’ouvre en panneau par-dessus la conversation au lieu de réduire la colonne centrale. La barre latérale ne se réduit pas en icônes : elle se masque (⌃⌘S).</li>
+      <li>La zone de saisie reste ancrée en bas ; elle grandit jusqu’à 6 lignes puis défile en interne.</li>
+      <li>Les titres longs sont tronqués en fin de ligne dans la liste et la barre d’outils, jamais le nom du modèle (priorité d’affichage : modèle &gt; titre). Le titre complet est dans l’infobulle et lu par VoiceOver.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

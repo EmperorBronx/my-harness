@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Menus et raccourcis clavier</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>13 - Barre de menus et raccourcis clavier</h1>
+    <p>Menus standard macOS enrichis de commandes Luina Harness. Chaque action du Chat est atteignable au clavier et par un menu (les boutons à l’écran ne sont jamais la seule voie).</p>
+  </div>
+
+  <div class="menubar" role="menubar" aria-label="Barre de menus">
+    <span><strong>Luina Harness</strong></span><span>Fichier</span><span>Édition</span><span>Présentation</span><span>Conversation</span><span>Fenêtre</span><span>Aide</span>
+  </div>
+
+  <div class="menus">
+    <section class="menu" aria-labelledby="m1">
+      <h2 id="m1">Luina Harness</h2>
+      <ul role="menu">
+        <li role="menuitem">À propos de Luina Harness <kbd></kbd></li>
+        <hr>
+        <li role="menuitem">Réglages… <kbd>⌘,</kbd></li>
+        <hr>
+        <li role="menuitem">Masquer Luina Harness <kbd>⌘H</kbd></li>
+        <li role="menuitem">Masquer les autres <kbd>⌥⌘H</kbd></li>
+        <hr>
+        <li role="menuitem">Quitter Luina Harness <kbd>⌘Q</kbd></li>
+      </ul>
+    </section>
+
+    <section class="menu" aria-labelledby="m2">
+      <h2 id="m2">Fichier et Édition (extraits)</h2>
+      <ul role="menu">
+        <li role="menuitem">Nouvelle conversation <kbd>⌘N</kbd></li>
+        <li role="menuitem">Fermer la fenêtre <kbd>⌘W</kbd></li>
+        <hr>
+        <li role="menuitem">Annuler la frappe <kbd>⌘Z</kbd></li>
+        <li role="menuitem">Copier <kbd>⌘C</kbd></li>
+        <li role="menuitem">Coller <kbd>⌘V</kbd></li>
+        <li role="menuitem">Tout sélectionner <kbd>⌘A</kbd></li>
+        <hr>
+        <li role="menuitem">Rechercher dans les conversations <kbd>⌘F</kbd></li>
+      </ul>
+    </section>
+
+    <section class="menu" aria-labelledby="m3">
+      <h2 id="m3">Présentation</h2>
+      <ul role="menu">
+        <li role="menuitemradio" aria-checked="true">✓ Chat <kbd>⌘1</kbd></li>
+        <li role="menuitemradio">&nbsp;&nbsp; Mails <kbd>⌘2</kbd></li>
+        <li role="menuitemradio">&nbsp;&nbsp; Notes <kbd>⌘3</kbd></li>
+        <li role="menuitemradio">&nbsp;&nbsp; Projets <kbd>⌘4</kbd></li>
+        <hr>
+        <li role="menuitem">Masquer la barre latérale <kbd>⌃⌘S</kbd></li>
+        <li role="menuitem">Afficher l’inspecteur <kbd>⌥⌘I</kbd></li>
+        <hr>
+        <li role="menuitem">Passer en plein écran <kbd>⌃⌘F</kbd></li>
+      </ul>
+    </section>
+
+    <section class="menu" aria-labelledby="m4">
+      <h2 id="m4">Conversation</h2>
+      <ul role="menu">
+        <li role="menuitem">Envoyer le message <kbd>↩</kbd></li>
+        <li role="menuitem">Arrêter la génération <kbd>⌘.</kbd></li>
+        <li role="menuitem">Réessayer <kbd>⌘R</kbd></li>
+        <hr>
+        <li role="menuitem">Changer de modèle… <kbd>⇧⌘M</kbd></li>
+        <hr>
+        <li role="menuitem">Conversation précédente <kbd>⌥⌘↑</kbd></li>
+        <li role="menuitem">Conversation suivante <kbd>⌥⌘↓</kbd></li>
+        <hr>
+        <li role="menuitem">Supprimer la conversation… <kbd>⌘⌫</kbd></li>
+        <li class="off" role="menuitem" aria-disabled="true">Ouvrir Comptes IA… (visible si clé manquante)</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="notes">
+    <h2>Règles</h2>
+    <ul>
+      <li>Navigation entre sections : ⌘1 Chat, ⌘2 Mails, ⌘3 Notes, ⌘4 Projets (menu Présentation, coche sur la section active). Accessible aussi par clic dans la barre latérale ou par les flèches dans la liste de la barre latérale. Ordre stable, extensible (⌘5… pour de futures sections).</li>
+      <li>⌘N : nouvelle conversation (bascule sur le Chat s’il est lancé depuis une autre section). ⌘F : met le focus sur le champ de recherche de la liste des conversations (ouvre la colonne si masquée). ⌘, : Réglages (ouvre la scène Settings, par défaut Comptes IA). ⌘⌫ : supprimer, avec alerte. ⌘. : arrêter la génération. ⌘R : réessayer après erreur.</li>
+      <li>Elements du menu grisés quand ils sont hors contexte (Arrêter hors streaming, Réessayer sans erreur, Supprimer sans sélection), jamais retirés : les menus gardent la même forme.</li>
+      <li>Entrée envoie ; ⇧Entrée insère un retour à la ligne (réglable plus tard). Pendant l’édition de texte, aucun raccourci à une seule touche.</li>
+      <li>Aucun conflit connu avec les raccourcis système ; ⌃⌘S et ⌥⌘I sont des conventions courantes (à vérifier au moment du développement).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

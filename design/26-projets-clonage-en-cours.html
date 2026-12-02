@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Projets : clonage en cours</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>26 - Projets : clonage en cours</h1>
+    <p>La feuille s’est fermée au clic sur « Cloner » : l’application reste utilisable (autres sections, autres projets). Le projet apparaît tout de suite dans la liste, en état « Clonage en cours ».</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, clonage en cours">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head"><h2 id="h-list">Projets</h2>
+          <button class="btn btn-icon" type="button" aria-haspopup="menu" aria-label="Ajouter un projet. Indisponible pendant un clonage" aria-disabled="true" disabled><span class="glyph" aria-hidden="true">+</span></button></div>
+        <div class="search"><label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les projets</span><input type="search" placeholder="Rechercher"></label></div>
+        <ul class="proj-list" aria-label="Liste des projets">
+          <li><button class="proj" type="button" aria-current="true">
+            <span class="proj-name truncate">atelier-web</span><span class="proj-ind is-busy"><span class="spinner" aria-hidden="true"></span>Clonage… 42 %</span>
+            <span class="proj-path truncate">~/Developer/atelier-web</span>
+            <span class="bar mini-bar" role="presentation" aria-hidden="true" style="--v:42%"><i></i></span></button></li>
+          <li><button class="proj" type="button"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span><span class="proj-meta truncate">mon-compte/api-facturation · 1 conversation</span></button></li>
+        </ul>
+        <p class="list-foot">2 projets</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-detail">
+        <div class="pane-head conv-head phead"><h1 id="h-detail" class="truncate">atelier-web</h1></div>
+        <div class="pbody"><div class="pcol">
+          <section class="pcard" aria-labelledby="h-prog">
+            <h2 id="h-prog">Clonage de « atelier-web »</h2>
+            <div class="pad">
+              <div class="bar" role="progressbar" aria-label="Progression du clonage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-valuetext="42 %, téléchargement des fichiers" style="--v:42%"><i></i></div>
+              <p class="help" style="margin:0">Dépôt : github.com/mon-compte/atelier-web · Destination : ~/Developer/atelier-web</p>
+            </div>
+            <ol class="steps" aria-label="Étapes du clonage">
+              <li class="step is-done"><span class="si" aria-hidden="true">✓</span><span>Connexion à GitHub<span class="sr-only"> : terminé</span></span></li>
+              <li class="step is-now" aria-current="step"><span class="si" aria-hidden="true"><span class="spinner" style="display:inline-block"></span></span><span>Téléchargement des fichiers<span class="sr-only"> : en cours</span><span class="sub">42 %. Cela peut durer plusieurs minutes pour un gros dépôt.</span></span></li>
+              <li class="step is-todo"><span class="si" aria-hidden="true">○</span><span>Préparation du dossier<span class="sr-only"> : à venir</span></span></li>
+              <li class="step is-todo"><span class="si" aria-hidden="true">○</span><span>Ajout du projet à Luina Harness<span class="sr-only"> : à venir</span></span></li>
+            </ol>
+            <div class="pad" style="padding-top:0">
+              <div class="pactions"><button class="btn" type="button">Annuler le clonage</button></div>
+              <p class="help" style="margin:0">Vous pouvez continuer à utiliser Luina Harness pendant le clonage. Le projet s’ouvrira dès qu’il sera prêt. Annuler supprime le dossier incomplet.</p>
+            </div>
+          </section>
+        </div></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pgrid">
+    <figure class="pcell">
+      <figcaption><strong>Variante : progression sans pourcentage</strong> (barre indéterminée ; sous Reduce Motion, aucune animation, texte « en cours » seul)</figcaption>
+      <div class="pstatic"><section class="pcard" aria-label="Clonage en cours, durée inconnue">
+        <h2>Clonage de « api-facturation »</h2>
+        <div class="pad"><div class="bar" role="progressbar" aria-label="Progression du clonage" aria-valuetext="En cours, durée inconnue"><i style="width:35%;margin-left:0"></i></div></div>
+        <ol class="steps"><li class="step is-done"><span class="si" aria-hidden="true">✓</span><span>Connexion à GitHub</span></li>
+        <li class="step is-now" aria-current="step"><span class="si" aria-hidden="true"><span class="spinner" style="display:inline-block"></span></span><span>Téléchargement des fichiers<span class="sub">En cours…</span></span></li></ol>
+      </section></div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>Fin du clonage</strong> : si l’utilisateur est resté sur le projet, il s’ouvre (sélection + annonce « Projet atelier-web cloné »). S’il est ailleurs, bandeau flottant sans retrait automatique, sans vol de focus.</figcaption>
+      <div class="pstatic" style="display:grid;gap:var(--s-3)">
+        <div class="toast" role="status"><i class="glyph" aria-hidden="true" style="color:var(--ok);width:auto">✓</i><span class="t">« atelier-web » est prêt.</span><button class="btn btn-primary" type="button">Ouvrir le projet</button><button class="btn btn-icon" type="button" aria-label="Fermer la notification"><span class="glyph" aria-hidden="true">✕</span></button></div>
+        <p class="help" style="margin:0">Bandeau en bas de la fenêtre, couche fonctionnelle (verre). Il reste jusqu’à fermeture ou ouverture.</p>
+      </div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>Quitter Luina Harness pendant un clonage</strong> (⌘Q) : feuille de confirmation, défaut = Annuler</figcaption>
+      <div class="pstatic"><div class="dialog" role="alertdialog" aria-labelledby="q-t" aria-describedby="q-d">
+        <h2 id="q-t">Interrompre le clonage de « atelier-web » ?</h2>
+        <p id="q-d">Si vous quittez maintenant, le clonage est annulé et le dossier incomplet est supprimé. Vous pourrez recommencer plus tard.</p>
+        <div class="actions"><button class="btn btn-danger" type="button">Quitter et annuler le clonage</button><button class="btn is-focus" type="button">Continuer le clonage</button></div>
+      </div></div>
+    </figure>
+
+    <figure class="pcell">
+      <figcaption><strong>Projet interrompu</strong> (arrêt brutal ou relancement : le cœur a supprimé le dossier incomplet)</figcaption>
+      <div class="pstatic"><div class="banner banner-info" role="status">
+        <i class="glyph" aria-hidden="true">ⓘ</i>
+        <div><h3>Clonage interrompu</h3><p>Luina Harness s’est arrêté pendant le clonage de « atelier-web ». Le dossier incomplet a été supprimé.</p>
+        <div class="actions"><button class="btn btn-primary" type="button">Recommencer</button><button class="btn" type="button">Retirer de la liste</button></div></div>
+      </div></div>
+    </figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Barre : <code>role=progressbar</code> « Progression du clonage », valeur « 42 %, téléchargement des fichiers » ; sans pourcentage fiable, valeur textuelle seule. Étapes : liste ordonnée « Étapes du clonage », étape en cours <code>aria-current="step"</code>, état dit en texte (« terminé », « en cours », « à venir ») en plus de l’icône ✓ / spinner / ○.</li>
+      <li>Annonces ponctuelles (jamais en continu) : « Clonage de atelier-web commencé », changement d’étape (« Téléchargement des fichiers »), « Projet atelier-web cloné », « Clonage annulé ». Pas d’annonce à chaque pourcent.</li>
+      <li>Pas de jargon : on n’affiche ni « fetch », « delta », « refs », ni sortie de la commande git. Les étapes sont une table fixe du cœur (voir addendum).</li>
+      <li>Un seul clonage à la fois ([HYPOTHÈSE]) : « + », ⇧⌘O et ⌘O sont désactivés avec la raison dans le nom accessible (« Indisponible pendant un clonage »).</li>
+      <li>« Annuler le clonage » : action immédiate, non destructive pour les données de l’utilisateur (le dossier supprimé est celui que Luina Harness vient de créer) ; pas de confirmation. Le résultat est annoncé (écran 27, cas « Clonage annulé »).</li>
+      <li>Reduce Motion : spinner remplacé par un anneau fixe, aucune animation de barre. Texte agrandi : étapes et boutons passent à la ligne.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

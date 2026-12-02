@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <!-- Version monochrome gabarit (barre de menus macOS / SF Symbol / en-tête sidebar) -->
+  <path
+    d="M13.2 3.2C8.2 2.6 3.8 6.5 3.8 12c0 4.5 3.7 8.2 8.2 8.2 1.7 0 3.2-.5 4.5-1.4-1.3.3-2.6.3-3.9 0-3.5-.8-6-3.9-5.8-7.6.2-3.5 2.9-6.3 6.4-8Z"
+    fill="currentColor"
+  />
+  <path
+    d="M10.8 20.8c5 .6 9.4-3.3 9.4-8.8 0-4.5-3.7-8.2-8.2-8.2-1.7 0-3.2.5-4.5 1.4 1.3-.3 2.6-.3 3.9 0 3.5.8 6 3.9 5.8 7.6-.2 3.5-2.9 6.3-6.4 8Z"
+    fill="currentColor"
+    fill-opacity="0.58"
+  />
+  <circle cx="12" cy="12" r="2.75" fill="currentColor"/>
+</svg>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr" data-palette="prune-ambre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Agents : indicateurs d’agent en cours et notification de fin</title>
+<link rel="stylesheet" href="hub-prune-ambre.css">
+<link rel="stylesheet" href="hub-modeles.css">
+<link rel="stylesheet" href="hub-projets.css">
+<link rel="stylesheet" href="hub-agents.css">
+<script src="hub.js" defer></script>
+<script src="hub-pa.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>42 - Indicateurs d’agent en cours et notification de fin</h1>
+    <p>L’utilisateur est dans le Chat pendant qu’un agent travaille sur un projet. Trois rappels permanents et discrets : pastille dans la barre latérale, indicateur dans la liste des projets, pastille « Autonomie complète » sur toute exécution en cours. À la fin : bandeau dans Luina Harness (sans voler le focus) et notification système (si activée).</p>
+  </div>
+
+  <div class="window" role="group" aria-label="Fenêtre Luina Harness, section Chat, un agent travaille sur un projet">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections"><ul>
+        <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+        <li><button class="side-item hl-box" type="button" aria-label="Projets, 1 agent en cours" title="1 agent en cours"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="side-run" aria-hidden="true"><span class="dot"></span>1</span></button></li>
+      </ul></nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+    <div class="main has-inspector" style="grid-template-columns:var(--list-w) 1fr">
+      <section class="list-pane"><div class="pane-head"><h2>Conversations</h2></div>
+        <ul class="conv-list"><li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Plan de migration SwiftData</span><time>10:42</time><span class="conv-snippet">Je commence par lister les modèles existants, puis…</span></button></li>
+        <li><button class="conv" type="button"><span class="conv-title truncate">Idées de nom pour le module d’export</span><time>20 nov.</time><span class="conv-snippet">Trois pistes : « Passerelle », « Relais » et…</span></button></li></ul></section>
+      <section class="conv-pane"><div class="pane-head conv-head"><h1 class="truncate">Plan de migration SwiftData</h1></div>
+        <div class="transcript"><div class="thread"><div class="msg-user">Peux-tu détailler l’étape 2 ?</div>
+          <div class="msg-ai"><span class="who">Claude Sonnet</span><p>Bien sûr. L’étape 2 consiste à déclarer le schéma versionné, puis à écrire le plan de migration légère…</p></div></div></div>
+        <div class="composer-wrap" style="bottom:var(--s-8)"><div class="composer" style="margin-bottom:0"><textarea rows="1" placeholder="Écrire un message à Claude Sonnet…" aria-label="Message"></textarea><button class="btn-send" disabled aria-label="Envoyer le message">↑</button></div></div>
+        <div style="position:absolute;left:0;right:0;bottom:var(--s-4);display:grid;justify-items:center;padding:0 var(--s-5)">
+          <div class="toast" role="status" style="max-width:34rem"><i class="glyph" aria-hidden="true" style="color:var(--ok);width:auto">✓</i><span class="t">« atelier-web » : agent terminé en 4 min 12 s.</span><button class="btn btn-primary" type="button">Voir l’exécution</button><button class="btn btn-icon" type="button" aria-label="Fermer la notification"><span class="glyph" aria-hidden="true">✕</span></button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pvariant"><h2>Indicateurs permanents</h2>
+    <p>Point animé (pulsation douce, <strong>ambre décoratif</strong>) <strong>toujours accompagné d’un texte ou d’un chiffre</strong> : le sens ne dépend ni de la couleur ni du mouvement. Reduce Motion : point fixe.</p></div>
+
+  <div class="pgrid">
+    <figure class="pcell"><figcaption><strong>A - Barre latérale</strong> : pastille « point + nombre d’agents en cours » sur « Projets »</figcaption>
+      <div class="pstatic" style="max-width:15rem;background:var(--bg-sidebar)"><ul style="display:grid;gap:2px">
+        <li><button class="side-item" type="button" style="width:100%"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span></button></li>
+        <li><button class="side-item" type="button" style="width:100%" aria-label="Projets, 2 agents en cours"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="side-run" aria-hidden="true"><span class="dot"></span>2</span></button></li></ul>
+        <p class="help" style="margin-top:var(--s-2)">Haut : aucun agent. Bas : 2 agents. Nom accessible : « Projets, 2 agents en cours » ; infobulle « 2 agents en cours ». La pastille est du contenu de la barre latérale (pas de verre sur verre : fond plein teinté).</p></div></figure>
+
+    <figure class="pcell"><figcaption><strong>B - Liste des projets</strong> (liste large et bande réduite)</figcaption>
+      <div class="pstatic" style="display:grid;gap:var(--s-3)">
+        <ul class="proj-list" style="padding:0">
+          <li><button class="proj" type="button" aria-current="true"><span class="proj-name truncate">atelier-web</span><span class="proj-ind is-busy"><span class="dot" aria-hidden="true"></span>Agent en cours</span><span class="proj-path truncate">~/Developer/atelier-web</span><span class="proj-meta truncate"><span class="auto"><i class="glyph" aria-hidden="true">⚡&#xFE0E;</i>Autonomie complète</span> · 2 min 14 s</span></button></li>
+          <li><button class="proj" type="button"><span class="proj-name truncate">api-facturation</span><span></span><span class="proj-path truncate">~/Developer/api-facturation</span><span class="proj-meta truncate">mon-compte/api-facturation · 1 conversation</span></button></li></ul>
+        <div style="display:flex;gap:var(--s-4);align-items:flex-start">
+          <div class="rail-item"><button class="chip is-sel" type="button" aria-label="atelier-web, agent en cours, autonomie complète"><span aria-hidden="true">a</span><span class="chip-ind" aria-hidden="true"><span class="dot" style="width:var(--s-3);height:var(--s-3)"></span></span></button></div>
+          <div class="rail-item"><button class="chip" type="button" aria-label="api-facturation, 1 conversation"><span aria-hidden="true">a</span></button></div>
+          <p class="help" style="margin:0">Pastille réduite : point animé en bas à droite ; infobulle « atelier-web · Agent en cours · Autonomie complète » ; nom accessible identique.</p></div>
+      </div></figure>
+
+    <figure class="pcell"><figcaption><strong>C - Bandeau de fin dans Luina Harness</strong> (variantes terminé / échec / interruption ; non temporisé, sans vol de focus)</figcaption>
+      <div class="pstatic" style="display:grid;gap:var(--s-2)">
+        <div class="toast" role="status"><i class="glyph" aria-hidden="true" style="color:var(--ok);width:auto">✓</i><span class="t">« atelier-web » : agent terminé.</span><button class="btn btn-primary" type="button">Voir l’exécution</button><button class="btn btn-icon" type="button" aria-label="Fermer la notification"><span class="glyph" aria-hidden="true">✕</span></button></div>
+        <div class="toast" role="alert"><i class="glyph" aria-hidden="true" style="color:var(--err);width:auto">⊗</i><span class="t">« atelier-web » : l’agent a échoué.</span><button class="btn btn-primary" type="button">Voir l’exécution</button><button class="btn btn-icon" type="button" aria-label="Fermer la notification"><span class="glyph" aria-hidden="true">✕</span></button></div>
+        <div class="toast" role="alert"><i class="glyph" aria-hidden="true" style="color:var(--warn);width:auto">⏸&#xFE0E;</i><span class="t">1 exécution a été interrompue.</span><button class="btn btn-primary" type="button">Voir l’exécution</button><button class="btn btn-icon" type="button" aria-label="Fermer la notification"><span class="glyph" aria-hidden="true">✕</span></button></div>
+        <p class="help" style="margin:0">Pas de bandeau si l’utilisateur regarde déjà cette exécution, ni après un arrêt demandé par lui. Couche fonctionnelle (verre) ; le bouton est un remplissage plein.</p></div></figure>
+
+    <figure class="pcell"><figcaption><strong>D - Pastille du Dock</strong> ([HYPOTHÈSE], point ouvert P8)</figcaption>
+      <div class="pstatic" style="display:flex;gap:var(--s-4);align-items:center"><div style="position:relative;width:3.4rem;height:3.4rem;border-radius:14px;background:var(--accent);color:var(--fg-on-accent);display:grid;place-items:center;font-weight:700;font-size:var(--t-title2)" aria-hidden="true">L<span style="position:absolute;top:-6px;right:-6px;min-width:1.4rem;height:1.4rem;border-radius:999px;background:var(--err);color:var(--prov-on);font-size:var(--t-caption);display:grid;place-items:center;font-weight:700">1</span></div>
+        <p class="help" style="margin:0">Le Dock affiche le nombre d’agents en cours tant que l’app tourne, même fenêtre fermée. Retiré à la fin. L’icône « L » est <strong>provisoire</strong> (logo à décider par l’utilisateur ; même lettre dans les notifications ci-dessous).</p></div></figure>
+  </div>
+
+  <div class="pvariant"><h2>E - Notifications système (aperçu du contenu)</h2>
+    <p>Contenu minimal par défaut : <strong>nom du projet et état</strong>, rien de la consigne ni de la sortie. Un clic ouvre l’exécution dans Luina Harness. <strong>Aucun bouton d’action</strong> (pas de « Relancer » ni d’« Arrêter » depuis une notification : un agent autonome ne se relance jamais d’un geste accidentel).</p></div>
+  <div class="pgrid three" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <figure class="pcell"><figcaption><strong>Terminé</strong> (par défaut)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><div class="notif is-ok" role="img" aria-label="Notification de Luina Harness : atelier-web, agent terminé. Durée 4 minutes 12 secondes."><span class="app" aria-hidden="true">L</span><div><div class="t">atelier-web : agent terminé</div><div class="b">Durée : 4 min 12 s. Ouvrez Luina Harness pour voir le résumé.</div></div><span class="when">maintenant</span></div></div></figure>
+    <figure class="pcell"><figcaption><strong>Échoué</strong></figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><div class="notif is-err" role="img" aria-label="Notification de Luina Harness : atelier-web, l’agent a échoué."><span class="app" aria-hidden="true">L</span><div><div class="t">atelier-web : l’agent a échoué</div><div class="b">Ouvrez Luina Harness pour voir la sortie et la cause.</div></div><span class="when">maintenant</span></div></div></figure>
+    <figure class="pcell"><figcaption><strong>Interrompu</strong> (au relancement de Luina Harness)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><div class="notif" role="img" aria-label="Notification de Luina Harness : une exécution a été interrompue sur atelier-web."><span class="app" aria-hidden="true">L</span><div><div class="t">Une exécution a été interrompue</div><div class="b">Projet : atelier-web. Luina Harness a arrêté l’agent au relancement ; un processus qu’il a lancé pourrait encore tourner. Ouvrez Luina Harness pour vérifier.</div></div><span class="when">maintenant</span></div></div></figure>
+    <figure class="pcell"><figcaption><strong>Avec extrait de la consigne</strong> (option désactivée par défaut)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><div class="notif is-ok" role="img" aria-label="Notification de Luina Harness : atelier-web, agent terminé, avec un extrait de la consigne."><span class="app" aria-hidden="true">L</span><div><div class="t">atelier-web : agent terminé</div><div class="b">« Ajoute des tests unitaires pour le parseur… » · 4 min 12 s</div></div><span class="when">maintenant</span></div></div></figure>
+    <figure class="pcell"><figcaption><strong>Plusieurs fins rapprochées</strong> (regroupées par le système, un fil par projet)</figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><div class="notif is-ok" style="box-shadow:var(--shadow-float),4px 4px 0 -1px var(--bg-hover)" role="img" aria-label="Deux notifications de Luina Harness regroupées"><span class="app" aria-hidden="true">L</span><div><div class="t">api-facturation : agent terminé</div><div class="b">Durée : 6 min 31 s. Ouvrez Luina Harness pour voir le résumé.</div></div><span class="when">maintenant</span></div></div></figure>
+    <figure class="pcell"><figcaption><strong>Jamais de notification</strong></figcaption>
+      <div class="pstatic" style="background:var(--bg-list)"><ul style="list-style:disc;padding-left:var(--s-5);font-size:var(--t-callout);display:grid;gap:2px"><li>Arrêt demandé par l’utilisateur.</li><li>Lancement impossible (la feuille l’explique).</li><li>Secret, chemin complet ou extrait de sortie, quelle que soit l’option.</li><li>Luina Harness au premier plan sur cette exécution.</li></ul></div></figure>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li><strong>Barre latérale</strong> : « Projets, 1 agent en cours » (pluriel géré : « 2 agents en cours »). Le point et le chiffre sont masqués ; le nom accessible porte l’information. Mise à jour du nom sans annonce ; l’apparition du premier agent est annoncée une fois (« Agent lancé sur atelier-web »).</li>
+      <li><strong>Liste</strong> : ligne lue « atelier-web, mon-compte/atelier-web, 3 conversations. Agent en cours, autonomie complète » ; le point animé est masqué (<code>aria-hidden</code>), le texte « Agent en cours » est lu.</li>
+      <li><strong>Bandeau</strong> : rôle statut (terminé) ou alerte (échec, interruption) ; annonce unique « Agent terminé sur atelier-web ». Le bouton « Voir l’exécution » n’est pas activé tout seul ; le bandeau reste jusqu’à fermeture ou ouverture ; si plusieurs, ils s’empilent (3 maximum, puis « 2 autres exécutions terminées »).</li>
+      <li><strong>Notification système</strong> : titre = projet + état ; corps = durée ou invitation ; jamais de consigne par défaut, jamais de sortie. Texte lu par le système. Le nom du projet peut lui-même être sensible : pas d’option de masquage dans ce lot (point ouvert P11).</li>
+      <li><strong>(mis à jour 2026-12-01) Icône provisoire.</strong> La lettre « H » de l’icône des notifications et du Dock est remplacée par « <strong>L</strong> » (Luina). <strong>Provisoire</strong> : ce n’est pas un logo ; le logo de l’app reste à décider par l’utilisateur (point ouvert). Fond <code>--accent</code>, lettre <code>--fg-on-accent</code> (jetons existants, ratio du journal 7,53 clair / 4,92 sombre, non mesuré par un outil). L’icône est décorative (<code>aria-hidden</code>) ; le sens est porté par le titre.</li>
+      <li>Reduce Motion : le point est fixe ; la pulsation n’est jamais le seul indice (texte et chiffre présents). Reduce Transparency : bandeau et infobulle opaques. Increase Contrast : pastilles à contour.</li>
+      <li>Les indicateurs sont de l’affichage ; la liste des agents en cours et leur état viennent du cœur (<code>AgentRunService.activeRuns()</code>).</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

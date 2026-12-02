@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luina Harness - Chat : réponse en streaming (fenêtre principale + inspecteur)</title>
+<link rel="stylesheet" href="hub.css">
+<script src="hub.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-head">
+    <h1>01 - Chat : réponse en streaming, inspecteur ouvert</h1>
+    <p>Fenêtre 1280 x 800. Barre latérale + liste + conversation + inspecteur optionnel (⌥⌘I). Le bouton Envoyer devient Arrêter pendant la génération.</p>
+  </div>
+
+  <div class="window has-inspector" role="group" aria-label="Fenêtre Luina Harness">
+    <aside class="sidebar">
+      <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+      <nav class="side-nav" aria-label="Sections">
+        <ul>
+          <li><button class="side-item" type="button" aria-current="page"><i class="glyph" aria-hidden="true">❝</i><span class="label">Chat</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✉</i><span class="label">Mails</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">✎</i><span class="label">Notes</span><span class="pill">Bientôt</span></button></li>
+          <li><button class="side-item" type="button"><i class="glyph" aria-hidden="true">▤</i><span class="label">Projets</span><span class="pill">Bientôt</span></button></li>
+        </ul>
+      </nav>
+      <div class="side-foot"><button class="side-item" type="button"><i class="glyph" aria-hidden="true">⚙</i><span class="label">Réglages…</span></button></div>
+    </aside>
+
+    <div class="main">
+      <section class="list-pane" aria-labelledby="h-list">
+        <div class="pane-head">
+          <h2 id="h-list">Conversations</h2>
+          <button class="btn btn-icon" type="button" aria-label="Nouvelle conversation" title="Nouvelle conversation (⌘N)"><span class="glyph" aria-hidden="true">+</span></button>
+        </div>
+        <div class="search">
+          <label class="field"><i class="glyph" aria-hidden="true">⌕</i><span class="sr-only">Rechercher dans les conversations</span><input type="search" placeholder="Rechercher"></label>
+        </div>
+        <ul class="conv-list" aria-label="Liste des conversations">
+          <li><button class="conv" type="button" aria-current="true"><span class="conv-title truncate">Plan de migration SwiftData</span><time datetime="2026-11-30T10:42">10:42</time><span class="conv-snippet">Je commence par lister les modèles existants, puis…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Idées pour le second cerveau</span><time datetime="2026-11-29">Hier</time><span class="conv-snippet">Trois pistes : liens bidirectionnels, revue hebdomadaire et…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Pro</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Revue de code du parseur Markdown et de ses cas limites avec les tableaux imbriqués</span><time datetime="2026-11-24">Lun.</time><span class="conv-snippet">Le cas des listes imbriquées sur plus de trois niveaux échoue car…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Claude Opus</span></button></li>
+          <li><button class="conv" type="button"><span class="conv-title truncate">Brouillon de réponse au client</span><time datetime="2026-11-20">20 nov.</time><span class="conv-snippet">Bonjour, merci pour votre retour. Voici une proposition…</span><span class="conv-model"><i class="glyph" aria-hidden="true">◆</i>Gemini Flash</span></button></li>
+        </ul>
+        <p class="list-foot">4 conversations</p>
+      </section>
+
+      <section class="conv-pane" aria-labelledby="h-conv">
+        <div class="pane-head conv-head">
+          <h1 id="h-conv" class="truncate">Plan de migration SwiftData</h1>
+          <button class="btn model-btn" type="button" aria-haspopup="menu" aria-label="Modèle : Claude Sonnet. Changer de modèle pour cette conversation"><i class="glyph" aria-hidden="true">◆</i><span class="truncate">Claude Sonnet</span><span aria-hidden="true">⌄</span></button>
+          <button class="btn btn-icon" type="button" aria-label="Masquer l’inspecteur" aria-pressed="true" title="Inspecteur (⌥⌘I)"><span class="glyph" aria-hidden="true">◫</span></button>
+        </div>
+
+        <div class="transcript" role="log" aria-label="Messages de la conversation" aria-live="off">
+          <div class="thread">
+            <article class="msg-user" aria-label="Vous, 10:40"><p>Propose-moi un plan de migration de mon stockage Core Data vers SwiftData, en gardant l’app utilisable pendant la transition.</p></article>
+            <article class="msg-ai" aria-label="Claude Sonnet, réponse en cours">
+              <div class="who"><i class="glyph" aria-hidden="true">◆</i>Claude Sonnet</div>
+              <div>
+                <p>Voici un plan en trois temps pour migrer sans interrompre l’usage :</p>
+                <ul>
+                  <li><strong>Inventaire</strong> : lister les entités, relations et règles de suppression existantes.</li>
+                  <li><strong>Double lecture</strong> : lire depuis SwiftData, retomber sur Core Data si l’objet est absent.</li>
+                  <li><strong>Bascule</strong> : migrer par lots en arrière-plan puis retirer l’ancien <code>NSPersistentContainer</code><span class="caret" aria-hidden="true"></span></li>
+                </ul>
+              </div>
+              <p class="status-line"><span class="spinner" aria-hidden="true"></span>Génération en cours…</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form class="composer" aria-label="Envoyer un message">
+            <label class="sr-only" for="msg1">Message</label>
+            <textarea id="msg1" rows="1" placeholder="Écrire un message à Claude Sonnet…" disabled></textarea>
+            <button class="btn-send btn-stop" type="button" aria-label="Arrêter la génération" title="Arrêter (⌘.)"><span aria-hidden="true">■</span><span>Arrêter</span></button>
+          </form>
+          <p class="hint">Entrée pour envoyer, ⇧ Entrée pour un retour à la ligne</p>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-labelledby="h-insp">
+        <h2 id="h-insp">Inspecteur</h2>
+        <dl>
+          <dt>Fournisseur</dt><dd>Anthropic</dd>
+          <dt>Modèle</dt><dd>Claude Sonnet</dd>
+          <dt>Créée</dt><dd>30 nov. 2026, 10:40</dd>
+          <dt>Messages</dt><dd>2</dd>
+        </dl>
+        <button class="btn btn-danger" type="button" style="width:100%"><span class="glyph" aria-hidden="true">⌫</span>Supprimer la conversation…</button>
+      </aside>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h2>Libellés accessibles et comportement</h2>
+    <ul>
+      <li>Fil : <code>role=log</code>, nom « Messages de la conversation ». Pendant le streaming, VoiceOver n’annonce pas chaque jeton : annonce « Claude Sonnet répond » au début, puis « Réponse terminée » (ou « Génération arrêtée ») à la fin.</li>
+      <li>Bouton Arrêter : nom « Arrêter la génération », ⌘. ; le focus reste dans le champ de saisie (désactivé pendant la génération, ne déplace pas le focus ailleurs).</li>
+      <li>Sélecteur de modèle : nom « Modèle : Claude Sonnet. Changer de modèle pour cette conversation », trait menu.</li>
+      <li>Curseur de streaming et spinner : décoratifs (<code>aria-hidden</code>) ; Reduce Motion : curseur fixe, spinner statique.</li>
+      <li>Verre : uniquement barre latérale, zone de saisie flottante et boutons flottants (couche fonctionnelle). Les bulles et la liste sont du contenu, sans verre.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
