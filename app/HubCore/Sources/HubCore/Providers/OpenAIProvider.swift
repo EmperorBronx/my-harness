@@ -110,10 +110,15 @@ public struct OpenAIProvider: AIProvider {
             let request = try makeRequest(path: "v1/models", key: apiKey)
             let (data, head) = try await transport.data(for: request)
             guard (200..<300).contains(head.status) else {
-                throw classify(status: head.status, headers: head.headers, body: String(decoding: data, as: UTF8.self), key: apiKey, forChat: false)
+                let errorBody = String(decoding: data, as: UTF8.self)
+                logger.logModelsFailure(status: head.status, type: ProviderSupport.errorType(from: errorBody), secrets: [apiKey.reveal()])
+                throw classify(status: head.status, headers: head.headers, body: errorBody, key: apiKey, forChat: false)
             }
             let list: List
-            do { list = try JSONDecoder().decode(List.self, from: data) } catch { throw AIError.malformedResponse("liste de modèles illisible") }
+            do { list = try JSONDecoder().decode(List.self, from: data) } catch {
+                logger.logModelsFailure(status: head.status, type: ProviderErrorType("malformed_response"), secrets: [apiKey.reveal()])
+                throw AIError.malformedResponse("liste de modèles illisible")
+            }
             // Les plus recents d'abord (`created`, documente) : l'ordre de la reponse n'est pas specifie.
             let sorted = list.data.sorted { ($0.created ?? 0) > ($1.created ?? 0) }
             let chat = sorted.filter { item in
@@ -214,7 +219,7 @@ public struct OpenAIProvider: AIProvider {
 
     /// Erreur survenue dans le flux (`response.failed`, `error`).
     private func classifyFailure(code: String?, message: String?, key: APIKey) -> AIError {
-        let clean = String(SecretScrubber.scrub(message ?? "", secrets: [key.reveal()]).prefix(300))
+        let clean = ProviderSupport.displayableMessage(message ?? "", secrets: [key.reveal()])
         switch code {
         case "rate_limit_exceeded": return .rateLimited(retryAfter: nil)
         case .some(let c) where Self.quotaCodes.contains(c): return .quotaExceeded
@@ -252,8 +257,9 @@ public struct OpenAIProvider: AIProvider {
         switch status {
         case 401: return .invalidAPIKey
         case 403:
-            // « Country, region, or territory not supported » : la cle n'est pas en cause.
-            if message.localizedCaseInsensitiveContains("country, region, or territory") { return .invalidRequest(message) }
+            // « Country, region, or territory not supported » : la cle n'est pas en cause. Lu dans le message decode, sinon dans le
+            // corps brut (le message affichable, lui, est vide sans `error.message`).
+            if (parsed?.message ?? body).localizedCaseInsensitiveContains("country, region, or territory") { return .invalidRequest(message) }
             return .invalidAPIKey
         case 402: return .quotaExceeded
         case 404: return forChat ? .modelNotFound(message) : .invalidRequest(message)

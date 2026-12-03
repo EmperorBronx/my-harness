@@ -21,77 +21,46 @@ struct ConversationListView: View {
                 }
             }
         }
-        .background(Theme.listBackground)
+        .background(HubColor.listBackground)
         // Apres reouverture depuis la bande, le champ n'existe qu'au prochain cycle de mise a jour.
         .onChange(of: chat.searchFocusTick) { Task { @MainActor in searchFocused = true } }
     }
 
     private var header: some View {
-        @Bindable var chat = app.chat
-        return HStack {
-            Text("Conversations")
-                .font(.headline)
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
-            Spacer()
+        HubPaneHeader(Text("Conversations")) {
             ConversationListToggleButton()
-            Button {
-                chat.newConversation()
-            } label: {
-                Label("Nouvelle conversation", systemImage: "square.and.pencil")
-                    .labelStyle(.iconOnly)
-                    .foregroundStyle(chat.canStartConversation ? Theme.accentText : Theme.ink3)
-                    .frame(width: 28, height: 28)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.borderless)
-            .disabled(!chat.canStartConversation)
-            .help(chat.canStartConversation ? Text("Nouvelle conversation (⌘N)") : Text("Ajoutez d’abord une clé d’API"))
-            .accessibilityLabel("Nouvelle conversation")
-            .accessibilityHint(chat.canStartConversation ? Text(verbatim: "⌘N") : Text("Ajoutez d’abord une clé d’API"))
-            .accessibilityIdentifier("new-conversation")
+            NewConversationButton()
         }
-        .padding(.horizontal, 12)
-        .frame(height: 44)
     }
 
     private var searchField: some View {
         @Bindable var chat = app.chat
-        return HStack(spacing: 6) {
-            Image(systemName: "magnifyingglass").foregroundStyle(Theme.ink3).accessibilityHidden(true)
+        return HubSearchField(
+            isFocused: searchFocused,
+            showsClear: !chat.searchText.isEmpty,
+            clearLabel: Text("Effacer"),
+            onClear: { chat.searchText = "" }
+        ) {
             TextField("Rechercher dans les conversations", text: $chat.searchText)
-                .textFieldStyle(.plain)
                 .focused($searchFocused)
                 .onExitCommand {
                     if chat.searchText.isEmpty { listFocused = true } else { chat.searchText = ""; listFocused = true }
                 }
                 .accessibilityIdentifier("search-field")
-            if !chat.searchText.isEmpty {
-                Button {
-                    chat.searchText = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.ink3)
-                        .frame(width: 28, height: 28)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Effacer")
-                .help("Effacer")
-            }
         }
-        .padding(.horizontal, 8)
-        .frame(height: 28)
-        .background(Theme.elevated, in: RoundedRectangle(cornerRadius: Theme.Radius.small))
-        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.small).strokeBorder(searchFocused ? Theme.focusRing : Theme.fieldBorder, lineWidth: searchFocused ? 2 : 1))
-        .padding(.horizontal, 12)
-        .padding(.bottom, 8)
+        .padding(.horizontal, HubSpace.s3)
+        .padding(.bottom, HubSpace.s2)
     }
 
     @ViewBuilder
     private var content: some View {
         @Bindable var chat = app.chat
         if chat.showsSkeleton {
-            SkeletonList()
+            // Affiche par le modele au-dela de 200 ms seulement.
+            HubSkeleton()
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Chargement des conversations")
+                .accessibilityIdentifier("list-skeleton")
         } else if chat.isSearching {
             if let results = chat.searchResults {
                 if results.isEmpty {
@@ -131,10 +100,11 @@ struct ConversationListView: View {
         )) {
             ForEach(rows, id: \.0.id) { summary, snippet in
                 let tag = app.projects.tag(forConversation: summary.id)
-                ConversationRow(summary: summary, modelName: chat.modelName(for: summary), snippet: snippet, projectTag: tag)
+                ConversationRow(summary: summary, modelName: chat.modelName(for: summary), snippet: snippet, projectTag: tag,
+                                isSelected: chat.selectedID == summary.id)
                     .tag(summary.id)
                     .listRowSeparator(.hidden)
-                    .listRowBackground(ConversationSelectionBackground(isSelected: chat.selectedID == summary.id))
+                    .listRowBackground(HubSelectionBackground(.row, isSelected: chat.selectedID == summary.id))
                     .contextMenu {
                         ConversationProjectMenuItems(conversationID: summary.id)
                         Divider()
@@ -154,7 +124,7 @@ struct ConversationListView: View {
     private var footer: some View {
         let chat = app.chat
         let count = chat.isSearching ? (chat.searchResults?.count ?? 0) : chat.conversations.count
-        return Group {
+        return HubListFooter {
             if !chat.hasLoadedList {
                 Text(verbatim: "")
             } else if chat.isSearching {
@@ -163,32 +133,7 @@ struct ConversationListView: View {
                 Text("\(count) conversations")
             }
         }
-        .font(.caption)
-        .foregroundStyle(Theme.ink3)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 12)
-        .frame(height: 28)
-        .overlay(alignment: .top) { Rectangle().fill(Theme.separator).frame(height: 1) }
         .accessibilityIdentifier("list-count")
-    }
-}
-
-/// Conversation active : teinte prune + barre ambre a gauche (decorative ; l'etat de selection est porte par la liste).
-struct ConversationSelectionBackground: View {
-    let isSelected: Bool
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: Theme.Radius.medium)
-        if isSelected {
-            shape.fill(Theme.selection)
-                .overlay(alignment: .leading) {
-                    Capsule().fill(Theme.amber).frame(width: 3).padding(.vertical, 8).padding(.leading, 1)
-                }
-                .overlay(shape.strokeBorder(Theme.accent.opacity(0.22), lineWidth: 0.5))
-                .padding(.horizontal, 4)
-        } else {
-            Color.clear
-        }
     }
 }
 
@@ -197,42 +142,30 @@ struct ConversationRow: View {
     let modelName: String
     let snippet: String?
     var projectTag: ProjectTag?
-    @Environment(\.backgroundProminence) private var prominence
-
-    private var onSelection: Bool { prominence == .increased }
+    var isSelected = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(summary.title)
-                    .font(.headline)
-                    .foregroundStyle(onSelection ? Theme.onAccent : Theme.ink)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                Spacer(minLength: 4)
-                Text(RelativeDay.short(summary.updatedAt))
-                    .font(.caption)
-                    .monospacedDigit()
-                    .foregroundStyle(onSelection ? Theme.onAccent.opacity(0.9) : Theme.ink3)
-            }
+        HubListRow(title: summary.title, isSelected: isSelected) {
+            Text(RelativeDay.short(summary.updatedAt))
+                .hubFont(HubFont.caption)
+                .hubRowForeground(HubColor.ink3)
+        } content: {
             let preview = snippet ?? summary.preview
             if !preview.isEmpty {
                 Text(preview)
-                    .font(.callout)
-                    .foregroundStyle(onSelection ? Theme.onAccent.opacity(0.92) : Theme.ink2)
+                    .hubFont(HubFont.callout)
+                    .hubRowForeground(HubColor.ink2)
                     .lineLimit(2)
             }
-            HStack(spacing: 6) {
+            HStack(spacing: HubMetrics.rowFooterSpacing) {
                 HubProviderDot(HubProviderKind(summary.providerID))
                 Text(modelName)
-                    .font(.caption)
-                    .foregroundStyle(onSelection ? Theme.onAccent.opacity(0.9) : Theme.ink3)
+                    .hubFont(HubFont.caption.proportional())
+                    .hubRowForeground(HubColor.ink3)
                 if let projectTag { ProjectTagView(tag: projectTag) }
             }
-            .padding(.top, 1)
+            .padding(.top, HubMetrics.rowFooterTopPadding)
         }
-        .padding(.vertical, 4)
-        .padding(.horizontal, 6)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: ConversationRow.accessibilityLabel(
             summary: summary, modelName: modelName, snippet: snippet, projectTag: projectTag)))
@@ -259,6 +192,7 @@ struct ProjectTagView: View {
             .lineLimit(1)
             .truncationMode(.tail)
             .frame(maxWidth: 140, alignment: .leading)
+            .help(Text(verbatim: tag.name))
     }
 }
 
@@ -306,34 +240,23 @@ enum RelativeDay {
     static func long(_ date: Date) -> String { date.formatted(date: .abbreviated, time: .shortened) }
 }
 
-private struct SkeletonList: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var dimmed = false
+/// « Nouvelle conversation » : en-tete de la liste et bande reduite.
+private struct NewConversationButton: View {
+    @Environment(AppState.self) private var app
 
     var body: some View {
-        VStack(spacing: 16) {
-            ForEach(0..<5, id: \.self) { _ in
-                VStack(alignment: .leading, spacing: 6) {
-                    RoundedRectangle(cornerRadius: 4).fill(Theme.fieldMuted).frame(width: 150, height: 12)
-                    RoundedRectangle(cornerRadius: 4).fill(Theme.fieldMuted).frame(height: 10)
-                    RoundedRectangle(cornerRadius: 4).fill(Theme.fieldMuted).frame(width: 90, height: 10)
-                }
-            }
-            Spacer()
+        let chat = app.chat
+        Button { chat.newConversation() } label: {
+            HubIconLabel(Text("Nouvelle conversation"), systemImage: "square.and.pencil")
         }
-        .padding(12)
-        .opacity(dimmed ? 0.5 : 1)
-        .onAppear {
-            // Reduce Motion : squelettes fixes, sans pulsation (SPEC 8.3).
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { dimmed = true }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Chargement des conversations")
-        .accessibilityIdentifier("list-skeleton")
+        .buttonStyle(.hubIcon(.primary))
+        .disabled(!chat.canStartConversation)
+        .help(chat.canStartConversation ? Text("Nouvelle conversation (⌘N)") : Text("Ajoutez d’abord une clé d’API"))
+        .accessibilityLabel("Nouvelle conversation")
+        .accessibilityHint(chat.canStartConversation ? Text(verbatim: "⌘N") : Text("Ajoutez d’abord une clé d’API"))
+        .accessibilityIdentifier("new-conversation")
     }
 }
-
 
 /// Bouton d'en-tete a bascule (icone `sidebar.left`) : reduit / developpe la liste. Indice ⌥⌘L.
 struct ConversationListToggleButton: View {
@@ -342,16 +265,12 @@ struct ConversationListToggleButton: View {
     var body: some View {
         let collapsed = app.isConversationListCollapsed
         Toggle(isOn: Binding(get: { collapsed }, set: { _ in app.toggleConversationList() })) {
-            Label {
-                Text(LocalizedStringKey(collapsed ? "Développer la liste des conversations" : "Réduire la liste des conversations"))
-            } icon: { Image(systemName: "sidebar.left") }
-            .labelStyle(.iconOnly)
-            .foregroundStyle(Theme.ink2)
-            .frame(width: 28, height: 28)
-            .contentShape(Rectangle())
+            HubIconLabel(
+                Text(LocalizedStringKey(collapsed ? "Développer la liste des conversations" : "Réduire la liste des conversations")),
+                systemImage: "sidebar.left")
         }
         .toggleStyle(.button)
-        .buttonStyle(.borderless)
+        .buttonStyle(.hubIcon())
         .help(Text(LocalizedStringKey(collapsed ? "Développer la liste des conversations (⌥⌘L)" : "Réduire la liste des conversations (⌥⌘L)")))
         .accessibilityHint(Text(verbatim: "⌥⌘L"))
         .accessibilityIdentifier("conversation-list-toggle")
@@ -364,35 +283,19 @@ struct CollapsedConversationStrip: View {
 
     var body: some View {
         let chat = app.chat
-        VStack(spacing: 8) {
+        VStack(spacing: HubSpace.s2) {
             ConversationListToggleButton()
-            Button { chat.newConversation() } label: {
-                Label("Nouvelle conversation", systemImage: "square.and.pencil")
-                    .labelStyle(.iconOnly)
-                    .foregroundStyle(chat.canStartConversation ? Theme.accentText : Theme.ink3)
-                    .frame(width: 28, height: 28)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.borderless)
-            .disabled(!chat.canStartConversation)
-            .help(chat.canStartConversation ? Text("Nouvelle conversation (⌘N)") : Text("Ajoutez d’abord une clé d’API"))
-            .accessibilityLabel("Nouvelle conversation")
-            .accessibilityHint(chat.canStartConversation ? Text(verbatim: "⌘N") : Text("Ajoutez d’abord une clé d’API"))
-            .accessibilityIdentifier("new-conversation")
+            NewConversationButton()
             Button { app.revealSearch() } label: {
-                Label("Rechercher dans les conversations", systemImage: "magnifyingglass")
-                    .labelStyle(.iconOnly)
-                    .foregroundStyle(chat.isSearching ? Theme.accentText : Theme.ink2)
-                    .frame(width: 28, height: 28)
-                    .contentShape(Rectangle())
+                HubIconLabel(Text("Rechercher dans les conversations"), systemImage: "magnifyingglass")
             }
-            .buttonStyle(.borderless)
+            .buttonStyle(.hubIcon(chat.isSearching ? .primary : .secondary))
             .help(Text("Rechercher dans les conversations (⌘F)"))
             .accessibilityLabel("Rechercher dans les conversations")
             .accessibilityIdentifier("search-button")
-            Divider().padding(.horizontal, 12)
+            Divider().padding(.horizontal, HubSpace.s3)
             ScrollView {
-                LazyVStack(spacing: 8) {
+                LazyVStack(spacing: HubSpace.s2) {
                     ForEach(chat.isSearching ? (chat.searchResults ?? []).map(\.conversation) : chat.conversations) { summary in
                         ConversationBadge(
                             summary: summary,
@@ -402,51 +305,44 @@ struct CollapsedConversationStrip: View {
                         )
                     }
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, HubSpace.s1)
                 .frame(maxWidth: .infinity)
             }
             .scrollIndicators(.hidden)
             .accessibilityLabel(chat.isSearching ? Text("Résultats de recherche, \((chat.searchResults ?? []).count) conversations") : Text("Liste des conversations"))
             .accessibilityIdentifier("conversation-strip")
         }
-        .padding(.top, 8)
+        .padding(.top, HubSpace.s2)
         .frame(width: ConversationListLayout.collapsedWidth)
         .frame(maxHeight: .infinity, alignment: .top)
     }
 }
 
-/// Pastille ronde de 32 pt. Selection = fond + contour (jamais la couleur seule) ; indicateur de generation / erreur.
+/// Pastille d'une conversation (`HubRailPill`) : selection = fond + contour ; indicateur de generation / erreur.
 struct ConversationBadge: View {
     @Environment(AppState.self) private var app
-    @Environment(\.colorSchemeContrast) private var contrast
     let summary: ConversationSummary
     let modelName: String
     let state: ConversationBadgeState
     let isSelected: Bool
 
-    var body: some View {
-        let size = ConversationListLayout.badgeSize
-        let highContrast = contrast == .increased
-        let tag = app.projects.tag(forConversation: summary.id)
-        Button {
-            Task { await app.chat.select(summary.id) }
-        } label: {
-            Text(ConversationBadgeText.initial(of: summary.title))
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Theme.ink)
-                .frame(width: size, height: size)
-                .background(isSelected ? Theme.selectionStrong : Theme.fieldMuted, in: Circle())
-                .overlay(
-                    Circle().strokeBorder(
-                        isSelected ? (highContrast ? Theme.ink : Theme.accent) : Theme.separatorStrong,
-                        lineWidth: isSelected ? 2 : (highContrast ? 1.5 : 1)
-                    )
-                )
-                .overlay(alignment: .bottomTrailing) { indicator.offset(x: 3, y: 3) }
-                .frame(width: 44, height: 40)
-                .contentShape(Rectangle())
+    /// Echec : octogone, le triangle est reserve aux avertissements (PA-20, SPEC D19).
+    static func indicator(for state: ConversationBadgeState) -> HubRailIndicator? {
+        switch state {
+        case .normal: nil
+        case .generating: .running
+        case .failed: .error
         }
-        .buttonStyle(.plain)
+    }
+
+    var body: some View {
+        let tag = app.projects.tag(forConversation: summary.id)
+        HubRailPill(
+            initial: Text(ConversationBadgeText.initial(of: summary.title)),
+            isSelected: isSelected,
+            indicator: Self.indicator(for: state),
+            action: select
+        )
         .help(Text(verbatim: tag.map { "\(summary.title), \($0.accessibilitySegment)" } ?? summary.title))
         .contextMenu {
             ConversationProjectMenuItems(conversationID: summary.id)
@@ -458,24 +354,14 @@ struct ConversationBadge: View {
             title: summary.title, modelName: modelName, date: RelativeDay.long(summary.updatedAt), state: state,
             projectSegment: tag?.accessibilitySegment)))
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        // `children: .ignore` remplace l'element du bouton, action comprise : la pression est rendue a VoiceOver (C15).
+        .accessibilityAction { select() }
         .accessibilityAction(named: Text("Supprimer")) { app.chat.requestDeletion(of: summary.id) }
         .accessibilityIdentifier("conversation-badge")
     }
 
-    @ViewBuilder
-    private var indicator: some View {
-        switch state {
-        case .normal:
-            EmptyView()
-        case .generating:
-            // Reduce Motion : point statique (porte par `HubRunningDot`).
-            HubRunningDot(size: 10, cutout: Theme.listBackground)
-        case .failed:
-            // Echec : octogone, le triangle est reserve aux avertissements (PA-20, SPEC D19).
-            Image(systemName: "xmark.octagon.fill")
-                .font(.system(size: 11))
-                .foregroundStyle(Theme.err)
-                .background(Circle().fill(Theme.listBackground).padding(-2))
-        }
+    /// Clic et pression d'accessibilite.
+    private func select() {
+        Task { await app.chat.select(summary.id) }
     }
 }

@@ -75,7 +75,7 @@ final class AppState {
         let models = ModelsModel(services: services, defaults: defaults)
         self.models = models
         accounts.onKeysChanged = { id in
-            await chat.accountsChanged()
+            await chat.accountsChanged(provider: id)
             await models.keysChanged(provider: id)
         }
         models.onChanged = { await chat.modelsChanged() }
@@ -84,6 +84,7 @@ final class AppState {
         let github = GitHubModel(services: services)
         self.github = github
         github.onAccountChanged = { await projects.refreshService() }
+        github.onTokenSaved = { projects.noteGitHubTokenSaved() }
         // Liaisons de navigation (aucune regle : le modele de projets ne connait ni les vues ni les sections).
         projects.isSectionActive = { [weak self] in self?.section == .projects }
         projects.openProjectsSection = { [weak self] in self?.navigate(to: .projects) }
@@ -148,6 +149,28 @@ final class AppState {
     func revealSearch() {
         isConversationListCollapsed = false
         chat.focusSearch()
+    }
+
+    /// Prend la demande posee par un echec de clonage et prepare les Reglages : onglet GitHub, et saisie du jeton s'il n'y en a aucun.
+    /// `true` : la vue doit ouvrir la fenetre Reglages. L'application n'est jamais activee de force.
+    ///
+    /// SECURITE : la fenetre arrive sans que l'utilisateur l'ait demandee, peut-etre pendant qu'il tape. Aucun champ secret ne doit
+    /// alors recevoir le clavier : la saisie du jeton est retenue, et un champ secret deja en cours de saisie le perd tout de suite.
+    func prepareGitHubSettings() -> Bool {
+        guard let redirect = projects.takeGitHubSettingsRedirect() else { return false }
+        github.holdTokenEntry()
+        Self.endSecureEditing()
+        settingsTab = .github
+        if redirect == .addToken { Task { await github.requestTokenEntry() } }
+        return true
+    }
+
+    /// Le rendu SwiftUI qui retire le champ vient apres : le clavier lui est retire immediatement, dans toute fenetre de l'app.
+    private static func endSecureEditing() {
+        for window in NSApplication.shared.windows
+        where (window.firstResponder as? NSTextView)?.delegate is NSSecureTextField {
+            window.makeFirstResponder(nil)
+        }
     }
 
     func navigate(to target: AppSection) {

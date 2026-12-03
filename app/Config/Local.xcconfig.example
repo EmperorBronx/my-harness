@@ -1,5 +1,7 @@
 // Copier en `Local.xcconfig` (ignore par git). Identite « Apple Development » du trousseau local ; HUB_TEAM_ID = OU du certificat
 // (`security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject`). Developer ID : la valeur viendra plus tard (lot 4b-5).
+// Mac de build distant : les scripts signent avec la seule identite du trousseau dedie (scripts/setup-signing-keychain.sh), en imposant
+// CODE_SIGN_IDENTITY (empreinte) et `--keychain` en ligne de commande ; ce fichier garde Manual, l'equipe et HUB_TEAM_ID.
 CODE_SIGN_STYLE = Manual
 CODE_SIGN_IDENTITY = Apple Development
 DEVELOPMENT_TEAM = XXXXXXXXXX

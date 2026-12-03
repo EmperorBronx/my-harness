@@ -1,6 +1,56 @@
 {
   "sourceLanguage" : "fr",
   "strings" : {
+    "Cette clé n’est pas limitée à un espace de travail. Créez une clé limitée à un espace de travail dans la Console Anthropic, puis collez-la ici." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This key isn’t scoped to a workspace. Create a workspace-scoped key in the Anthropic Console, then paste it here."
+          }
+        }
+      }
+    },
+    "Cette clé n’est pas limitée à un espace de travail. Créez une clé limitée à un espace de travail dans la Console Anthropic, puis remplacez-la avec « Modifier la clé… »." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This key isn’t scoped to a workspace. Create a workspace-scoped key in the Anthropic Console, then replace it with “Edit Key…”."
+          }
+        }
+      }
+    },
+    "Clé sans espace de travail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key Not Scoped to a Workspace"
+          }
+        }
+      }
+    },
+    "La clé d’API %@ n’est pas limitée à un espace de travail. Créez une clé limitée à un espace de travail dans la Console Anthropic, puis remplacez-la dans Réglages > Comptes IA." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %@ API key isn’t scoped to a workspace. Create a workspace-scoped key in the Anthropic Console, then replace it in Settings > AI Accounts."
+          }
+        }
+      }
+    },
+    "Le fournisseur a refusé la requête." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The provider rejected the request."
+          }
+        }
+      }
+    },
     "« %@ » est prêt." : {
       "localizations" : {
         "en" : {
@@ -1032,6 +1082,16 @@
         }
       }
     },
+    "Ajoutez d’abord une clé d’API dans Réglages > Comptes IA." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add an API key in Settings > AI Accounts first."
+          }
+        }
+      }
+    },
     "Ajoutez une clé d’API d’un fournisseur d’IA. Elle est enregistrée sur ce Mac, dans le Trousseau, et n’est jamais affichée en entier." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1767,6 +1827,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "key rejected"
+          }
+        }
+      }
+    },
+    "clé sans espace de travail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "key not scoped to a workspace"
           }
         }
       }
@@ -3188,6 +3258,26 @@
         }
       }
     },
+    "Jeton GitHub enregistré, pas encore essayé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub token saved, not tried yet"
+          }
+        }
+      }
+    },
+    "Jeton GitHub enregistré. Vous pouvez relancer le clonage." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub token saved. You can start the clone again."
+          }
+        }
+      }
+    },
     "Jeton GitHub supprimé" : {
       "localizations" : {
         "en" : {
@@ -3334,6 +3424,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The clone failed"
+          }
+        }
+      }
+    },
+    "Le clonage de « %@ » a échoué sans avoir essayé ce jeton. Réessayez : l’adresse, la destination et le nom du projet sont conservés." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloning “%@” failed without trying this token. Try again: the address, destination and project name are kept."
           }
         }
       }
@@ -4520,6 +4620,16 @@
         }
       }
     },
+    "Ouverture de Réglages > GitHub pour vérifier le jeton." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opening Settings > GitHub to check the token."
+          }
+        }
+      }
+    },
     "Ouvre la conversation dans le Chat" : {
       "localizations" : {
         "en" : {
@@ -5677,6 +5787,146 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You, %@. %@. Not processed by %@"
+          }
+        }
+      }
+    },
+    "Ouverture de Réglages > GitHub pour ajouter un jeton. Activez le champ du jeton pour le saisir." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opening Settings > GitHub to add a token. Activate the token field to type it."
+          }
+        }
+      }
+    },
+    "Cliquez pour saisir le jeton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click to enter the token"
+          }
+        }
+      }
+    },
+    "Activez pour saisir le jeton." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activate to type the token."
+          }
+        }
+      }
+    },
+    "Réponse du fournisseur :" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider response:"
+          }
+        }
+      }
+    },
+    "%@ : requête refusée par le fournisseur, clé non enregistrée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: request rejected by the provider, key not saved"
+          }
+        }
+      }
+    },
+    "%@ : requête refusée par le fournisseur" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: request rejected by the provider"
+          }
+        }
+      }
+    },
+    "%@ : clé sans espace de travail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: key not scoped to a workspace"
+          }
+        }
+      }
+    },
+    "Nouvelle clé enregistrée" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Key Saved"
+          }
+        }
+      }
+    },
+    "Une nouvelle clé d’API %@ est enregistrée. Réessayez pour obtenir la réponse. Votre message est conservé." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A new %@ API key is saved. Try again to get the response. Your message is kept."
+          }
+        }
+      }
+    },
+    "GitHub ne trouve pas « %@ », ou votre compte GitHub n’y a pas accès. Vérifiez les droits du jeton sur ce dépôt. Si l’adresse est erronée, choisissez « Fermer », puis clonez de nouveau avec la bonne adresse." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub cannot find “%@”, or your GitHub account does not have access to it. Check the token’s permissions on this repository. If the address is wrong, choose “Close”, then clone again with the right address."
+          }
+        }
+      }
+    },
+    "GitHub ne trouve pas « %@ », ou ce dépôt est privé et vous n’y avez pas accès. Aucun compte GitHub n’est configuré. Pour un dépôt privé, ajoutez un compte GitHub qui y a accès. Si l’adresse est erronée, choisissez « Fermer », puis clonez de nouveau avec la bonne adresse." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub cannot find “%@”, or this repository is private and you do not have access to it. No GitHub account is set up. For a private repository, add a GitHub account that has access to it. If the address is wrong, choose “Close”, then clone again with the right address."
+          }
+        }
+      }
+    },
+    "Le dossier « %@ » existe déjà dans « %@ » et n’est pas vide. Luina Harness ne l’écrase jamais et ne l’a pas modifié. « Fermer » retire ce projet de la liste sans toucher aux fichiers ; vous pourrez ensuite cloner le dépôt dans un autre dossier." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder “%@” already exists in “%@” and is not empty. Luina Harness never overwrites it and did not change it. “Close” removes this project from the list without touching any files; you can then clone the repository into another folder."
+          }
+        }
+      }
+    },
+    "Il n’y a pas assez d’espace libre sur ce Mac pour copier ce dépôt. Libérez de l’espace, puis réessayez. Pour utiliser un autre disque, choisissez « Fermer », puis clonez de nouveau le dépôt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is not enough free space on this Mac to copy this repository. Free up space, then try again. To use another disk, choose “Close”, then clone the repository again."
+          }
+        }
+      }
+    },
+    "Une erreur inattendue est survenue. Vérifiez votre connexion, puis réessayez." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An unexpected error occurred. Check your connection, then try again."
           }
         }
       }

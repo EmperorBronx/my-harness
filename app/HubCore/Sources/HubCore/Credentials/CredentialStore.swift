@@ -141,7 +141,13 @@ public actor CredentialsService {
             guard let stored else { throw .missingAPIKey }
             key = stored
         }
-        try await aiProvider.testConnection(apiKey: key)
+        do throws(AIError) {
+            try await aiProvider.testConnection(apiKey: key)
+        } catch {
+            // Le message d'un refus sera AFFICHE : nettoye et borne ici avec la cle reellement testee, quel que soit le fournisseur.
+            guard case .invalidRequest(let message) = error else { throw error }
+            throw .invalidRequest(ProviderSupport.displayableMessage(message, secrets: [key.reveal()]))
+        }
     }
 
     /// Teste la connexion et renvoie un resultat presentable (jamais d'erreur brute), avec delai maximal.
@@ -195,6 +201,11 @@ public enum ConnectionTestOutcome: Sendable, Hashable {
     case timedOut
     /// Test impossible : erreur du fournisseur (5xx, reponse illisible).
     case unavailable
+    /// Cle non limitee a un espace de travail (Anthropic) : inutilisable telle quelle, jamais enregistree.
+    case keyNotScopedToWorkspace
+    /// Requete refusee par le fournisseur (400/404/413/422...). `message` : texte du serveur, NON FIABLE, deja nettoye et borne ;
+    /// a afficher en texte brut. Peut etre vide.
+    case refused(message: String)
     /// Aucune cle a tester.
     case missingKey
     /// Forme de cle inutilisable (vide, espaces).
@@ -211,16 +222,23 @@ public enum ConnectionTestOutcome: Sendable, Hashable {
         case .network: self = .unreachable
         case .missingAPIKey: self = .missingKey
         case .cancelled: self = .cancelled
-        case .malformedResponse, .serverError, .invalidRequest, .modelNotFound: self = .unavailable
+        case .keyNotScopedToWorkspace: self = .keyNotScopedToWorkspace
+        case .invalidRequest(let message): self = .refused(message: message)
+        case .malformedResponse, .serverError, .modelNotFound: self = .unavailable
         }
     }
 
     /// Vrai si la cle peut etre enregistree.
     public var acceptsKey: Bool { self == .valid || self == .validButLimited }
     /// Vrai si l'echec vient de la cle (et non d'un probleme de connexion).
-    public var isKeyProblem: Bool { self == .rejected || self == .missingKey || self == .malformedKey }
-    /// Vrai si le test n'a pas pu conclure (statut « Non verifiee »).
-    public var isInconclusive: Bool { self == .unreachable || self == .timedOut || self == .unavailable }
+    public var isKeyProblem: Bool { self == .rejected || self == .missingKey || self == .malformedKey || self == .keyNotScopedToWorkspace }
+    /// Vrai si le test ne valide ni ne rejette la cle (statut « Non verifiee » d'une cle enregistree).
+    public var isInconclusive: Bool {
+        switch self {
+        case .unreachable, .timedOut, .unavailable, .refused, .keyNotScopedToWorkspace: true
+        case .valid, .validButLimited, .rejected, .missingKey, .malformedKey, .storageFailed, .cancelled: false
+        }
+    }
 }
 
 public struct KeySaveResult: Sendable, Hashable {

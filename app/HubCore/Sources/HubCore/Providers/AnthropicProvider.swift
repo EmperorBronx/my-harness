@@ -109,10 +109,15 @@ public struct AnthropicProvider: AIProvider {
                 let request = try makeRequest(path: "v1/models", query: query, key: apiKey)
                 let (data, head) = try await transport.data(for: request)
                 guard (200..<300).contains(head.status) else {
-                    throw classify(head: head, body: String(decoding: data, as: UTF8.self), key: apiKey)
+                    let errorBody = String(decoding: data, as: UTF8.self)
+                    logger.logModelsFailure(status: head.status, type: ProviderSupport.errorType(from: errorBody), secrets: [apiKey.reveal()])
+                    throw classify(head: head, body: errorBody, key: apiKey)
                 }
                 let page: Page
-                do { page = try decoder.decode(Page.self, from: data) } catch { throw AIError.malformedResponse("liste de modèles illisible") }
+                do { page = try decoder.decode(Page.self, from: data) } catch {
+                    logger.logModelsFailure(status: head.status, type: ProviderErrorType("malformed_response"), secrets: [apiKey.reveal()])
+                    throw AIError.malformedResponse("liste de modèles illisible")
+                }
                 result += page.data.map { ModelInfo(id: $0.id, displayName: $0.displayName ?? $0.id, providerID: descriptor.id) }
                 guard page.hasMore == true, let last = page.lastId ?? page.data.last?.id, last != afterID else { break }
                 afterID = last
@@ -200,15 +205,16 @@ public struct AnthropicProvider: AIProvider {
     // MARK: Classification des erreurs
 
     private func classifyStreamError(_ failure: StreamEvent.Failure?, key: APIKey) -> AIError {
-        let message = SecretScrubber.scrub(failure?.message ?? "", secrets: [key.reveal()])
+        // Meme nettoyage que les erreurs HTTP : le texte vient aussi du serveur.
+        let message = ProviderSupport.displayableMessage(failure?.message ?? "", secrets: [key.reveal()])
         switch failure?.type {
         case "authentication_error", "permission_error": return .invalidAPIKey
         case "rate_limit_error": return .rateLimited(retryAfter: nil)
         case "billing_error": return .quotaExceeded
-        case "overloaded_error": return .serverError(status: 529, message: String(message.prefix(300)))
-        case "not_found_error": return .modelNotFound(String(message.prefix(300)))
-        case "invalid_request_error": return .invalidRequest(String(message.prefix(300)))
-        default: return .serverError(status: 500, message: String(message.prefix(300)))
+        case "overloaded_error": return .serverError(status: 529, message: message)
+        case "not_found_error": return .modelNotFound(message)
+        case "invalid_request_error": return .invalidRequest(message)
+        default: return .serverError(status: 500, message: message)
         }
     }
 
@@ -222,8 +228,25 @@ public struct AnthropicProvider: AIProvider {
         case 429:
             if body.contains("enforced_spend_limit_reached") { return .quotaExceeded }
             return .rateLimited(retryAfter: ProviderSupport.retryAfter(head))
+        case 400 where Self.isUnscopedKeyRefusal(body): return .keyNotScopedToWorkspace
         case 400, 404, 413, 422: return .invalidRequest(message)
         default: return .serverError(status: head.status, message: message)
         }
+    }
+
+    /// Refus d'une cle qui n'est pas limitee a un espace de travail (`invalid_request_error`). Aucun code dedie n'est fourni : on
+    /// exige le nom de l'en-tete que l'app n'envoie jamais ET la mention de la portee. Tout autre libelle reste un
+    /// `invalidRequest`, dont le message est montre tel quel.
+    private static func isUnscopedKeyRefusal(_ body: String) -> Bool {
+        struct Envelope: Decodable {
+            struct Inner: Decodable {
+                let type: String?
+                let message: String?
+            }
+            let error: Inner?
+        }
+        guard let error = (try? JSONDecoder().decode(Envelope.self, from: Data(body.utf8)))?.error,
+              error.type == "invalid_request_error", let message = error.message?.lowercased() else { return false }
+        return message.contains("anthropic-workspace-id") && message.contains("scoped to a workspace")
     }
 }

@@ -26,7 +26,7 @@ struct SystemFolderPicker: FolderPicking {
             panel.message = message
             panel.prompt = prompt
             let finish: @MainActor (NSApplication.ModalResponse) -> Void = { response in
-                continuation.resume(returning: response == .OK ? panel.url?.path(percentEncoded: false) : nil)
+                continuation.resume(returning: response == .OK ? panel.url.map(Self.transmittedPath(for:)) : nil)
             }
             if let window = NSApp.keyWindow {
                 panel.beginSheetModal(for: window) { response in MainActor.assumeIsolated { finish(response) } }
@@ -34,6 +34,15 @@ struct SystemFolderPicker: FolderPicking {
                 panel.begin { response in MainActor.assumeIsolated { finish(response) } }
             }
         }
+    }
+
+    /// Chemin transmis au helper pour un dossier choisi. Pour un dossier, `path(percentEncoded: false)` garde le « / » final, que le
+    /// helper refuse (chemin non canonique) : on l'enleve ici, hors racine, et RIEN d'autre (ni normalisation Unicode, ni resolution
+    /// de liens symboliques). La validation reste chez le helper.
+    nonisolated static func transmittedPath(for url: URL) -> String {
+        var scalars = url.path(percentEncoded: false).unicodeScalars
+        while scalars.count > 1, scalars.last == "/" { scalars.removeLast() }
+        return String(scalars)
     }
 }
 
@@ -61,7 +70,13 @@ struct CloneForm: Equatable {
         case service
     }
 
-    var urlText = ""
+    var urlText = "" { didSet { if urlText != oldValue { urlRevision += 1 } } }
+    /// Compte les changements de l'adresse. Presentation : aucune copie de la saisie, qui peut contenir un secret.
+    private(set) var urlRevision = 0
+    /// `urlRevision` au dernier envoi : une erreur issue de cet envoi ne met le champ en erreur que tant que l'adresse n'a pas change.
+    var submittedURLRevision: Int?
+    /// Envois tentes depuis l'ouverture de la feuille.
+    var submitCount = 0
     var parentPath: String?
     var parentLabel: String?
     var name = ""
@@ -99,6 +114,21 @@ enum AddFolderState: Equatable {
     case refused(FolderRefusal)
 }
 
+/// Acces GitHub avec lequel un clonage a ete lance : de quoi ne rien affirmer, plus tard, sur un jeton qui n'a pas servi.
+/// Un drapeau et un compteur : jamais de valeur ni d'extrait de jeton.
+struct CloneCredentialContext: Equatable {
+    /// Clonage demande avec le jeton enregistre (`CloneAccess.storedToken`).
+    var usedStoredToken = false
+    /// `ProjectsModel.gitHubTokenRevision` au lancement.
+    var tokenRevision = 0
+}
+
+/// Demande d'ouverture des Reglages posee par UN echec : `id` distingue deux echecs identiques successifs.
+struct GitHubSettingsRequest: Equatable {
+    let id = UUID()
+    let redirect: GitHubSettingsRedirect
+}
+
 /// Clonage en cours (un seul a la fois).
 struct CloneRun: Equatable {
     var projectID: UUID?
@@ -109,6 +139,9 @@ struct CloneRun: Equatable {
     var folderName: String
     var progress: CloneProgress?
     var isCancelling = false
+    var credential = CloneCredentialContext()
+    /// Ligne `interrupted` / `failed` que ce clonage reprend (`CloneStartRequest.restarting`).
+    var restarting: UUID?
 }
 
 /// Essai de clonage termine sans projet (la reservation est retiree par le cœur) : ligne locale « Echec / Clonage annule » + carte.
@@ -120,9 +153,13 @@ struct CloneAttempt: Identifiable, Equatable {
     var parentLabel: String
     var folderName: String
     var problem: CloneProblem
+    var credential = CloneCredentialContext()
+    /// Projet que la relance doit reprendre, s'il existe encore (« Recommencer » refuse au demarrage).
+    var restarting: UUID?
 
     var context: CloneProblemContext {
-        CloneProblemContext(repository: "\(repository.owner)/\(repository.name)", folderName: folderName, parentLabel: parentLabel, hasAccount: false)
+        CloneProblemContext(repository: "\(repository.owner)/\(repository.name)", folderName: folderName, parentLabel: parentLabel,
+                            hasAccount: credential.usedStoredToken)
     }
 }
 
@@ -164,6 +201,14 @@ final class ProjectsModel {
             NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
         }
     }
+    /// App masquee (⌘H) : ouvrir les Reglages la reafficherait. Injectable : les tests ne masquent rien.
+    var isAppHidden: () -> Bool = { NSApplication.shared.isHidden }
+    /// App au premier plan : sinon la fenetre Reglages passerait devant ce que l'utilisateur fait ailleurs. Injectable.
+    var isAppActive: () -> Bool = { NSApplication.shared.isActive }
+    /// Fenetre qui recoit le clavier. Injectable.
+    var keyWindow: () -> NSWindow? = { NSApplication.shared.keyWindow }
+    /// Fenetre principale : celle de la vue qui redirige, signalee par elle.
+    @ObservationIgnored weak var mainWindow: NSWindow?
 
     // Liste (cache local d'abord)
     private(set) var allProjects: [ProjectSummary] = []
@@ -181,11 +226,17 @@ final class ProjectsModel {
     // Service d'assistance, compte GitHub
     private(set) var service: ProjectServiceStatus?
     private(set) var hasGitHubAccount = false
+    /// Jetons enregistres depuis le lancement (`noteGitHubTokenSaved`) : un compte, aucune valeur.
+    private(set) var gitHubTokenRevision = 0
+    /// Redirection vers Reglages > GitHub que la vue presente (`redirectsToGitHubSettings`) prend aussitot : jamais mise de cote.
+    private(set) var gitHubSettingsRequest: GitHubSettingsRequest?
+    /// La vue qui redirige est a l'ecran (fenetre principale ouverte). Sans elle, aucune demande n'est posee.
+    private(set) var hasRedirectView = false
 
     // Clonage
     private(set) var cloneRun: CloneRun?
     private(set) var attempt: CloneAttempt?
-    private var projectProblems: [UUID: CloneProblem] = [:]
+    private var projectProblems: [UUID: (problem: CloneProblem, credential: CloneCredentialContext)] = [:]
     var form = CloneForm()
     private(set) var urlFocusTick = 0
     var readyToast: ReadyToast?
@@ -201,9 +252,19 @@ final class ProjectsModel {
     // Feuilles et dialogues
     var sheet: ProjectsSheet?
     private(set) var addState: AddFolderState?
-    var addName = ""
+    var addName = "" { didSet { if addName != oldValue { addNameEdited = true } } }
     private(set) var isAdding = false
-    private(set) var addNameProblem: String?
+    private(set) var addNameProblem: String? {
+        didSet {
+            addNameEdited = false
+            if addNameProblem != nil { addNameReports += 1 }
+        }
+    }
+    /// Presentation (charte C7) : saisie modifiee depuis le refus, et nombre de refus signales (meme identiques).
+    private(set) var addNameEdited = false
+    private(set) var addNameReports = 0
+    /// Messages qui mettent le champ en erreur ; le message affiche sous le champ reste `addNameProblem`.
+    var addNameFieldErrors: [String] { addNameEdited ? [] : [addNameProblem].compactMap { $0 } }
     var pendingRemoval: RemovalRequest?
     var isConfirmingQuit = false
     /// Conversation pour laquelle la feuille « Rattacher a un projet » est ouverte (menu Conversation, « Choisir un autre projet… »).
@@ -212,8 +273,17 @@ final class ProjectsModel {
 
     // Detail
     var isRenaming = false
-    var renameText = ""
-    private(set) var renameProblem: String?
+    var renameText = "" { didSet { if renameText != oldValue { renameEdited = true } } }
+    private(set) var renameProblem: String? {
+        didSet {
+            renameEdited = false
+            if renameProblem != nil { renameReports += 1 }
+        }
+    }
+    /// Comme pour `addName` : presentation seule.
+    private(set) var renameEdited = false
+    private(set) var renameReports = 0
+    var renameFieldErrors: [String] { renameEdited ? [] : [renameProblem].compactMap { $0 } }
     private(set) var relocationNotice: RelocationNotice?
     private(set) var isWorkingOnFolder = false
     /// Message ponctuel (jamais conserve) : « Le projet « X » a ete retire… » pour la conversation ouverte du Chat (31 D).
@@ -440,6 +510,8 @@ final class ProjectsModel {
     func submitClone() {
         guard !form.isStarting, cloneRun == nil, !isRestarting else { return }
         form.submitAttempted = true
+        form.submittedURLRevision = form.urlRevision
+        form.submitCount += 1
         form.startProblem = nil
         guard case .valid(let repository) = form.urlValidation else { urlFocusTick += 1; return }
         guard form.nameValidation == nil else { return }
@@ -460,13 +532,16 @@ final class ProjectsModel {
             return
         }
         startCallCount += 1
+        let access: CloneAccess = hasGitHubAccount ? .storedToken : .anonymous
+        let credential = CloneCredentialContext(usedStoredToken: access == .storedToken, tokenRevision: gitHubTokenRevision)
         let request = CloneStartRequest(
             repository: repository, parent: location, folderName: nil, projectName: name.isEmpty ? nil : name,
-            access: hasGitHubAccount ? .storedToken : .anonymous, restarting: restarting)
+            access: access, restarting: restarting)
         let parentLabel = CloneService.abbreviatedLabel(for: parentPath)
         let run = CloneRun(
             projectID: nil, repository: repository, name: name.isEmpty ? ProjectRules.defaultName(for: repository) : name,
-            parentPath: parentPath, parentLabel: parentLabel, folderName: repository.name)
+            parentPath: parentPath, parentLabel: parentLabel, folderName: repository.name,
+            credential: credential, restarting: restarting)
         do {
             let stream = try await services.cloneService.start(request)
             sheet = nil
@@ -495,7 +570,8 @@ final class ProjectsModel {
         await cloneConsumer?.value
     }
 
-    private func handleStartError(_ error: CloneStartError, run: CloneRun) {
+    /// Interne (et non prive) : les tests couvrent chaque `CloneStartError`.
+    func handleStartError(_ error: CloneStartError, run: CloneRun) {
         // Demarrage refuse depuis la feuille : l'erreur reste DANS la feuille. Depuis « Reessayer » / « Recommencer » (pas de feuille),
         // elle devient un essai local avec sa carte : l'utilisateur ne perd jamais l'information.
         let inSheet = sheet == .clone
@@ -510,6 +586,7 @@ final class ProjectsModel {
             if inSheet { form.startProblem = .service } else { showAttempt(run, .serviceUnavailable(.unreachable)) }
         case .tokenRequired, .tokenUnreadable:
             if inSheet { form.startProblem = .token } else { showAttempt(run, .tokenUnavailable) }
+            redirectAfterStartError(.tokenUnavailable, run: run)
         case .invalidDestination:
             if inSheet { form.startProblem = .destination(error.errorDescription ?? "") } else { alertMessage = error.errorDescription }
         case .project(let projectError):
@@ -523,7 +600,66 @@ final class ProjectsModel {
         case .failed(let kind):
             sheet = nil
             showAttempt(run, .failed(kind))
+            redirectAfterStartError(.failed(kind), run: run)
         }
+    }
+
+    // MARK: Redirection vers Reglages > GitHub
+
+    /// Appelee UNIQUEMENT quand un echec vient de se produire (jamais au lancement, a la reprise, ni a la selection d'une carte) : une
+    /// demande par echec, seulement si la cause tient a l'acces GitHub, si l'utilisateur est toujours dans la section Projets, l'app au
+    /// premier plan et non masquee, et le clavier dans la fenetre principale (ou une de ses feuilles). Sinon la demande est
+    /// abandonnee, jamais differee : la carte d'echec reste.
+    /// - Parameter credential: acces avec lequel CE clonage a ete lance. Jeton enregistre depuis, ou present sans avoir servi : rien a
+    ///   ajouter ni a verifier (la carte propose de reessayer), aucune redirection.
+    private func requestGitHubSettings(after problem: CloneProblem, credential: CloneCredentialContext) -> GitHubSettingsRedirect? {
+        guard hasRedirectView, !isAppHidden(), isAppActive(), isMainWindowKey, isSectionActive(),
+              credential.tokenRevision == gitHubTokenRevision, credential.usedStoredToken || !hasGitHubAccount,
+              let redirect = GitHubSettingsRedirect(problem: problem, hasStoredToken: hasGitHubAccount) else { return nil }
+        gitHubSettingsRequest = GitHubSettingsRequest(redirect: redirect)
+        return redirect
+    }
+
+    /// La fenetre qui recoit le clavier est la principale, ou une feuille attachee a elle (la feuille de clonage comprise). Reglages,
+    /// autre fenetre, popover ou aucune fenetre : non.
+    private var isMainWindowKey: Bool {
+        guard let mainWindow else { return false }
+        var window = keyWindow()
+        while let current = window {
+            if current === mainWindow { return true }
+            window = current.sheetParent
+        }
+        return false
+    }
+
+    /// La vue qui redirige apparait ou disparait. Une demande non prise est abandonnee dans les deux cas : rien n'est rejoue.
+    func redirectViewPresenceChanged(_ isPresent: Bool) {
+        hasRedirectView = isPresent
+        gitHubSettingsRequest = nil
+    }
+
+    /// Refus au demarrage : la carte n'est pas annoncee d'elle-meme, on dit le titre et ce qui s'ouvre.
+    private func redirectAfterStartError(_ problem: CloneProblem, run: CloneRun) {
+        guard let redirect = requestGitHubSettings(after: problem, credential: run.credential) else { return }
+        let title = CloneProblemMessages.content(for: problem, context: problemContext(for: run)).title
+        announce("\(title). \(redirect.spokenNotice)")
+    }
+
+    /// La vue prend la demande : elle n'est servie qu'une fois.
+    func takeGitHubSettingsRedirect() -> GitHubSettingsRedirect? {
+        defer { gitHubSettingsRequest = nil }
+        return gitHubSettingsRequest?.redirect
+    }
+
+    /// Un jeton vient d'etre enregistre (le fait seul). Les echecs anterieurs ne l'ont pas essaye : leurs cartes proposent de relancer,
+    /// et le refus affiche dans la feuille n'a plus lieu d'etre. Le compte lui-meme est relu par `refreshService`.
+    func noteGitHubTokenSaved() {
+        let sheetWaiting = sheet == .clone && form.startProblem == .token
+        let waiting = sheetWaiting || attempt?.problem.concernsGitHubAccess == true
+            || projectProblems.values.contains { $0.problem.concernsGitHubAccess }
+        gitHubTokenRevision += 1
+        if form.startProblem == .token { form.startProblem = nil }
+        if waiting { announce(String(localized: "Jeton GitHub enregistré. Vous pouvez relancer le clonage.")) }
     }
 
     /// Affiche un essai local (carte a la place du detail) et le selectionne.
@@ -580,18 +716,21 @@ final class ProjectsModel {
 
     /// Le cœur retire la reservation sur echec / annulation nettoyee : l'essai devient une ligne locale. Sinon (interrompu, annulation
     /// non nettoyee) le projet reste dans la liste et la carte s'affiche dans son detail.
-    private func settleProblem(_ run: CloneRun, _ problem: CloneProblem, wasSelected: Bool) async {
+    /// Interne (et non prive) : les tests couvrent la carte portee par un projet, que le cœur ne laisse que si le retrait echoue.
+    func settleProblem(_ run: CloneRun, _ problem: CloneProblem, wasSelected: Bool) async {
         await reload()
         if let id = run.projectID, allProjects.contains(where: { $0.id == id }) {
-            projectProblems[id] = problem
+            projectProblems[id] = (problem, run.credential)
         } else {
             finishWithoutProject(run, problem: problem)
             if wasSelected, let attempt { selectedID = attempt.id; projectConversations = [] }
         }
         let context = problemContext(for: run)
         let content = CloneProblemMessages.content(for: problem, context: context)
+        let redirect = requestGitHubSettings(after: problem, credential: run.credential)
         if case .failed(.cancelled, _) = problem { announce(String(localized: "Clonage annulé")) } else {
-            announce(String(localized: "Clonage échoué : \(content.title)"))
+            let failure = String(localized: "Clonage échoué : \(content.title)")
+            announce(redirect.map { "\(failure). \($0.spokenNotice)" } ?? failure)
         }
         if problem == .interruptedByServiceLoss { await refreshService() }
     }
@@ -599,31 +738,46 @@ final class ProjectsModel {
     private func finishWithoutProject(_ run: CloneRun, problem: CloneProblem) {
         attempt = CloneAttempt(
             repository: run.repository, name: run.name, parentPath: run.parentPath, parentLabel: run.parentLabel,
-            folderName: run.folderName, problem: problem)
+            folderName: run.folderName, problem: problem, credential: run.credential, restarting: run.restarting)
     }
 
     private func problemContext(for run: CloneRun) -> CloneProblemContext {
         CloneProblemContext(repository: "\(run.repository.owner)/\(run.repository.name)", folderName: run.folderName, parentLabel: run.parentLabel, hasAccount: hasGitHubAccount)
     }
 
-    /// Carte a afficher pour un essai local (le compte GitHub est celui d'AUJOURD'HUI : cas 1 / 1 bis).
+    /// Carte d'un echec, au vu de l'acces avec lequel le clonage a ete lance : jamais comme si le jeton d'aujourd'hui avait servi.
+    /// Jeton enregistre depuis : « pas encore essaye » et « Reessayer ». Jeton supprime depuis : cas « aucun compte ».
+    private func content(for problem: CloneProblem, context: CloneProblemContext, credential: CloneCredentialContext) -> CloneProblemContent {
+        var context = context
+        context.hasAccount = hasGitHubAccount && credential.usedStoredToken
+        let untried = hasGitHubAccount && (!credential.usedStoredToken || credential.tokenRevision != gitHubTokenRevision)
+        if untried, let waiting = CloneProblemMessages.contentAwaitingRetry(for: problem, context: context) { return waiting }
+        return CloneProblemMessages.content(for: problem, context: context)
+    }
+
+    /// Carte a afficher pour un essai local.
     func content(for attempt: CloneAttempt) -> CloneProblemContent {
-        var context = attempt.context
-        context.hasAccount = hasGitHubAccount
-        return CloneProblemMessages.content(for: attempt.problem, context: context)
+        content(for: attempt.problem, context: attempt.context, credential: attempt.credential)
     }
 
     /// Carte d'un projet laisse `interrupted` / `failed` par le cœur.
     func problem(for project: ProjectSnapshot) -> CloneProblem {
-        projectProblems[project.id] ?? (project.cloneState == .interrupted ? .interruptedByRestart : .failed(.other))
+        projectProblems[project.id]?.problem ?? (project.cloneState == .interrupted ? .interruptedByRestart : .failed(.other))
     }
 
     func content(for project: ProjectSnapshot) -> CloneProblemContent {
         let parent = (project.folderPath as NSString).deletingLastPathComponent
         let context = CloneProblemContext(
             repository: "\(project.repoOwner)/\(project.repoName)", folderName: (project.folderPath as NSString).lastPathComponent,
-            parentLabel: CloneService.abbreviatedLabel(for: parent), hasAccount: hasGitHubAccount)
-        return CloneProblemMessages.content(for: problem(for: project), context: context)
+            parentLabel: CloneService.abbreviatedLabel(for: parent), hasAccount: hasGitHubAccount, onProjectCard: true)
+        let content = content(for: problem(for: project), context: context,
+                              credential: projectProblems[project.id]?.credential ?? CloneCredentialContext())
+        // La carte d'un projet ne sait pas rouvrir la feuille (elle refuserait le doublon) : aucune action qui y mene, meme en
+        // principale (la suivante prend alors sa place), pour ne jamais proposer un bouton sans effet.
+        let reopensSheet: [CloneProblemContent.Action] = [.editAddress, .editDestination, .chooseOtherFolder]
+        var actions = ([content.primary].compactMap { $0 } + content.secondary).filter { !reopensSheet.contains($0) }
+        return CloneProblemContent(title: content.title, message: content.message, tone: content.tone,
+                                   primary: actions.isEmpty ? nil : actions.removeFirst(), secondary: actions)
     }
 
     // MARK: Clonage : annulation, essai, reprise
@@ -660,7 +814,13 @@ final class ProjectsModel {
         guard cloneRun == nil, !form.isStarting, !isRestarting else { return }
         attempt = nil
         form.isStarting = true
-        cloneTask = Task { await begin(repository: target.repository, parentPath: target.parentPath, name: target.name, fromSheet: true) }
+        // Essai ne d'un « Recommencer » refuse : sa ligne existe toujours, la relance la REPREND (sinon : refus « doublon »).
+        let restarting = target.restarting.flatMap { id in
+            allProjects.first { $0.id == id && ($0.project.cloneState == .interrupted || $0.project.cloneState == .failed) }?.id
+        }
+        cloneTask = Task {
+            await begin(repository: target.repository, parentPath: target.parentPath, name: target.name, fromSheet: true, restarting: restarting)
+        }
     }
 
     private func reopenSheet(from target: CloneAttempt, chooseFolder: Bool) {

@@ -23,6 +23,11 @@ final class GitHubModel {
     private var work: Task<Void, Never>?
     /// Notifie le reste de l'app (cartes de clonage : « compte configure » / « aucun compte »).
     var onAccountChanged: (@MainActor () async -> Void)?
+    /// Un jeton vient d'etre enregistre (le fait seul, jamais sa valeur) : les echecs de clonage anterieurs ne l'ont pas essaye.
+    var onTokenSaved: (@MainActor () -> Void)?
+    /// `true` depuis une redirection automatique et jusqu'a un geste explicite de l'utilisateur : la saisie peut etre ouverte, mais
+    /// AUCUN champ de jeton n'est presente. Une frappe ou un collage destines ailleurs ne peuvent donc pas y tomber.
+    private(set) var tokenEntryHeld = false
 
     init(services: HubCoreServices) { self.services = services }
 
@@ -73,7 +78,21 @@ final class GitHubModel {
 
     func cancelEditing() async {
         editFailure = nil
+        tokenEntryHeld = false
         await services.githubAccount.cancelEditing()
+    }
+
+    /// Une redirection automatique va montrer les Reglages : le champ du jeton n'est plus presente tant qu'il n'est pas demande.
+    func holdTokenEntry() { tokenEntryHeld = true }
+
+    /// Geste explicite de l'utilisateur (clic dans le champ, « Ajouter un jeton… ») : le champ est de nouveau presente.
+    func releaseTokenEntry() { tokenEntryHeld = false }
+
+    /// Redirection apres un echec d'acces sans jeton : ouvre la saisie, sans jamais demander le focus. Sans effet si un jeton est
+    /// enregistre ou si un test est en cours ; une saisie deja ouverte (et son message d'erreur) est laissee telle quelle.
+    func requestTokenEntry() async {
+        guard last4 == nil, state != .testing, state != .editing else { return }
+        await beginEditing()
     }
 
     /// Ajout ou remplacement : test d'abord, enregistrement seulement si le test reussit. `token` n'est PAS memorise.
@@ -88,7 +107,9 @@ final class GitHubModel {
             if let summary = result.summary {
                 last4 = summary.last4
                 testedAt = .now
+                tokenEntryHeld = false
                 announce(String(localized: "GitHub : connexion réussie"))
+                onTokenSaved?()
                 await onAccountChanged?()
             } else if result.outcome != .cancelled {
                 editFailure = result.outcome

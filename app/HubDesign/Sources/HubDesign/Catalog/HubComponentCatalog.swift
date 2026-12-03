@@ -19,6 +19,11 @@ public struct HubComponentCatalog: View {
                 HubComponentCatalogProviders()
                 HubComponentCatalogCards()
                 HubComponentCatalogBanners()
+                HubComponentCatalogComposer()
+                HubComponentCatalogConversation()
+                HubComponentCatalogSurfaces()
+                HubComponentCatalogNavigation()
+                HubComponentCatalogForms()
             }
         }
     }

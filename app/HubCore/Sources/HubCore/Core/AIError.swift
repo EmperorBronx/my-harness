@@ -21,6 +21,9 @@ public enum AIError: Error, Sendable, Hashable {
     case serverError(status: Int, message: String)
     /// Requete refusee (400/404), contenu bloque, modele inconnu.
     case invalidRequest(String)
+    /// La cle n'est pas limitee a un espace de travail (Anthropic, HTTP 400) : le fournisseur exige alors l'en-tete
+    /// `anthropic-workspace-id`, que l'app n'envoie pas. La cle doit etre remplacee.
+    case keyNotScopedToWorkspace
     /// Le fournisseur ne reconnait pas l'identifiant du modele (ou la cle n'y a pas acces) : HTTP 404 sur l'envoi,
     /// code `model_not_found`. Le detail est le message du fournisseur, deja nettoye.
     case modelNotFound(String)
@@ -47,6 +50,8 @@ extension AIError: LocalizedError {
             String(localized: "Le fournisseur est indisponible ou surchargé.", bundle: .module)
         case .invalidRequest:
             String(localized: "Le fournisseur a refusé la requête.", bundle: .module)
+        case .keyNotScopedToWorkspace:
+            String(localized: "La clé d’API n’est pas limitée à un espace de travail.", bundle: .module)
         case .modelNotFound:
             String(localized: "Modèle introuvable chez le fournisseur.", bundle: .module)
         case .cancelled:
@@ -65,6 +70,7 @@ extension AIError: LocalizedError {
         case .malformedResponse(let d): "malformedResponse: \(d)"
         case .serverError(let s, let m): "serverError \(s): \(m)"
         case .invalidRequest(let d): "invalidRequest: \(d)"
+        case .keyNotScopedToWorkspace: "keyNotScopedToWorkspace"
         case .modelNotFound(let d): "modelNotFound: \(d)"
         case .cancelled: "cancelled"
         }

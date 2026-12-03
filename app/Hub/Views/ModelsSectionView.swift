@@ -19,16 +19,18 @@ struct ModelsSectionView: View {
                 set: { models.setExpanded(providerID, $0) }
             )
             DisclosureGroup(isExpanded: expanded) {
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: HubSpace.s3) {
                     actions(entry)
                     status(entry)
                     list(entry)
                 }
-                .padding(.top, 8)
+                .padding(.top, HubSpace.s2)
             } label: {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Modèles").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                    Text(summary(entry)).font(.caption).foregroundStyle(Theme.ink3)
+                    Text("Modèles").hubFont(HubFont.headline).foregroundStyle(HubColor.ink)
+                    // Chiffres de chasse egale pour les compteurs seuls.
+                    Text(HubFont.tabularDigits(summary(entry), in: HubFont.caption.proportional()))
+                        .hubFont(HubFont.caption.proportional()).foregroundStyle(HubColor.ink3)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Modèles, \(name). \(summary(entry))"))
@@ -62,15 +64,17 @@ struct ModelsSectionView: View {
                 models.refresh(providerID)
             } label: {
                 if refreshing {
-                    HStack(spacing: 6) { ProgressView().controlSize(.small); Text("Actualisation…") }
+                    HStack(spacing: HubSpace.s2) { ProgressView().controlSize(.small); Text("Actualisation…") }
                 } else {
                     Text("Actualiser la liste")
                 }
             }
+            .hubSecondary()
             .disabled(refreshing || !entry.hasKey)
             .accessibilityLabel(Text("Actualiser la liste, \(name)"))
             .accessibilityIdentifier("refresh-models-\(providerID.rawValue)")
             Button("Ajouter un modèle…") { models.beginAdd(provider: providerID) }
+                .hubSecondary()
                 .accessibilityLabel(Text("Ajouter un modèle, \(name)"))
                 .accessibilityIdentifier("add-model-\(providerID.rawValue)")
             Spacer()
@@ -83,18 +87,16 @@ struct ModelsSectionView: View {
     private func status(_ entry: ProviderModels) -> some View {
         if !entry.hasKey {
             Label("Ajoutez une clé pour récupérer la liste du fournisseur.", systemImage: "key")
-                .font(.caption).foregroundStyle(Theme.ink3)
+                .hubFont(HubFont.caption.proportional()).foregroundStyle(HubColor.ink3)
         } else if entry.isFallback {
-            Label("Liste de secours : le fournisseur n’a pas répondu.", systemImage: "exclamationmark.triangle")
-                .font(.caption).foregroundStyle(Theme.warn)
+            ResultBanner(content: .init(status: .warning, message: String(localized: "Liste de secours : le fournisseur n’a pas répondu.")))
                 .accessibilityIdentifier("models-fallback-\(providerID.rawValue)")
         } else if entry.isStale, let date = entry.fetchedAt {
-            Label("Liste non actualisée : \(causeText(entry.refreshFailure)). Dernière liste du \(date.formatted(date: .abbreviated, time: .shortened)).", systemImage: "exclamationmark.triangle")
-                .font(.caption).foregroundStyle(Theme.warn)
+            ResultBanner(content: .init(status: .warning, message: String(localized: "Liste non actualisée : \(causeText(entry.refreshFailure)). Dernière liste du \(date.formatted(date: .abbreviated, time: .shortened)).")))
                 .accessibilityIdentifier("models-stale-\(providerID.rawValue)")
         } else if let date = entry.fetchedAt {
-            Text("Liste actualisée le \(date.formatted(date: .abbreviated, time: .shortened)).")
-                .font(.caption).foregroundStyle(Theme.ink3)
+            Text(HubFont.tabularDigits(String(localized: "Liste actualisée le \(date.formatted(date: .abbreviated, time: .shortened))."), in: HubFont.caption.proportional()))
+                .hubFont(HubFont.caption.proportional()).foregroundStyle(HubColor.ink3)
                 .accessibilityIdentifier("models-fresh-\(providerID.rawValue)")
         }
     }
@@ -103,6 +105,7 @@ struct ModelsSectionView: View {
         switch failure {
         case .network: String(localized: "pas de connexion Internet")
         case .keyRejected, .keyMissing: String(localized: "clé refusée")
+        case .keyNotScopedToWorkspace: String(localized: "clé sans espace de travail")
         case .rateLimited, .quota: String(localized: "limite atteinte")
         default: String(localized: "fournisseur indisponible")
         }
@@ -124,7 +127,7 @@ struct ModelsSectionView: View {
     private func rowContent(_ rows: [ManagedModel], _ entry: ProviderModels) -> some View {
         ForEach(rows) { model in
             ModelRowView(model: model, provider: entry, focus: $focusedRow)
-            if model.id != rows.last?.id { Rectangle().fill(Theme.separator).frame(height: 1) }
+            if model.id != rows.last?.id { Rectangle().fill(HubColor.separator).frame(height: 1) }
         }
     }
 
@@ -133,10 +136,8 @@ struct ModelsSectionView: View {
         let filter = models.filters[providerID] ?? ""
         let rows = entry.entries.filter { filter.isEmpty || $0.displayName.localizedCaseInsensitiveContains(filter) || $0.modelID.localizedCaseInsensitiveContains(filter) }
         if models.showsSkeleton.contains(providerID) && entry.entries.isEmpty {
-            ForEach(0..<3, id: \.self) { _ in
-                RoundedRectangle(cornerRadius: 6).fill(Theme.fieldMuted).frame(height: 36)
-            }
-            .accessibilityHidden(true)
+            HubSkeleton(rows: 3, isFlush: true)
+                .accessibilityHidden(true)
         } else {
             if entry.entries.count >= 8 {
                 TextField("Filtrer les modèles", text: Binding(get: { filter }, set: { models.filters[providerID] = $0 }))
@@ -145,9 +146,9 @@ struct ModelsSectionView: View {
             }
             if entry.entries.isEmpty {
                 Text("Aucun modèle. Ajoutez-en un manuellement ou actualisez la liste.")
-                    .font(.caption).foregroundStyle(Theme.ink3)
+                    .hubFont(HubFont.caption.proportional()).foregroundStyle(HubColor.ink3)
             } else if rows.isEmpty {
-                Text("Aucun modèle ne correspond au filtre.").font(.caption).foregroundStyle(Theme.ink3)
+                Text("Aucun modèle ne correspond au filtre.").hubFont(HubFont.caption.proportional()).foregroundStyle(HubColor.ink3)
             }
             rowStack(rows, entry)
                 .accessibilityElement(children: .contain)
@@ -165,54 +166,65 @@ struct ModelRowView: View {
     var focus: FocusState<String?>.Binding
 
     private var providerName: String { provider.provider.displayName }
+    private var hasTags: Bool { model.isManual || model.isHidden || model.isRejected || !provider.hasKey }
 
     var body: some View {
         let models = app.models
-        HStack(alignment: .top, spacing: 10) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(verbatim: model.displayName).font(.body.weight(.medium)).foregroundStyle(Theme.ink).textSelection(.enabled)
+        HStack(alignment: .top, spacing: HubMetrics.rowColumnSpacing) {
+            // Le nom passe a la ligne : il n'est jamais tronque (R-T2).
+            HubListRow(title: model.displayName, in: .flush, wrapsTitle: true) {
+                EmptyView()
+            } content: {
                 if model.displayName != model.modelID {
-                    Text(verbatim: model.modelID).font(.caption.monospaced()).foregroundStyle(Theme.ink3).textSelection(.enabled)
+                    Text(verbatim: model.modelID).hubFont(HubFont.rowPath).foregroundStyle(HubColor.ink3)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                // Etiquettes masquees a VoiceOver : leur information est portee par le libelle de la ligne.
-                HubFlowLayout(spacing: 6) {
-                    if model.isManual { HubTag(Text("Ajouté manuellement"), tone: .manual) }
-                    if model.isHidden { HubTag(Text("Masqué"), tone: .neutral, systemImage: "eye.slash") }
-                    if model.isRejected { HubTag(Text("Rejeté par \(providerName) au dernier envoi"), tone: .warning) }
-                    if !provider.hasKey { HubTag(Text("Non proposé dans le Chat : aucune clé"), tone: .neutral, systemImage: "key") }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Toggle(isOn: Binding(get: { !model.isHidden }, set: { models.setHidden(model, hidden: !$0) })) {
-                Text("Afficher dans le sélecteur")
-            }
-            .toggleStyle(.switch)
-            .tint(Theme.accent)
-            .labelsHidden()
-            .controlSize(.small)
-            .help("Afficher dans le sélecteur")
-            .accessibilityLabel(Text("Afficher dans le sélecteur, \(model.displayName)"))
-            .accessibilityIdentifier("toggle-\(model.modelID)")
-            // Zone reservee pour l'alignement meme sans menu.
-            Group {
-                if model.isManual {
-                    Menu {
-                        Button("Modifier le modèle…") { models.beginEdit(model) }
-                        Button("Supprimer le modèle…", role: .destructive) { models.requestDeletion(model) }
-                    } label: {
-                        Label("Actions pour \(model.displayName)", systemImage: "ellipsis.circle").labelStyle(.iconOnly)
+                if hasTags {
+                    // Etiquettes masquees a VoiceOver : leur information est portee par le libelle de la ligne.
+                    HubFlowLayout(spacing: HubMetrics.rowFooterSpacing) {
+                        if model.isManual { HubTag(Text("Ajouté manuellement"), tone: .manual) }
+                        if model.isHidden { HubTag(Text("Masqué"), tone: .neutral, systemImage: "eye.slash") }
+                        if model.isRejected { HubTag(Text("Rejeté par \(providerName) au dernier envoi"), tone: .warning) }
+                        if !provider.hasKey { HubTag(Text("Non proposé dans le Chat : aucune clé"), tone: .neutral, systemImage: "key") }
                     }
-                    .menuStyle(.borderlessButton)
-                    .menuIndicator(.hidden)
-                    .help("Actions pour \(model.displayName)")
-                    .accessibilityIdentifier("menu-\(model.modelID)")
-                } else {
-                    Color.clear
+                    .padding(.top, HubMetrics.rowFooterTopPadding)
                 }
             }
-            .frame(width: 28, height: 22)
+            .textSelection(.enabled)
+            HStack(spacing: HubMetrics.rowColumnSpacing) {
+                Toggle(isOn: Binding(get: { !model.isHidden }, set: { models.setHidden(model, hidden: !$0) })) {
+                    Text("Afficher dans le sélecteur")
+                }
+                .toggleStyle(.switch)
+                .labelsHidden()
+                .controlSize(.small)
+                .help("Afficher dans le sélecteur")
+                .accessibilityLabel(Text("Afficher dans le sélecteur, \(model.displayName)"))
+                .accessibilityIdentifier("toggle-\(model.modelID)")
+                // Zone reservee pour l'alignement meme sans menu.
+                Group {
+                    if model.isManual {
+                        Menu {
+                            Button("Modifier le modèle…") { models.beginEdit(model) }
+                            Button("Supprimer le modèle…", role: .destructive) { models.requestDeletion(model) }
+                        } label: {
+                            HubIconLabel(Text("Actions pour \(model.displayName)"), systemImage: "ellipsis.circle")
+                        }
+                        // `.borderlessButton` ignore le cadre de l'etiquette : forme de bouton pour la cible de 28 pt (E6).
+                        .menuStyle(.button)
+                        .buttonStyle(.hubIcon(size: HubMetrics.minHitTarget))
+                        .menuIndicator(.hidden)
+                        .fixedSize()
+                        .help("Actions pour \(model.displayName)")
+                        .accessibilityIdentifier("menu-\(model.modelID)")
+                    } else {
+                        Color.clear
+                    }
+                }
+                .frame(width: HubMetrics.minHitTarget, height: HubMetrics.minHitTarget)
+            }
+            .padding(.top, HubSpace.s1)
         }
-        .padding(.vertical, 8)
         .contentShape(Rectangle())
         .focusable()
         .focused(focus, equals: model.id)

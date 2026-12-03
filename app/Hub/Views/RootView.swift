@@ -2,8 +2,60 @@ import SwiftUI
 import HubCore
 import HubDesign
 
+extension View {
+    /// Ouvre les Reglages quand un echec de clonage tient a l'acces GitHub, une fois par echec. A poser sur la vue principale, presente
+    /// tant que sa fenetre l'est (la carte d'echec, elle, peut ne pas etre affichee).
+    /// - Parameter open: action `openSettings` de l'environnement (injectee : les tests n'ouvrent aucune fenetre).
+    func redirectsToGitHubSettings(_ app: AppState, open: @escaping () -> Void) -> some View {
+        modifier(GitHubSettingsRedirection(app: app, open: open))
+    }
+}
+
+/// La demande est observee dans CE `body`. L'absence d'`initial: true` ne suffit pas a ignorer une demande anterieure : fenetre fermee,
+/// SwiftUI garde la vue et rejoue `onChange` a la reouverture. La presence de la vue est donc signalee au modele, qui ne pose aucune
+/// demande sans elle et abandonne celle qui n'a pas ete prise.
+private struct GitHubSettingsRedirection: ViewModifier {
+    let app: AppState
+    let open: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            // Fenetre principale : la redirection n'a lieu que si elle (ou sa feuille) a le clavier.
+            .background(HostWindowReader { app.projects.mainWindow = $0 })
+            .onAppear { app.projects.redirectViewPresenceChanged(true) }
+            .onDisappear { app.projects.redirectViewPresenceChanged(false) }
+            .onChange(of: app.projects.gitHubSettingsRequest) {
+                if app.prepareGitHubSettings() { open() }
+            }
+    }
+}
+
+/// Signale la fenetre qui heberge la vue. Sans dessin ni accessibilite. Le depart n'est pas signale : une fenetre fermee n'a jamais
+/// le clavier, et le modele ne la retient pas (reference faible).
+private struct HostWindowReader: NSViewRepresentable {
+    let onChange: @MainActor (NSWindow) -> Void
+
+    final class Probe: NSView {
+        var onChange: (@MainActor (NSWindow) -> Void)?
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            if let window { onChange?(window) }
+        }
+    }
+
+    func makeNSView(context: Context) -> Probe {
+        let probe = Probe()
+        probe.onChange = onChange
+        return probe
+    }
+
+    func updateNSView(_ probe: Probe, context: Context) { probe.onChange = onChange }
+}
+
 struct RootView: View {
     @Environment(AppState.self) private var app
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         @Bindable var app = app
@@ -24,9 +76,11 @@ struct RootView: View {
             if app.usesTemporaryStore, app.startupIssue == nil { TemporaryStoreBanner() }
         }
         .frame(minWidth: 900, minHeight: 600)
-        .hubTint()
+        // Aucune teinte de fenetre (decision D1) : les controles natifs suivent la couleur d'accentuation choisie dans macOS, qui
+        // est la prune (`AccentColor`) tant que ce reglage reste « Multicolore ». Les composants de la charte fixent la leur.
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { app.windowWidth = $0 }
         .task { await app.start() }
+        .redirectsToGitHubSettings(app) { openSettings() }
         // Probleme de demarrage TYPE (sauvegarde, migration, base inaccessible) : quitter, ou continuer en base temporaire.
         .alert(
             app.startupIssue?.title ?? "",

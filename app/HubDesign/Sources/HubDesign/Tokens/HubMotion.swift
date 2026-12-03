@@ -14,6 +14,14 @@ public enum HubMotion {
     /// Demi-periode de la pulsation « en cours » et opacite basse (SPEC C25).
     public static let pulse: TimeInterval = 0.9
     public static let pulseOpacity: Double = 0.45
+    /// Clignotement du curseur de reponse, par paliers (SPEC C19) : periode complete et opacite du palier bas.
+    public static let caretBlinkPeriod: TimeInterval = 1.1
+    public static let caretDimOpacity: Double = 0.15
+
+    /// Echelle d'un element personnalise : 0,97 a l'appui, jamais sous « Reduire les animations » (SPEC R-M1, R-M2).
+    public static func pressScale(isPressed: Bool, reduceMotion: Bool) -> CGFloat {
+        isPressed && !reduceMotion ? pressScale : 1
+    }
 
     /// Points de controle d'une courbe de Bezier cubique.
     struct Curve: Sendable, Hashable {

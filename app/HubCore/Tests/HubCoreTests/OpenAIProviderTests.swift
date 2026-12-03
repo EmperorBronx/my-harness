@@ -123,7 +123,7 @@ struct OpenAIProviderTests {
         HTTPCase(403, [:], #"{"error":{"message":"Project does not have access.","type":"invalid_request_error","code":null}}"#, AIError.invalidAPIKey),
         HTTPCase(403, [:], #"{"error":{"message":"Country, region, or territory not supported","type":"request_forbidden","code":"unsupported_country_region_territory"}}"#, AIError.invalidRequest("Country, region, or territory not supported")),
         HTTPCase(404, [:], #"{"error":{"message":"The model `x` does not exist","type":"invalid_request_error","code":"model_not_found"}}"#, AIError.modelNotFound("The model `x` does not exist")),
-        HTTPCase(404, [:], #"not json"#, AIError.modelNotFound("not json")),
+        HTTPCase(404, [:], #"not json"#, AIError.modelNotFound("")),
         HTTPCase(400, [:], #"{"error":{"message":"The model `y` does not exist","code":"model_not_found"}}"#, AIError.modelNotFound("The model `y` does not exist")),
         HTTPCase(400, [:], #"{"error":{"message":"bad param","type":"invalid_request_error","code":"invalid_value"}}"#, AIError.invalidRequest("bad param")),
         HTTPCase(429, ["retry-after": "12"], #"{"error":{"message":"Rate limit reached for requests","type":"requests","code":"rate_limit_exceeded"}}"#, AIError.rateLimited(retryAfter: 12)),

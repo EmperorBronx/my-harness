@@ -3,7 +3,9 @@
 # entitlements autres que ceux attendus, ou un helper mal configure y figurent.
 #
 # Usage : scripts/check-release-binary.sh [--distribution] [chemin/Luina Harness.app]
-#   Sans chemin : compile Luina Harness en Release dans un dossier temporaire puis controle le resultat.
+#   Sans chemin : compile Luina Harness en Release dans un dossier temporaire puis controle le resultat. Ce build est signe avec
+#                l'equipe de Config/Local.xcconfig s'il existe (en session SSH : trousseau dedie, scripts/signing-keychain.sh) ; les
+#                controles eux-memes ne signent rien et ne deverrouillent rien.
 #   --distribution : controles supplementaires de livraison (Developer ID, horodatage, notarisation) ; NON executes par le lot 4a-3
 #                    (aucun certificat Developer ID, aucune soumission).
 #
@@ -18,6 +20,18 @@
 #     satisfait ; aucun `cdhash`, aucun appel de NSXPCListener.setConnectionCodeSigningRequirement (plante, spike S6).
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# shellcheck source=signing-keychain.sh
+. scripts/signing-keychain.sh
+DONE=0
+on_exit() {
+  local rc=$?
+  hubsk_cleanup || rc=1
+  # /bin/bash 3.2 : une variable non definie (`set -u`) arrive ici avec $? = 0. Sans fin normale, jamais de code de succes.
+  if [ "$DONE" != 1 ] && [ "$rc" -eq 0 ]; then rc=1; fi
+  exit "$rc"
+}
+trap on_exit EXIT
+hubsk_traps
 
 DISTRIBUTION=0
 APP=""
@@ -30,8 +44,9 @@ done
 
 if [ -z "$APP" ]; then
   DD="$(mktemp -d)"
-  xcodebuild -scheme Hub -configuration Release -destination 'platform=macOS' -derivedDataPath "$DD" build > "$DD/build.log" 2>&1 \
+  hubsk_xcodebuild -scheme Hub -configuration Release -destination 'platform=macOS' -derivedDataPath "$DD" build > "$DD/build.log" 2>&1 \
     || { tail -20 "$DD/build.log"; echo "ECHEC : build Release"; exit 1; }
+  grep '^Signature : ' "$DD/build.log" || true
   APP="$DD/Build/Products/Release/Luina Harness.app"
 fi
 BIN="$APP/Contents/MacOS/Luina Harness"
@@ -199,4 +214,5 @@ if [ "$DISTRIBUTION" -eq 1 ]; then
 fi
 
 [ "$fail" -eq 0 ] && echo "OK : $APP (pas de mode demo, pas de helper factice ; app = les trois entitlements attendus, sans catalogue de composants ; ${#SERVICES[@]} service(s) XPC sans entitlement, non sandbox, sans JoinExistingSession, sans HubDesign, exigences de signature valides)"
+DONE=1
 exit "$fail"

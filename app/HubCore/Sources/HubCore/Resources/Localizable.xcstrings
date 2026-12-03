@@ -210,6 +210,17 @@
         }
       }
     },
+    "La clé d’API n’est pas limitée à un espace de travail.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This API key isn’t scoped to a workspace."
+          }
+        }
+      }
+    },
     "La mise à jour de la base locale a échoué ; vos données ont été restaurées à l’identique.": {
       "extractionState": "manual",
       "localizations": {

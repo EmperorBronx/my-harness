@@ -1,5 +1,6 @@
 import SwiftUI
 import HubCore
+import HubDesign
 
 /// Section Chat : liste des conversations | conversation (+ inspecteur).
 /// `HSplitView` plutot qu'une 3e colonne de `NavigationSplitView` : les autres sections n'ont qu'une colonne (SPEC 2).
@@ -17,8 +18,8 @@ struct ChatSectionView: View {
                     idealWidth: collapsed ? ConversationListLayout.collapsedWidth : ConversationListLayout.idealWidth,
                     maxWidth: collapsed ? ConversationListLayout.collapsedWidth : ConversationListLayout.maxWidth
                 )
-                // 200 ms ; instantane avec Reduce Motion (SPEC 3.1).
-                .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: collapsed)
+                // Ressort de panneau sans rebond ; instantane sous « Reduire les animations ».
+                .animation(HubMotion.animation(HubMotion.panelSpring, reduceMotion: reduceMotion), value: collapsed)
             ConversationDetailView()
                 .frame(minWidth: 440, maxWidth: .infinity)
         }

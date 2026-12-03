@@ -17,7 +17,23 @@ final class AccountsModel {
         case unverified(Reason)
     }
 
-    enum Reason: Equatable { case offline, timeout, unavailable }
+    /// Pourquoi la cle enregistree n'a pas ete validee.
+    enum Reason: Equatable {
+        case offline, timeout, unavailable, keyNotScopedToWorkspace
+        /// Texte du fournisseur, NON FIABLE, deja nettoye et borne par HubCore.
+        case refused(message: String)
+
+        /// Resultat de test correspondant : meme message que sous le champ.
+        var outcome: ConnectionTestOutcome {
+            switch self {
+            case .offline: .unreachable
+            case .timeout: .timedOut
+            case .unavailable: .unavailable
+            case .keyNotScopedToWorkspace: .keyNotScopedToWorkspace
+            case .refused(let message): .refused(message: message)
+            }
+        }
+    }
 
     struct Card: Identifiable, Equatable {
         let descriptor: ProviderDescriptor
@@ -98,7 +114,13 @@ final class AccountsModel {
                     $0.status = $0.statusBeforeTest
                     if result.outcome != .cancelled { $0.editFailure = result.outcome }
                 }
-                if result.outcome == .rejected { announce(String(localized: "\(card.descriptor.displayName) : clé refusée")) }
+                // Une annonce par echec, jamais le texte du serveur. « Sans espace de travail » et « mal formee » sont des erreurs de
+                // champ, annoncees par la vue.
+                switch result.outcome {
+                case .rejected: announce(String(localized: "\(card.descriptor.displayName) : clé refusée"))
+                case .refused: announce(String(localized: "\(card.descriptor.displayName) : requête refusée par le fournisseur, clé non enregistrée"))
+                default: break
+                }
             }
         }
     }
@@ -121,6 +143,8 @@ final class AccountsModel {
                 case .unreachable: $0.status = .unverified(.offline)
                 case .timedOut: $0.status = .unverified(.timeout)
                 case .unavailable: $0.status = .unverified(.unavailable)
+                case .keyNotScopedToWorkspace: $0.status = .unverified(.keyNotScopedToWorkspace)
+                case .refused(let message): $0.status = .unverified(.refused(message: message))
                 case .missingKey: $0.status = .notConfigured; $0.last4 = nil
                 case .cancelled, .malformedKey, .storageFailed: $0.status = $0.statusBeforeTest
                 }
@@ -128,6 +152,8 @@ final class AccountsModel {
             switch outcome {
             case .valid, .validButLimited: announce(String(localized: "\(card.descriptor.displayName) : connexion réussie"))
             case .rejected: announce(String(localized: "\(card.descriptor.displayName) : clé refusée"))
+            case .keyNotScopedToWorkspace: announce(String(localized: "\(card.descriptor.displayName) : clé sans espace de travail"))
+            case .refused: announce(String(localized: "\(card.descriptor.displayName) : requête refusée par le fournisseur"))
             default: break
             }
         }

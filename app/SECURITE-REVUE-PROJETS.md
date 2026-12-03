@@ -109,7 +109,7 @@ Chaque correctif a un test écrit AVANT le correctif (rouge constaté, voir « A
 | F-38 hygiène du dépôt | **Corrigé (partiel)** | `.gitignore` racine ; `remote-mac.sh` : `Config/Local.xcconfig` exclu du rsync, hôte lu de `HUB_REMOTE` ou de `Config/Remote.local` (ignoré par git, créé avec l'ancienne valeur) ; identifiant d'équipe retiré des tests (valeur fictive `TESTTEAM01`, `HUB_TEST_TEAM_ID` en option). `CertificateSigningRequest.certSigningRequest` NON déplacé ni supprimé (décision de l'utilisateur) |
 | F-39 taille hors acteur | **Corrigé** | mesure sur une file dédiée, interruptible, au plus 1 fois par seconde ; test : mesureur bloquant 3 s, `handshake` < 500 ms. Suivi par l'espace libre non ajouté |
 | F-40 durcissement git | **Corrigé / plancher non relevé** | `transfer.bundleURI=false`, `core.protectHFS=true`, `core.protectNTFS=true`, `http.sslVerify=true` (chaînes contrôlées dans le binaire Release). Plancher git 2.39 **conservé : version corrigée des CVE non vérifiée** (aucune note de version locale). La signature vérifiée est celle du shim `/usr/bin/git` |
-| F-41 exigence Developer ID | **Hors périmètre, ouvert** | exige le certificat |
+| F-41 exigence Developer ID | **Hors périmètre, ouvert** ; (2026-12-02) **à traiter avant la première distribution**, voir §9 | exige le certificat |
 | F-42 identité (0,0) | **Corrigé** | `currentIdentity()` lève une erreur ; le service ne démarre pas |
 | F-44 `journalForTesting` | **Corrigé** | `#if DEBUG` ; `check-release-binary.sh` vérifie symbole et chaîne absents du service Release |
 | F-45 Reaper, scrubber | **Corrigé** | `executableMatches` ne tolère que le git des Outils ; motifs `npm_`, `glpat-`, `ya29.` (défense en profondeur, pas une frontière de sécurité) |
@@ -117,3 +117,47 @@ Chaque correctif a un test écrit AVANT le correctif (rouge constaté, voir « A
 | F-48 limite des dialogues en mémoire | **Ouvert**, Faible, conception | non traité : limite des dialogues de confirmation tenue en mémoire (constat tel que cité au brief ; détail non fourni) |
 | F-11 trousseau data-protection | **Hors périmètre, ouvert** | profil de provisionnement requis ; bloque 4b-2 |
 | F-43, F-46 | **Non traités** | non décrits dans le brief |
+
+## 9. Outillage du Mac de build distant : trousseau de signature dédié (ajouté 2026-12-02)
+
+Consigné par `developer-macos`. La relecture de l'outillage distant (`remote-mac.sh`, `xpc-integration-test.sh`) a donné **1 constat moyen, 4 faibles, 5 informatifs**. Les identifiants `OD-` sont propres à cette relecture (les F-01 à F-48 désignent d'autres constats). Les décisions de l'utilisateur ci-dessous ont été rapportées au rédacteur par le manager.
+
+### 9.1 Constats et état
+
+Corrections écrites et vérifiées le 2026-12-02 (faux `security`/`codesign`/`ssh`/`rsync`/`xcodebuild`, puis Mac distant avec un trousseau et une identité auto-signée **jetables**), **non encore relues par `security` ni committées** à la date de rédaction.
+
+| Constat | État | Détail |
+|---|---|---|
+| OD-M-01 (moyen) trousseau login laissé déverrouillé par les scripts | **Corrigé** | `remote-mac.sh unlock` supprimée ; aucun script ne déverrouille ni ne modifie le login. Signature par le seul trousseau dédié, déverrouillé et reverrouillé dans la même session, y compris sur échec et interruption (`scripts/signing-keychain.sh`) |
+| OD-F-01 (faible) `HUB_REMOTE_DIR` filtré par exclusion | **Corrigé** | liste d'autorisation `^(~/)?hub-[A-Za-z0-9_-]+$` avant toute connexion ; `.`, `./`, `//`, `~//`, `~/.`, `~/Documents` refusés |
+| OD-F-02 (faible) `xpc-integration-test.sh` sans témoin de fin normale | **Corrigé** | même témoin que `remote-mac.sh`, aussi dans les scripts qui reçoivent un `trap`. Précision observée avec bash 3.2.57 : la sortie en 0 sur variable non définie se produit avec `set -e` ; ce script (sans `-e`) sortait en 1 lors de l'essai |
+| OD-F-03 (faible) nombre de tests XPC réussis non exigé | **Corrigé** | réussis = total = nombre de `@Test` du fichier (8), 0 échec, 0 ignoré, lus par `xcresulttool` |
+| OD-F-04 (faible) contrôles du Reaper pouvant réussir à tort | **Corrigé** | `cloneReaped` exigé pour l'identifiant du clonage planté par l'exécution ; échec si l'orphelin a pu expirer seul (`sleep 600`) ou si le plantage n'est pas confirmé |
+| OD-I-01 à OD-I-05 (informatifs) | **Non consignés** | leur détail n'a pas été transmis à l'agent correcteur : ni décrits, ni vérifiés ici. À compléter par `security` |
+| Complément demandé avec la correction : exclusions de `rsync` | **Fait** | `.env*`, `*.p12`, `*.p8`, `*.pem`, `*.pfx`, `*.key`, trousseaux, variantes de `Local.xcconfig` (`Local.xcconfig.example` transmis) |
+
+### 9.2 Décisions de l'utilisateur (2 décembre 2026)
+
+1. Les builds signés et le test d'intégration sur le Mac de build distant utilisent un **trousseau dédié** ne contenant que l'identité de développement. Le trousseau login n'est plus déverrouillé par les scripts.
+2. Le mot de passe de ce trousseau est **enregistré sur le Mac distant**, pour que les agents lancent les tests seuls.
+3. L'utilisateur **accepte le risque restant** : quiconque accède à ce compte, y compris le code testé, peut signer avec l'identité de développement un programme que le service XPC accepte.
+
+**Échéance de l'acceptation : la première distribution de l'app.** Avant elle, **F-41** (exigence limitée aux signatures de distribution) doit être traité ; l'acceptation ne vaut pas au-delà.
+
+Engagements pris envers l'utilisateur, et leur mise en œuvre : le trousseau ne contient que l'identité de développement (contrôlé avant chaque signature : une identité « Apple Development », une clé privée, aucun mot de passe) ; le fichier du mot de passe n'est lisible que par son compte (0700/0600, sans ACL, contrôlés avant chaque signature), hors du projet, des dossiers synchronisés et de git (`~/.hub-dev-signing/`, dont l'exclusion de Time Machine est demandée à la mise en place, avec avertissement si elle échoue) ; l'utilisateur saisit lui-même le mot de passe ; aucun agent ne l'affiche ni ne le copie (jamais en argument, en variable exportée, en sortie ou en journal).
+
+### 9.3 Observations faites pendant la correction
+
+- **OD-N-01, à confirmer par l'utilisateur : le risque est plus large que « signer ».** Qui lit le fichier du mot de passe peut aussi **extraire la clé privée** et l'emporter hors de ce Mac. `security import -x` (clé non extractable) a été essayé sur le Mac distant avec une clé jetable : l'export réussissait quand même ; l'option n'est donc pas utilisée comme protection. Le texte accepté (décision 3) ne mentionne pas l'extraction. Options non appliquées : un certificat de développement propre à ce Mac, révocable sans toucher aux autres ; revenir à une saisie manuelle du mot de passe. L'effet d'une révocation sur l'exigence XPC actuelle n'a **pas été vérifié** : ne pas compter dessus avant F-41.
+- Le déverrouillage ne vaut que pour la session qui le fait (macOS 27.2) : une autre session SSH voit le trousseau verrouillé pendant un build. Cela limite l'accès accidentel, pas l'accès volontaire (le fichier du mot de passe reste lisible).
+- Les scripts qui reçoivent le mot de passe sont ceux synchronisés dans `~/hub-build` : qui contrôle le poste de développement ou ce compte les contrôle. Lancer la mise en place depuis des scripts issus d'un commit relu.
+- Un `SIGKILL` ou une coupure de courant empêche le reverrouillage ; filet : verrouillage à la mise en veille et après 30 minutes.
+
+### 9.4 Reste ouvert
+
+- **F-41**, avant la première distribution.
+- **OD-N-01** : confirmation de l'utilisateur sur l'extraction possible de la clé.
+- **OD-N-02** : deux tests « Keychain réel » de HubCore (`CredentialsTests.keychainRoundTrip`, `GitHubAccountTests.keychainRoundTrip`) utilisent le trousseau par défaut (login) ; verrouillé à distance, ils échouent et arrêtent `core-test` et `all`. Le trousseau dédié n'y change rien (il n'est pas le trousseau par défaut et ne doit contenir que l'identité). Options **non appliquées** : (a) lancer HubCore sur le poste de développement seulement, et faire annoncer à `remote-mac.sh` que ces deux tests ne sont pas joués à distance ; (b) rendre les deux tests conditionnels à un trousseau utilisable, affichés « skipped » avec le motif, le script exigeant le compte attendu ; (c) injecter dans les magasins un trousseau jetable créé par le test (modification du code applicatif, API de trousseau de fichiers dépréciées) ; (d) déverrouillage manuel du login par l'utilisateur dans la même session que `swift test` (contraire à l'esprit de la décision 1). Ne pas faire du trousseau dédié le trousseau par défaut.
+- **OD-N-03** : jamais exécuté avec la vraie identité : build signé par `xcodebuild`, test d'intégration de bout en bout, et cas où le même certificat se trouve aussi dans le trousseau login verrouillé (`--keychain` doit alors retenir le trousseau dédié). À valider après la mise en place par l'utilisateur ; un échec serait visible (`errSecInternalComponent`), pas un faux succès. Vérifié en ad hoc sur le Mac distant : les 4 appels à `codesign` du build Debug reçoivent `OTHER_CODE_SIGN_FLAGS`, et le service XPC est signé comme produit puis copié sans nouvelle signature.
+- **OD-I-01 à OD-I-05** : détail à consigner.
+- Toujours à relire par `security` avant commit : `signing-keychain.sh`, `setup-signing-keychain.sh` et les scripts modifiés.

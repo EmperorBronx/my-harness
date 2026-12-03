@@ -27,8 +27,8 @@ packages:
   # seul le service HubHelper.xpc l'embarque (check-release-binary.sh le verifie dans les deux sens).
   HubHelperKit:
     path: HubHelperKit
-  # Charte graphique (jetons, polices, composants) : presentation pure, sans dependance. Cible Hub SEULE, jamais le helper
-  # (check-release-binary.sh le verifie).
+  # Charte graphique (jetons, polices, composants) : presentation pure, sans dependance. Cible Hub (et ses tests), jamais le
+  # helper (check-release-binary.sh le verifie).
   HubDesign:
     path: HubDesign
 targets:
@@ -63,6 +63,8 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         INFOPLIST_KEY_CFBundleDisplayName: Luina Harness
+        # Icone : Hub/AppIcon.icon (document Icon Composer, copie de design/logo/icone). Pas d'AppIcon.appiconset du meme nom.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: Hub/Hub.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
@@ -127,6 +129,7 @@ targets:
       - target: Hub
       - package: HubCore
       - package: HubShared
+      - package: HubDesign
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.bricecourault.luinaharness.tests

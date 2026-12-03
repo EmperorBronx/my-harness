@@ -10,38 +10,39 @@ struct AccountsView: View {
         @Bindable var models = app.models
         let accounts = app.accounts
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: HubSpace.s4) {
                 HStack {
                     Label("Comptes IA", systemImage: "sparkles")
-                        .font(.title2.weight(.semibold))
-                        .foregroundStyle(Theme.ink)
+                        .hubFont(HubFont.title2)
+                        .foregroundStyle(HubColor.ink)
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button("Ajouter un modèle…") { models.beginAdd() }
+                        .hubSecondary()
                         .accessibilityLabel("Ajouter un modèle manuellement")
                         .accessibilityIdentifier("add-model-header")
                 }
                 Text("Les clés d’API sont enregistrées dans le Trousseau de ce Mac. Luina Harness ne les affiche jamais en entier et ne les envoie qu’au fournisseur concerné.")
-                    .font(.callout)
-                    .foregroundStyle(Theme.ink2)
+                    .hubFont(HubFont.callout)
+                    .foregroundStyle(HubColor.ink2)
                     .fixedSize(horizontal: false, vertical: true)
                 ForEach(accounts.cards) { card in
                     ProviderCardView(card: card)
                 }
-                HubCard(spacing: 6) {
-                    Text("Autres fournisseurs").hubFont(HubFont.headline).foregroundStyle(Theme.ink)
+                HubCard(spacing: HubSpace.s2) {
+                    Text("Autres fournisseurs").hubFont(HubFont.headline).foregroundStyle(HubColor.ink)
                     Button("Ajouter un fournisseur…") {}
+                        .hubSecondary()
                         .disabled(true)
                     Text("D’autres fournisseurs d’IA pourront être ajoutés plus tard. Ils apparaîtront ici avec le même fonctionnement.")
-                        .hubFont(HubFont.caption.proportional()).foregroundStyle(Theme.ink3)
+                        .hubFont(HubFont.caption.proportional()).foregroundStyle(HubColor.ink3)
                 }
             }
-            .padding(20)
+            .padding(HubSpace.s5)
         }
         .frame(width: 640)
         .frame(minHeight: 420, idealHeight: 620, maxHeight: 820)
-        .background(Theme.listBackground)
-        .hubTint()
+        .background(HubColor.listBackground)
         .task {
             await accounts.load()
             await app.models.load() // cache local d'abord, puis actualisation des listes de plus de 24 h
@@ -62,6 +63,7 @@ struct ProviderCardView: View {
     @Environment(AppState.self) private var app
     let card: AccountsModel.Card
     @State private var newKey = ""
+    @State private var keyMark = FieldErrorMark()
     @State private var confirmDeletion = false
     @FocusState private var keyFocused: Bool
 
@@ -69,12 +71,30 @@ struct ProviderCardView: View {
     private var id: ProviderID { card.id }
     private var testing: Bool { card.status == .testing }
 
+    /// Erreur qui porte sur la valeur saisie (contour, indice et annonce du champ) ; les autres echecs restent sous le champ.
+    private var reportedKeyErrors: [String] {
+        guard let failure = card.editFailure, ResultMessage.isFieldError(failure),
+              let content = ResultMessage.content(for: failure, providerName: name, firstAdd: card.last4 == nil, isCandidate: true) else { return [] }
+        return [content.message]
+    }
+
+    /// Les memes, tant que la saisie n'a pas change depuis l'envoi.
+    private var keyFieldErrors: [String] { keyMark.marks(reportedKeyErrors) }
+
+    /// Seul ecrivain de la saisie au clavier : note qu'elle a change, sans en garder de copie.
+    private var keyInput: Binding<String> {
+        Binding(get: { newKey }, set: { value in
+            if value != newKey { keyMark.inputChanged() }
+            newKey = value
+        })
+    }
+
     var body: some View {
         let accounts = app.accounts
         HubCard(.provider) {
-            HStack(spacing: 10) {
+            HStack(spacing: HubMetrics.cardHeaderSpacing) {
                 HubProviderAvatar(HubProviderKind(id), name: name)
-                Text(name).hubFont(HubFont.title3).foregroundStyle(Theme.ink)
+                Text(name).hubFont(HubFont.title3).foregroundStyle(HubColor.ink)
                 Spacer()
                 StatusBadge(status: card.status, isEditing: card.isEditing)
             }
@@ -85,7 +105,7 @@ struct ProviderCardView: View {
             } else {
                 notConfigured
             }
-            Rectangle().fill(Theme.separator).frame(height: 1)
+            Rectangle().fill(HubColor.separator).frame(height: 1)
             ModelsSectionView(providerID: id)
         }
         .accessibilityElement(children: .contain)
@@ -102,10 +122,12 @@ struct ProviderCardView: View {
 
     // Non configuree
     private var notConfigured: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: HubSpace.s2) {
             Text("Aucune clé enregistrée. Ajoutez une clé d’API \(name) pour utiliser ses modèles dans le Chat.")
-                .font(.callout).foregroundStyle(Theme.ink2)
+                .hubFont(HubFont.callout).foregroundStyle(HubColor.ink2)
+                .fixedSize(horizontal: false, vertical: true)
             Button("Ajouter une clé…") { app.accounts.beginEditing(id) }
+                .hubSecondary()
                 .accessibilityLabel(Text("Ajouter une clé, \(name)"))
                 .accessibilityIdentifier("add-key-\(id.rawValue)")
         }
@@ -113,43 +135,51 @@ struct ProviderCardView: View {
 
     // Saisie / modification / test en cours
     private func editor(_ accounts: AccountsModel) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            SecureField("Nouvelle clé d’API", text: $newKey)
-                .textFieldStyle(.roundedBorder)
-                .autocorrectionDisabled()
-                .focused($keyFocused)
-                .disabled(testing)
-                .accessibilityLabel("Nouvelle clé d’API")
-                .accessibilityHint(helpText)
-                .accessibilityIdentifier("key-field-\(id.rawValue)")
-                .onSubmit { submit(accounts) }
-            Text(helpText).font(.caption).foregroundStyle(Theme.ink3).fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: HubSpace.s2) {
+            // Pas de libelle visible au-dessus du champ : le texte d'invite le nomme.
+            HubFormField {
+                SecureField("Nouvelle clé d’API", text: keyInput)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
+                    .focused($keyFocused)
+                    .disabled(testing)
+                    .hubFieldInvalid(!keyFieldErrors.isEmpty)
+                    .accessibilityLabel("Nouvelle clé d’API")
+                    .accessibilityHint(Text(verbatim: FieldErrorText.hint(helpText, errors: keyFieldErrors)))
+                    .accessibilityIdentifier("key-field-\(id.rawValue)")
+                    .onSubmit { submit(accounts) }
+            } message: {
+                HubFieldHelp(Text(verbatim: helpText))
+            }
             keyHelp
             if !newKey.isEmpty, !card.descriptor.keyFormatLooksPlausible(newKey) {
                 Label("Cette clé ne ressemble pas au format attendu. Vous pouvez tout de même la tester.", systemImage: "info.circle")
-                    .font(.caption).foregroundStyle(Theme.ink3)
+                    .hubFont(HubFont.help).foregroundStyle(HubColor.ink3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if testing {
-                HStack(spacing: 8) {
+                HStack(spacing: HubSpace.s2) {
                     ProgressView().controlSize(.small)
-                    Text("Vérification de la clé auprès de \(name)… (10 s maximum)").font(.callout)
+                    Text("Vérification de la clé auprès de \(name)… (10 s maximum)").hubFont(HubFont.callout)
                 }
                 .accessibilityElement(children: .combine)
             }
             if let failure = card.editFailure {
-                ResultMessage(outcome: failure, providerName: name, firstAdd: card.last4 == nil)
+                ResultMessage(outcome: failure, providerName: name, firstAdd: card.last4 == nil, isCandidate: true)
                     .accessibilityIdentifier("edit-failure-\(id.rawValue)")
             }
             HStack {
                 if testing {
                     Button("Annuler le test") { accounts.cancelTest(id) }
+                        .hubSecondary()
                         .accessibilityIdentifier("cancel-test-\(id.rawValue)")
                 } else {
                     Button("Annuler") { newKey = ""; accounts.cancelEditing(id) }
+                        .hubSecondary()
                         .keyboardShortcut(.cancelAction)
                         .accessibilityIdentifier("cancel-edit-\(id.rawValue)")
                     Button("Enregistrer et tester") { submit(accounts) }
-                        .buttonStyle(.borderedProminent)
+                        .hubPrimary()
                         .disabled(newKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .accessibilityIdentifier("save-test-\(id.rawValue)")
                 }
@@ -158,6 +188,9 @@ struct ProviderCardView: View {
         .onAppear { keyFocused = true }
         .onChange(of: card.editFailure) { if card.editFailure != nil { keyFocused = true } }
         .onChange(of: card.isEditing) { if !card.isEditing { newKey = "" } }
+        // Un refus est deja annonce par `AccountsModel` : seule l'erreur de champ qu'il n'annonce pas l'est ici.
+        .announcesFieldError(card.editFailure == .rejected ? [] : keyFieldErrors,
+                             shown: card.editFailure == .rejected ? [] : reportedKeyErrors, attempt: keyMark.attempts)
     }
 
     /// Lien vers la page officielle de gestion des cles (navigateur par defaut) et aide sur la facturation.
@@ -167,13 +200,14 @@ struct ProviderCardView: View {
             Link(destination: url) {
                 if let title = card.descriptor.keyHelpTitle { Text(verbatim: title) } else { Text("Obtenir une clé chez \(name)") }
             }
-            .font(.caption)
+            .hubLink()
+            .hubFont(HubFont.help)
             .accessibilityLabel(Text(verbatim: card.descriptor.keyHelpTitle ?? String(localized: "Où trouver ma clé \(name) ?")))
             .accessibilityHint("Ouvre la page d’aide dans le navigateur")
             .accessibilityIdentifier("key-help-\(id.rawValue)")
         }
         if let note = card.descriptor.billingNote {
-            Text(verbatim: note).font(.caption).foregroundStyle(Theme.ink3).fixedSize(horizontal: false, vertical: true)
+            HubFieldHelp(Text(verbatim: note))
                 .accessibilityIdentifier("billing-note-\(id.rawValue)")
         }
     }
@@ -195,48 +229,46 @@ struct ProviderCardView: View {
         guard !key.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, !testing else { return }
         accounts.saveAndTest(id, rawKey: key)
         newKey = "" // la saisie ne reste pas dans l'etat de la vue (elle est transmise au service)
+        keyMark.submitted()
     }
 
     // Cle enregistree (valide, invalide, non verifiee, test en cours sur cle existante)
     private func storedKey(_ last4: String, _ accounts: AccountsModel) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("Clé d’API").font(.callout).foregroundStyle(Theme.ink2)
-                Text(String(repeating: "•", count: 16) + last4)
-                    .font(.system(.callout, design: .monospaced))
-                    .foregroundStyle(Theme.ink)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .background(Theme.fieldMuted, in: RoundedRectangle(cornerRadius: Theme.Radius.small))
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(Text("Clé d’API enregistrée, se terminant par \(last4.map(String.init).joined(separator: ", "))"))
-                    .accessibilityIdentifier("masked-key-\(id.rawValue)")
+        VStack(alignment: .leading, spacing: HubSpace.s2) {
+            HStack(spacing: HubSpace.s2) {
+                Text("Clé d’API").hubFont(HubFont.callout.weight(.semibold)).foregroundStyle(HubColor.ink2)
+                HubMaskedValue(
+                    masked: String(repeating: "•", count: 16) + last4,
+                    spoken: Text("Clé d’API enregistrée, se terminant par \(last4.map(String.init).joined(separator: ", "))")
+                )
+                .accessibilityIdentifier("masked-key-\(id.rawValue)")
             }
             statusMessage
             if testing {
-                HStack(spacing: 8) {
+                HStack(spacing: HubSpace.s2) {
                     ProgressView().controlSize(.small)
-                    Text("Vérification de la clé auprès de \(name)… (10 s maximum)").font(.callout)
+                    Text("Vérification de la clé auprès de \(name)… (10 s maximum)").hubFont(HubFont.callout)
                 }
                 .accessibilityElement(children: .combine)
             }
             HStack {
                 if testing {
                     Button("Annuler le test") { accounts.cancelTest(id) }
+                        .hubSecondary()
                         .accessibilityIdentifier("cancel-test-\(id.rawValue)")
                 } else {
                     let invalid = card.status == .invalid
                     Button("Tester la connexion") { accounts.test(id) }
+                        .hubSecondary()
                         .accessibilityLabel(Text("Tester la connexion, \(name)"))
                         .accessibilityIdentifier("test-\(id.rawValue)")
                     Button("Modifier la clé…") { accounts.beginEditing(id) }
-                        .prominent(invalid)
+                        .hubProminence(invalid)
                         .accessibilityLabel(Text("Modifier la clé, \(name)"))
                         .accessibilityIdentifier("edit-\(id.rawValue)")
                     Spacer()
                     // Action destructive separee des autres (a droite), texte en couleur d'erreur.
-                    Button("Supprimer la clé…", role: .destructive) { confirmDeletion = true }
-                        .foregroundStyle(Theme.err)
+                    HubDangerButton { confirmDeletion = true } label: { Text("Supprimer la clé…") }
                         .accessibilityLabel(Text("Supprimer la clé, \(name)"))
                         .accessibilityIdentifier("delete-\(id.rawValue)")
                 }
@@ -249,21 +281,19 @@ struct ProviderCardView: View {
         switch card.status {
         case .valid(let limited):
             if limited {
-                Label("La clé est valide mais la limite d’utilisation est atteinte.", systemImage: "exclamationmark.triangle.fill")
-                    .resultLine(.warn)
+                ResultBanner(content: .init(status: .warning, message: String(localized: "La clé est valide mais la limite d’utilisation est atteinte.")))
             } else if let date = card.testedAt {
-                Label("Connexion réussie. Testée aujourd’hui à \(date.formatted(date: .omitted, time: .shortened)).", systemImage: "checkmark.circle.fill")
-                    .resultLine(.ok)
+                ResultBanner(content: .init(status: .success, message: String(localized: "Connexion réussie. Testée aujourd’hui à \(date.formatted(date: .omitted, time: .shortened)).")))
                 if let provider = app.models.provider(id), provider.fetchedAt != nil, !provider.isFallback {
-                    Text("\(provider.entries.filter { !$0.isManual }.count) modèles récupérés").font(.caption).foregroundStyle(Theme.ink3)
+                    Text("\(provider.entries.filter { !$0.isManual }.count) modèles récupérés").hubFont(HubFont.caption).foregroundStyle(HubColor.ink3)
                 }
             }
         case .invalid:
             ResultMessage(outcome: .rejected, providerName: name)
         case .unverified(let reason):
-            ResultMessage(outcome: reason == .timeout ? .timedOut : (reason == .offline ? .unreachable : .unavailable), providerName: name)
+            ResultMessage(outcome: reason.outcome, providerName: name)
         case .untested:
-            Text("Clé enregistrée. Testez la connexion pour la vérifier.").font(.callout).foregroundStyle(Theme.ink2)
+            Text("Clé enregistrée. Testez la connexion pour la vérifier.").hubFont(HubFont.callout).foregroundStyle(HubColor.ink2)
         default:
             EmptyView()
         }
@@ -297,25 +327,41 @@ struct StatusBadge: View {
     }
 }
 
-/// Ligne de resultat (`.result-line`) : fond teinte + texte + icone (jamais la couleur seule).
-enum ResultTone { case ok, warn, err, neutral }
+/// Resultat d'un test : statut de la charte (symbole, barre ou cadre) et message deja localise.
+struct ResultContent: Equatable {
+    let status: HubStatus
+    let message: String
+    /// Texte du fournisseur (NON FIABLE, deja nettoye et borne par HubCore), montre en texte brut sous le message.
+    var detail: String?
+}
 
-extension View {
-    func resultLine(_ tone: ResultTone) -> some View {
-        let color: Color, fill: Color
-        switch tone {
-        case .ok: (color, fill) = (Theme.ok, Theme.okBackground)
-        case .warn: (color, fill) = (Theme.warn, Theme.warnBackground)
-        case .err: (color, fill) = (Theme.err, Theme.errBackground)
-        case .neutral: (color, fill) = (Theme.ink2, Theme.fieldMuted)
-        }
-        return self
-            .font(.callout)
-            .foregroundStyle(color)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 9)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(fill, in: RoundedRectangle(cornerRadius: Theme.Radius.medium))
+/// Ligne de resultat (charte C23 `inline`) : bandeau sans titre, avec les memes regles de barre (avertissement) et de cadre
+/// (erreur) que les autres bandeaux. Les chiffres (l'heure du test) sont de chasse egale.
+struct ResultBanner: View {
+    let content: ResultContent
+
+    var body: some View {
+        HubBanner(content.status, message: Text(HubFont.tabularDigits(content.message, in: HubFont.bannerBody)), detail: {
+            if let detail = content.detail {
+                // Le libelle dit que la suite ne vient pas de Luina Harness ; VoiceOver lit les deux d'un bloc, par un libelle explicite.
+                // Texte NON selectionnable : regle du projet sur les ecrans de saisie des secrets (test `secretsPresentation`).
+                let label = String(localized: "Réponse du fournisseur :")
+                VStack(alignment: .leading, spacing: HubSpace.s1) {
+                    Text(verbatim: label)
+                        .hubFont(HubFont.caption.proportional().weight(.semibold))
+                        .foregroundStyle(HubColor.ink2)
+                    // `verbatim` : ni Markdown ni lien.
+                    Text(verbatim: detail)
+                        .hubFont(HubFont.codeMeta)
+                        .foregroundStyle(HubColor.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityAddTraits(.isStaticText)
+                .accessibilityLabel(Text(verbatim: "\(label) \(detail)"))
+                .accessibilityIdentifier("provider-reply")
+            }
+        }, actions: { EmptyView() })
     }
 }
 
@@ -325,32 +371,49 @@ struct ResultMessage: View {
     let providerName: String
     /// Premier ajout : la cle refusee n'a pas ete enregistree (addendum 5.2).
     var firstAdd = false
+    /// Le test porte sur la cle saisie dans le champ (et non sur la cle enregistree).
+    var isCandidate = false
 
     var body: some View {
+        if let content = Self.content(for: outcome, providerName: providerName, firstAdd: firstAdd, isCandidate: isCandidate) {
+            ResultBanner(content: content)
+        }
+    }
+
+    /// Octogone et cadre pour les erreurs, triangle et barre pour l'avertissement, fond neutre quand le test n'a pas pu avoir lieu.
+    static func content(for outcome: ConnectionTestOutcome, providerName: String, firstAdd: Bool = false, isCandidate: Bool = false) -> ResultContent? {
         switch outcome {
         case .rejected:
-            Group {
-                if firstAdd {
-                    Label("Clé refusée par \(providerName). Elle n’a pas été enregistrée. Vérifiez que la clé est complète et qu’elle n’a pas été révoquée, puis corrigez-la.", systemImage: "xmark.octagon")
-                } else {
-                    Label("Clé refusée par \(providerName). Vérifiez que la clé est complète et qu’elle n’a pas été révoquée, puis modifiez la clé.", systemImage: "xmark.octagon")
-                }
-            }
-            .resultLine(.err)
+            .init(status: .error, message: firstAdd
+                ? String(localized: "Clé refusée par \(providerName). Elle n’a pas été enregistrée. Vérifiez que la clé est complète et qu’elle n’a pas été révoquée, puis corrigez-la.")
+                : String(localized: "Clé refusée par \(providerName). Vérifiez que la clé est complète et qu’elle n’a pas été révoquée, puis modifiez la clé."))
         case .unreachable:
-            Label("Impossible de tester : pas de connexion Internet.", systemImage: "wifi.slash").resultLine(.neutral)
+            .init(status: .neutral(symbol: "wifi.slash"), message: String(localized: "Impossible de tester : pas de connexion Internet."))
         case .timedOut:
-            Label("\(providerName) n’a pas répondu dans les 10 secondes. Réessayez.", systemImage: "clock").resultLine(.neutral)
+            .init(status: .neutral(symbol: "clock"), message: String(localized: "\(providerName) n’a pas répondu dans les 10 secondes. Réessayez."))
         case .unavailable:
-            Label("Impossible de tester : \(providerName) est momentanément indisponible. Réessayez.", systemImage: "exclamationmark.circle").resultLine(.neutral)
+            .init(status: .neutral(symbol: "exclamationmark.circle"),
+                  message: String(localized: "Impossible de tester : \(providerName) est momentanément indisponible. Réessayez."))
+        case .keyNotScopedToWorkspace:
+            .init(status: .error, message: isCandidate
+                ? String(localized: "Cette clé n’est pas limitée à un espace de travail. Créez une clé limitée à un espace de travail dans la Console Anthropic, puis collez-la ici.")
+                : String(localized: "Cette clé n’est pas limitée à un espace de travail. Créez une clé limitée à un espace de travail dans la Console Anthropic, puis remplacez-la avec « Modifier la clé… »."))
+        case .refused(let serverMessage):
+            .init(status: .neutral(symbol: "exclamationmark.circle"), message: String(localized: "Le fournisseur a refusé la requête."),
+                  detail: serverMessage.isEmpty ? nil : serverMessage)
         case .validButLimited:
-            Label("La clé est valide mais la limite d’utilisation est atteinte.", systemImage: "exclamationmark.triangle.fill").resultLine(.warn)
+            .init(status: .warning, message: String(localized: "La clé est valide mais la limite d’utilisation est atteinte."))
         case .malformedKey:
-            Label("La clé est vide ou mal formée.", systemImage: "xmark.octagon").resultLine(.err)
+            .init(status: .error, message: String(localized: "La clé est vide ou mal formée."))
         case .storageFailed:
-            Label("Le Trousseau a refusé l’enregistrement de la clé.", systemImage: "xmark.octagon").resultLine(.err)
+            .init(status: .error, message: String(localized: "Le Trousseau a refusé l’enregistrement de la clé."))
         case .missingKey, .valid, .cancelled:
-            EmptyView()
+            nil
         }
+    }
+
+    /// La saisie elle-meme est en cause (et non le reseau ou le Trousseau).
+    static func isFieldError(_ outcome: ConnectionTestOutcome) -> Bool {
+        outcome == .rejected || outcome == .malformedKey || outcome == .keyNotScopedToWorkspace
     }
 }

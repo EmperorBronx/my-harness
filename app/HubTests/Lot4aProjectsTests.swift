@@ -19,6 +19,28 @@ final class StubFolderPicker: FolderPicking {
     }
 }
 
+/// Fenetre jamais mise a l'ecran, transparente et sans souris.
+@MainActor
+func makeHiddenWindow() -> NSWindow {
+    let window = NSWindow(contentRect: NSRect(x: -30000, y: -30000, width: 80, height: 40), styleMask: [.borderless],
+                          backing: .buffered, defer: true)
+    window.isReleasedWhenClosed = false
+    window.alphaValue = 0
+    window.ignoresMouseEvents = true
+    return window
+}
+
+/// App au premier plan, clavier dans la fenetre principale : les tests n'activent pas l'app hote.
+@MainActor
+@discardableResult
+func makeFrontmost(_ projects: ProjectsModel) -> NSWindow {
+    let main = makeHiddenWindow()
+    projects.isAppActive = { true }
+    projects.mainWindow = main            // reference faible : la fermeture ci-dessous retient la fenetre
+    projects.keyWindow = { main }
+    return main
+}
+
 @MainActor
 private func waitUntil(_ timeout: Duration = .seconds(10), _ condition: () -> Bool) async -> Bool {
     let deadline = ContinuousClock.now + timeout
@@ -660,6 +682,35 @@ struct ProjectsFolderTests {
     }
 }
 
+// MARK: - Selecteur de dossier : chemin transmis au helper
+
+@Suite("Selecteur de dossier : chemin transmis au helper")
+struct FolderPickerPathTests {
+    // `URL(string:)` et non `URL(filePath:)` : ce dernier decompose les accents (« é » devient `e` + U+0301).
+    @Test("Chemin d'un dossier choisi : sans « / » final (sauf racine), espaces et accents conserves octet pour octet", arguments: [
+        ("file:///Users/test/Developer/", "/Users/test/Developer"),
+        ("file:///Users/test/Developer", "/Users/test/Developer"),
+        ("file:///Users/test/Documents/Mes%20d%C3%A9p%C3%B4ts/", "/Users/test/Documents/Mes d\u{00E9}p\u{00F4}ts"),
+        ("file:///Volumes/Disque%20externe/", "/Volumes/Disque externe"),
+        ("file:///", "/")
+    ])
+    func transmittedPath(address: String, expected: String) throws {
+        let url = try #require(URL(string: address))
+        let path = SystemFolderPicker.transmittedPath(for: url)
+        // Comparaison par OCTETS : `==` sur `String` tiendrait pour egales les formes composee et decomposee.
+        #expect(Array(path.utf8) == Array(expected.utf8), "obtenu : \(path)")
+    }
+
+    @Test("URL de dossier (NSURL, type rendu par AppKit) : aucun composant vide, que le helper refuserait comme non canonique")
+    func directoryURL() throws {
+        let url = NSURL(fileURLWithPath: "/Users/test/IA Projet", isDirectory: true) as URL
+        #expect(url.hasDirectoryPath)
+        let location = try #require(ProjectLocation(path: SystemFolderPicker.transmittedPath(for: url)))
+        #expect(!PathComponentRules.components(of: location.path).contains(""))
+        #expect(location.path == "/Users/test/IA Projet")
+    }
+}
+
 // MARK: - Rattachement des conversations
 
 @MainActor
@@ -1010,6 +1061,563 @@ struct ProjectsMenuAndAccessibilityTests {
                           "com.apple.security.files.all", "com.apple.security.temporary-exception.files.home-relative-path.read-write",
                           "com.apple.security.network.server", "com.apple.security.files.bookmarks.app-scope"] {
             #expect(value(forbidden) == nil, "\(forbidden) ne doit pas etre accorde")
+        }
+    }
+}
+
+// MARK: - Redirection vers Reglages > GitHub (clonage empeche par l'acces)
+
+/// App complete sur les doubles (helper de demonstration, trousseau et transport en memoire) : section Projets active, fenetre
+/// principale presente.
+@MainActor
+private struct RedirectRig {
+    static let token = "github_pat_FAKE0123456789ABCDEFGHIJKLMNZ9zQ"
+    static let otherToken = "github_pat_FAKEACCESS000000001234"
+
+    let app: AppState
+    let helper: DemoProjectHelper
+    var projects: ProjectsModel { app.projects }
+    var services: HubCoreServices { app.services }
+
+    /// `fast: false` : un echec n'arrive qu'apres ~0,9 s, le temps d'agir PENDANT le clonage.
+    static func make(fast: Bool = true) async throws -> RedirectRig {
+        let helper = DemoProjectHelper(fast: fast)
+        let services = try HubCoreServices.demo(
+            slowReplies: false, draftsSuite: "com.bricecourault.luinaharness.tests4a.drafts.\(UUID().uuidString)", helper: helper)
+        let app = AppState(services: services, defaults: testDefaults())
+        app.section = .projects
+        app.projects.redirectViewPresenceChanged(true)
+        makeFrontmost(app.projects)
+        await app.github.load()
+        await app.projects.start()
+        return RedirectRig(app: app, helper: helper)
+    }
+
+    func fill(_ keyword: String, name: String? = nil) {
+        projects.form.urlText = "https://github.com/mon-compte/demo-\(keyword)"
+        projects.form.parentPath = "/Users/test/Developer"
+        projects.form.parentLabel = "~/Developer"
+        if let name { projects.form.name = name; projects.form.nameEdited = true }
+    }
+
+    /// Clonage lance hors feuille et mene jusqu'a son issue.
+    func clone(_ keyword: String, name: String? = nil) async {
+        projects.form = CloneForm()
+        fill(keyword, name: name)
+        projects.submitClone()
+        await projects.waitForCloneSettlement()
+    }
+
+    /// Enregistrement comme depuis Reglages > GitHub (test reussi, puis notification des projets).
+    func saveToken(_ value: String = RedirectRig.token) async -> Bool {
+        let revision = projects.gitHubTokenRevision
+        app.github.saveAndTest(value)
+        return await waitUntil { projects.gitHubTokenRevision == revision + 1 && projects.hasGitHubAccount && app.github.state == .valid }
+    }
+
+    /// Projet que le cœur a laisse `interrupted` ou `failed`.
+    func unfinishedProject(_ state: ProjectCloneState) async throws -> ProjectSnapshot {
+        let reserved = try await services.projects.beginClone(
+            repository: try RepositoryReference(owner: "mon-compte", name: "demo-ok"), name: nil,
+            folderPath: "/Users/test/Developer/demo-ok", folderLabel: "~/Developer/demo-ok",
+            partialPath: "/Users/test/Developer/.hub-partial-\(UUID().uuidString)")
+        try await services.projects.markClone(reserved.id, state: state, keepPartialPath: false)
+        await projects.reload()
+        return try #require(projects.allProjects.first { $0.id == reserved.id }?.project)
+    }
+}
+
+private func actions(of content: CloneProblemContent) -> [CloneProblemContent.Action] {
+    [content.primary].compactMap { $0 } + content.secondary
+}
+
+@MainActor
+@Suite("Clonage empeche : redirection vers Reglages > GitHub")
+struct GitHubRedirectTests {
+    private static let waitingTitle = "Jeton GitHub enregistré, pas encore essayé"
+
+    @Test("Decision pure : seules les causes d'acces GitHub redirigent ; saisie ouverte pour « introuvable » sans jeton seulement",
+          arguments: [false, true])
+    func decision(hasToken: Bool) {
+        func target(_ problem: CloneProblem) -> GitHubSettingsRedirect? {
+            GitHubSettingsRedirect(problem: problem, hasStoredToken: hasToken)
+        }
+        for cleanup in [CloneCleanup.confirmed, .notConfirmed] {
+            #expect(target(.failed(.notFoundOrPrivate, cleanup: cleanup)) == (hasToken ? .reviewToken : .addToken))
+            #expect(target(.failed(.tokenRejected, cleanup: cleanup)) == .reviewToken)
+            for kind in [CloneFailureKind.network, .destinationExists, .insufficientSpace, .cancelled(cleaned: true),
+                         .cancelled(cleaned: false), .other] {
+                #expect(target(.failed(kind, cleanup: cleanup)) == nil, "\(kind)")
+            }
+        }
+        #expect(target(.tokenUnavailable) == .reviewToken)
+        for problem in [CloneProblem.interruptedByServiceLoss, .interruptedByRestart, .toolsMissing, .serviceUnavailable(.unreachable),
+                        .serviceUnavailable(.notInstalled), .serviceUnavailable(.incompatible), .unregistered] {
+            #expect(target(problem) == nil, "\(problem)")
+            #expect(CloneProblemMessages.contentAwaitingRetry(
+                for: problem, context: .init(repository: "a/b", folderName: "b", parentLabel: "~", hasAccount: true)) == nil)
+        }
+    }
+
+    struct Refusal: Sendable, CustomTestStringConvertible {
+        let error: CloneStartError
+        let redirect: GitHubSettingsRedirect?
+        var testDescription: String { "\(error)" }
+    }
+
+    nonisolated static let refusals: [Refusal] = [
+        Refusal(error: .tokenRequired, redirect: .reviewToken),
+        Refusal(error: .tokenUnreadable, redirect: .reviewToken),
+        Refusal(error: .failed(.tokenRejected), redirect: .reviewToken),
+        Refusal(error: .failed(.notFoundOrPrivate), redirect: .addToken),
+        Refusal(error: .failed(.network), redirect: nil),
+        Refusal(error: .failed(.destinationExists), redirect: nil),
+        Refusal(error: .failed(.insufficientSpace), redirect: nil),
+        Refusal(error: .failed(.cancelled(cleaned: true)), redirect: nil),
+        Refusal(error: .failed(.other), redirect: nil),
+        Refusal(error: .busy, redirect: nil),
+        Refusal(error: .cancelled, redirect: nil),
+        Refusal(error: .commandLineToolsMissing, redirect: nil),
+        Refusal(error: .helperUnreachable, redirect: nil),
+        Refusal(error: .invalidDestination, redirect: nil),
+        Refusal(error: .project(.nameEmpty), redirect: nil),
+    ]
+
+    @Test("Refus au demarrage (depuis la feuille ou non) : jeton requis ou illisible redirigent, les autres refus jamais",
+          arguments: refusals)
+    func startRefusal(_ item: Refusal) throws {
+        for inSheet in [true, false] {
+            let rig = try Rig.make()
+            rig.model.isSectionActive = { true }
+            rig.model.redirectViewPresenceChanged(true)
+            makeFrontmost(rig.model)
+            rig.model.sheet = inSheet ? .clone : nil
+            let run = CloneRun(
+                projectID: nil, repository: try RepositoryReference(owner: "mon-compte", name: "demo"), name: "demo",
+                parentPath: "/Users/test/Developer", parentLabel: "~/Developer", folderName: "demo")
+            rig.model.handleStartError(item.error, run: run)
+            #expect(rig.model.gitHubSettingsRequest?.redirect == item.redirect, "feuille : \(inSheet)")
+        }
+    }
+
+    @Test("Les autres causes reelles du clonage n'ouvrent rien",
+          arguments: ["reseau", "destination", "disque", "annule", "nettoyage", "autre", "crash", "outils", "service"])
+    func unrelatedFailures(keyword: String) async throws {
+        let rig = try await RedirectRig.make()
+        rig.fill(keyword)
+        rig.projects.submitClone()
+        if keyword == "annule" || keyword == "nettoyage" {
+            #expect(await waitUntil { rig.projects.cloneRun?.progress != nil })
+            rig.projects.cancelClone()
+        }
+        await rig.projects.waitForCloneSettlement()
+        #expect(rig.projects.attempt != nil || rig.projects.allProjects.first.map { $0.project.cloneState != .ready } == true,
+                "l'echec a bien eu lieu")
+        #expect(rig.projects.gitHubSettingsRequest == nil)
+        #expect(!rig.app.prepareGitHubSettings() && rig.app.settingsTab == .accounts)
+    }
+
+    @Test("Introuvable sans jeton : onglet GitHub, saisie ouverte, une seule ouverture ; ni la reselection ni la carte n'en redemandent")
+    func notFoundWithoutToken() async throws {
+        let rig = try await RedirectRig.make()
+        await rig.clone("introuvable")
+        #expect(rig.projects.gitHubSettingsRequest?.redirect == .addToken)
+        #expect(rig.app.prepareGitHubSettings())
+        #expect(rig.app.settingsTab == .github)
+        #expect(await waitUntil { rig.app.github.state == .editing })
+        #expect(rig.app.github.tokenEntryHeld, "saisie ouverte, champ retenu jusqu'a un geste de l'utilisateur")
+        #expect(!rig.app.prepareGitHubSettings(), "une seule ouverture par echec")
+
+        let attempt = try #require(rig.projects.attempt)
+        await rig.projects.select(nil)
+        await rig.projects.select(attempt.id)
+        let card = rig.projects.content(for: attempt)
+        #expect(rig.projects.gitHubSettingsRequest == nil)
+        #expect(card.title == "Dépôt introuvable ou inaccessible" && actions(of: card).contains(.openGitHubSettings),
+                "la carte reste, avec son bouton vers les Reglages")
+
+        // Nouvel echec : nouvelle ouverture possible ; la saisie deja ouverte est laissee, son champ de nouveau retenu.
+        rig.app.github.releaseTokenEntry()
+        rig.projects.perform(.retry, attempt: attempt)
+        await rig.projects.waitForCloneSettlement()
+        #expect(rig.app.prepareGitHubSettings())
+        #expect(rig.app.github.tokenEntryHeld && rig.app.github.state == .editing)
+    }
+
+    @Test("Avec jeton (introuvable ou refuse) : carte GitHub actuelle, aucune saisie forcee, jeton conserve ; « Reessayer » rouvre",
+          arguments: ["introuvable", "jeton"])
+    func withToken(keyword: String) async throws {
+        let rig = try await RedirectRig.make()
+        try #require(await rig.saveToken())
+        await rig.clone(keyword)
+        let first = try #require(rig.projects.gitHubSettingsRequest)
+        #expect(first.redirect == .reviewToken)
+        #expect(rig.app.prepareGitHubSettings() && rig.app.settingsTab == .github)
+        #expect(rig.app.github.state == .valid && rig.app.github.last4 == "Z9zQ", "aucune saisie forcee")
+
+        let attempt = try #require(rig.projects.attempt)
+        let card = rig.projects.content(for: attempt)
+        #expect(card.title != Self.waitingTitle, "ce clonage avait le jeton : le refus le concerne")
+        if keyword == "introuvable" { #expect(card.message.contains("votre compte GitHub n’y a pas accès")) }
+
+        rig.projects.perform(.retry, attempt: attempt)
+        await rig.projects.waitForCloneSettlement()
+        let second = try #require(rig.projects.gitHubSettingsRequest)
+        #expect(second.id != first.id && second.redirect == .reviewToken)
+        #expect(await rig.services.githubAccount.hasStoredToken())
+    }
+
+    @Test("Utilisateur sorti de la section Projets pendant le clonage : aucune demande, meme en y revenant",
+          arguments: ["introuvable", "jeton"])
+    func leftSection(keyword: String) async throws {
+        let rig = try await RedirectRig.make()
+        rig.fill(keyword)
+        rig.projects.submitClone()
+        rig.app.section = .chat             // avant que la tache du clonage ne s'execute
+        await rig.projects.waitForCloneSettlement()
+        let attempt = try #require(rig.projects.attempt)
+        #expect(rig.projects.gitHubSettingsRequest == nil)
+        rig.app.section = .projects
+        await rig.projects.select(nil)
+        await rig.projects.select(attempt.id)
+        #expect(rig.projects.gitHubSettingsRequest == nil && !rig.app.prepareGitHubSettings())
+    }
+
+    @Test("Lancement et reprise d'un clonage interrompu : aucune demande")
+    func recoveryAtLaunch() async throws {
+        let rig = try await RedirectRig.make()
+        _ = try await rig.unfinishedProject(.cloning)
+        await rig.projects.start()
+        #expect(rig.projects.allProjects.first?.project.cloneState == .interrupted)
+        #expect(rig.projects.gitHubSettingsRequest == nil)
+    }
+
+    @Test("Jeton ajoute apres « introuvable » : la carte ne l'accuse pas, « Reessayer » relance le MEME clonage avec le jeton")
+    func retryAfterAddingToken() async throws {
+        let rig = try await RedirectRig.make()
+        await rig.clone("introuvable", name: "Mon projet")
+        let attempt = try #require(rig.projects.attempt)
+        #expect(rig.projects.content(for: attempt).message.contains("Aucun compte GitHub n’est configuré"))
+        #expect(rig.app.prepareGitHubSettings())
+
+        var said: [String] = []
+        announcementObserver = { said.append($0) }
+        defer { announcementObserver = nil }
+        try #require(await rig.saveToken())
+        #expect(said.contains("Jeton GitHub enregistré. Vous pouvez relancer le clonage."), "\(said)")
+        #expect(rig.projects.gitHubSettingsRequest == nil, "enregistrer un jeton n'ouvre rien")
+
+        let card = rig.projects.content(for: attempt)
+        #expect(card.title == Self.waitingTitle && card.tone == .information)
+        #expect(card.message.contains("mon-compte/demo-introuvable") && !card.message.contains("n’y a pas accès"))
+        #expect(card.primary == .retry && card.secondary == [.editAddress, .openGitHubSettings, .close])
+        #expect(rig.projects.isEnabled(.retry))
+
+        let started = await rig.helper.mockStartedCloneCount()
+        rig.projects.perform(.retry, attempt: attempt)
+        await rig.projects.waitForCloneSettlement()
+        #expect(await rig.helper.mockStartedCloneCount() == started + 2, "sans jeton, puis avec le jeton enregistre")
+        let again = try #require(rig.projects.attempt)
+        #expect(again.repository == attempt.repository && again.parentPath == attempt.parentPath && again.name == "Mon projet")
+        // Le jeton a servi : la carte peut maintenant parler de ses droits.
+        #expect(rig.projects.content(for: again).message.contains("votre compte GitHub n’y a pas accès"))
+        #expect(rig.projects.gitHubSettingsRequest?.redirect == .reviewToken)
+    }
+
+    @Test("Jeton remplace apres un refus : la carte ne juge pas le nouveau ; jeton supprime ensuite : cas « aucun compte »")
+    func replacedThenDeletedToken() async throws {
+        let rig = try await RedirectRig.make()
+        try #require(await rig.saveToken())
+        await rig.clone("introuvable")
+        let attempt = try #require(rig.projects.attempt)
+        try #require(await rig.saveToken(RedirectRig.otherToken))
+        let card = rig.projects.content(for: attempt)
+        #expect(card.title == Self.waitingTitle && card.primary == .retry)
+        #expect(!card.message.contains("n’y a pas accès"))
+
+        rig.app.github.delete()
+        #expect(await waitUntil { !rig.projects.hasGitHubAccount })
+        #expect(rig.projects.content(for: attempt).message.contains("Aucun compte GitHub n’est configuré"))
+    }
+
+    @Test("Jeton requis depuis la feuille : la saisie est gardee ; apres enregistrement, « Cloner » suffit")
+    func tokenRequiredInSheet() async throws {
+        let rig = try await RedirectRig.make()
+        try #require(await rig.saveToken())
+        await rig.projects.presentClone()
+        try await rig.services.githubAccount.delete()       // jeton disparu sans que l'app le sache encore
+        rig.fill("ok", name: "Mon projet")
+        rig.projects.submitClone()
+        await rig.projects.waitForCloneSettlement()
+        #expect(rig.projects.sheet == .clone && rig.projects.form.startProblem == .token)
+        #expect(rig.projects.gitHubSettingsRequest?.redirect == .reviewToken)
+        #expect(rig.app.prepareGitHubSettings() && rig.app.settingsTab == .github)
+        #expect(rig.app.github.state != .editing)
+
+        try #require(await rig.saveToken())
+        #expect(rig.projects.form.startProblem == nil, "le refus affiche n'a plus lieu d'etre")
+        #expect(rig.projects.form.urlText == "https://github.com/mon-compte/demo-ok" && rig.projects.form.name == "Mon projet")
+        rig.projects.submitClone()
+        await rig.projects.waitForCloneSettlement()
+        #expect(rig.projects.allProjects.map(\.project.name) == ["Mon projet"])
+        #expect(rig.projects.allProjects.first?.project.cloneState == .ready)
+    }
+
+    @Test("« Recommencer » refuse faute de jeton : apres enregistrement, « Reessayer » reprend la MEME ligne, sans doublon")
+    func restartRefusedThenRetried() async throws {
+        let rig = try await RedirectRig.make()
+        let project = try await rig.unfinishedProject(.interrupted)
+        try #require(await rig.saveToken())
+        try await rig.services.githubAccount.delete()
+        rig.projects.restart(project)
+        await rig.projects.waitForCloneSettlement()
+        let attempt = try #require(rig.projects.attempt)
+        #expect(attempt.problem == .tokenUnavailable && attempt.restarting == project.id)
+        #expect(rig.app.prepareGitHubSettings())
+
+        try #require(await rig.saveToken())
+        #expect(rig.projects.content(for: attempt).primary == .retry)
+        rig.projects.perform(.retry, attempt: attempt)
+        await rig.projects.waitForCloneSettlement()
+        #expect(rig.projects.alertMessage == nil && rig.projects.attempt == nil)
+        #expect(rig.projects.allProjects.map(\.id) == [project.id])
+        #expect(rig.projects.allProjects.first?.project.cloneState == .ready)
+    }
+
+    @Test("Carte portee par un projet : meme redirection, jeton ajoute jamais accuse, « Reessayer » reprend ce projet")
+    func projectCard() async throws {
+        let rig = try await RedirectRig.make()
+        let project = try await rig.unfinishedProject(.failed)
+        // Le cœur ne laisse une telle carte que si le retrait de la reservation echoue : on la pose par le chemin d'issue du modele.
+        let run = CloneRun(
+            projectID: project.id, repository: try RepositoryReference(owner: "mon-compte", name: "demo-ok"), name: project.name,
+            parentPath: "/Users/test/Developer", parentLabel: "~/Developer", folderName: "demo-ok")
+        await rig.projects.settleProblem(run, .failed(.notFoundOrPrivate), wasSelected: true)
+        #expect(rig.projects.attempt == nil)
+        #expect(rig.projects.content(for: project).message.contains("Aucun compte GitHub n’est configuré"))
+        #expect(rig.projects.gitHubSettingsRequest?.redirect == .addToken)
+        #expect(rig.app.prepareGitHubSettings())
+
+        try #require(await rig.saveToken())
+        let card = rig.projects.content(for: project)
+        #expect(card.title == Self.waitingTitle && !card.message.contains("n’y a pas accès"))
+        #expect(card.primary == .retry && card.secondary == [.openGitHubSettings, .close])
+
+        rig.projects.restart(project)                       // action « Reessayer » de la carte du projet
+        await rig.projects.waitForCloneSettlement()
+        #expect(rig.projects.allProjects.map(\.id) == [project.id])
+        #expect(rig.projects.allProjects.first?.project.cloneState == .ready)
+    }
+
+    @Test("App masquee (⌘H) : rien ne s'ouvre, la demande est abandonnee et jamais rejouee, la carte d'echec reste")
+    func hiddenApp() async throws {
+        let rig = try await RedirectRig.make()
+        var hidden = true
+        rig.projects.isAppHidden = { hidden }
+        await rig.clone("introuvable")
+        #expect(rig.projects.gitHubSettingsRequest == nil && !rig.app.prepareGitHubSettings())
+        #expect(rig.app.settingsTab == .accounts && rig.app.github.state == .notConfigured)
+        let attempt = try #require(rig.projects.attempt)
+        #expect(actions(of: rig.projects.content(for: attempt)).contains(.openGitHubSettings))
+
+        hidden = false
+        #expect(rig.projects.gitHubSettingsRequest == nil, "afficher l'app ne rejoue rien")
+        rig.projects.perform(.retry, attempt: attempt)
+        await rig.projects.waitForCloneSettlement()
+        #expect(rig.projects.gitHubSettingsRequest?.redirect == .addToken)
+    }
+
+    @Test("App inactive, Reglages ou autre fenetre au clavier, ou aucune : aucune demande, jamais differee ; la carte reste")
+    func notFrontmost() async throws {
+        let rig = try await RedirectRig.make()
+        let main = try #require(rig.projects.mainWindow)
+        let settings = makeHiddenWindow()
+        var active = false
+        var key: NSWindow? = main
+        rig.projects.isAppActive = { active }
+        rig.projects.keyWindow = { key }
+
+        await rig.clone("introuvable")
+        #expect(rig.projects.gitHubSettingsRequest == nil && !rig.app.prepareGitHubSettings(), "app inactive")
+        active = true
+        #expect(rig.projects.gitHubSettingsRequest == nil, "revenir au premier plan ne rejoue rien")
+
+        for (other, label) in [(settings as NSWindow?, "Reglages ou autre fenetre"), (nil, "aucune fenetre au clavier")] {
+            key = other
+            await rig.clone("introuvable")
+            #expect(rig.projects.gitHubSettingsRequest == nil && !rig.app.prepareGitHubSettings(), "\(label)")
+        }
+        key = main
+        #expect(rig.projects.gitHubSettingsRequest == nil, "revenir a la fenetre principale ne rejoue rien")
+        #expect(rig.app.settingsTab == .accounts && rig.app.github.state == .notConfigured && !rig.app.github.tokenEntryHeld)
+        let attempt = try #require(rig.projects.attempt)
+        #expect(actions(of: rig.projects.content(for: attempt)).contains(.openGitHubSettings), "la carte reste")
+
+        // Fenetre principale inconnue : rien non plus.
+        rig.projects.mainWindow = nil
+        await rig.clone("introuvable")
+        #expect(rig.projects.gitHubSettingsRequest == nil)
+    }
+
+    @Test("Feuille attachee a la fenetre principale (clonage), meme imbriquee : redirection ; feuille d'une autre fenetre : rien",
+          arguments: [false, true])
+    func sheets(startRefused: Bool) async throws {
+        let rig = try await RedirectRig.make()
+        if startRefused {
+            try #require(await rig.saveToken())
+            await rig.projects.presentClone()
+            try await rig.services.githubAccount.delete()       // jeton disparu sans que l'app le sache encore
+        }
+        let main = try #require(rig.projects.mainWindow)
+        let other = makeHiddenWindow()
+        // Vraies feuilles AppKit, transparentes ; les fenetres porteuses ne sont jamais mises a l'ecran.
+        let sheet = makeHiddenWindow(), nested = makeHiddenWindow(), elsewhere = makeHiddenWindow()
+        main.beginSheet(sheet) { _ in }
+        sheet.beginSheet(nested) { _ in }
+        other.beginSheet(elsewhere) { _ in }
+        defer {
+            sheet.endSheet(nested)
+            main.endSheet(sheet)
+            other.endSheet(elsewhere)
+            [nested, sheet, elsewhere].forEach { $0.orderOut(nil) }
+        }
+        try #require(sheet.sheetParent === main && nested.sheetParent === sheet)
+
+        for (key, expected) in [(elsewhere, false), (sheet, true), (nested, true)] {
+            rig.projects.keyWindow = { key }
+            if startRefused {
+                rig.fill("ok")
+                rig.projects.submitClone()
+                await rig.projects.waitForCloneSettlement()
+                #expect(rig.projects.sheet == .clone && rig.projects.form.startProblem == .token)
+            } else {
+                await rig.clone("introuvable")
+            }
+            #expect((rig.projects.gitHubSettingsRequest != nil) == expected, "\(expected)")
+            _ = rig.app.prepareGitHubSettings()
+        }
+    }
+
+    @Test("Vue de redirection absente : aucune demande ; une demande non prise est abandonnee quand la vue part ou revient")
+    func withoutRedirectView() async throws {
+        let rig = try await RedirectRig.make()
+        await rig.clone("introuvable")
+        #expect(rig.projects.gitHubSettingsRequest != nil)
+        rig.projects.redirectViewPresenceChanged(false)
+        #expect(rig.projects.gitHubSettingsRequest == nil)
+        await rig.clone("introuvable")
+        #expect(rig.projects.gitHubSettingsRequest == nil && rig.projects.attempt != nil)
+        rig.projects.redirectViewPresenceChanged(true)
+        #expect(rig.projects.gitHubSettingsRequest == nil && !rig.app.prepareGitHubSettings())
+    }
+
+    @Test("Jeton enregistre pendant un clonage lance sans jeton : ni redirection ni annonce « verifier le jeton »")
+    func tokenSavedDuringCloneWithoutToken() async throws {
+        let rig = try await RedirectRig.make(fast: false)
+        rig.fill("introuvable")
+        rig.projects.submitClone()
+        try #require(await waitUntil { rig.projects.cloneRun != nil })
+        try #require(await rig.saveToken())
+        try #require(rig.projects.cloneRun != nil, "jeton enregistre avant l'issue du clonage")
+        var said: [String] = []
+        announcementObserver = { said.append($0) }
+        defer { announcementObserver = nil }
+        await rig.projects.waitForCloneSettlement()
+        #expect(rig.projects.gitHubSettingsRequest == nil)
+        #expect(said.contains("Clonage échoué : Dépôt introuvable ou inaccessible"), "\(said)")
+        let attempt = try #require(rig.projects.attempt)
+        #expect(rig.projects.content(for: attempt).title == Self.waitingTitle)
+    }
+
+    @Test("La redirection suit l'acces de CE clonage : jeton remplace ou non utilise, rien ; supprime entre-temps, en ajouter un")
+    func redirectFollowsCloneCredential() async throws {
+        let rig = try await RedirectRig.make()
+        try #require(await rig.saveToken())
+        var run = CloneRun(
+            projectID: nil, repository: try RepositoryReference(owner: "mon-compte", name: "demo"), name: "demo",
+            parentPath: "/Users/test/Developer", parentLabel: "~/Developer", folderName: "demo")
+        run.credential = CloneCredentialContext(usedStoredToken: true, tokenRevision: rig.projects.gitHubTokenRevision)
+        try #require(await rig.saveToken(RedirectRig.otherToken))      // remplace pendant le clonage
+        for problem in [CloneProblem.failed(.tokenRejected), .failed(.notFoundOrPrivate)] {
+            await rig.projects.settleProblem(run, problem, wasSelected: true)
+            #expect(rig.projects.gitHubSettingsRequest == nil, "jeton remplace : \(problem)")
+        }
+
+        run.credential = CloneCredentialContext(usedStoredToken: false, tokenRevision: rig.projects.gitHubTokenRevision)
+        await rig.projects.settleProblem(run, .failed(.notFoundOrPrivate), wasSelected: true)
+        #expect(rig.projects.gitHubSettingsRequest == nil, "jeton present, jamais utilise par ce clonage")
+
+        run.credential = CloneCredentialContext(usedStoredToken: true, tokenRevision: rig.projects.gitHubTokenRevision)
+        rig.app.github.delete()
+        try #require(await waitUntil { !rig.projects.hasGitHubAccount })
+        await rig.projects.settleProblem(run, .failed(.notFoundOrPrivate), wasSelected: true)
+        #expect(rig.projects.gitHubSettingsRequest?.redirect == .addToken, "jeton supprime pendant le clonage")
+    }
+
+    @Test("Carte portee par un projet : aucune action sans effet, meme en principale",
+          arguments: [CloneFailureKind.notFoundOrPrivate, .destinationExists, .insufficientSpace])
+    func projectCardHasOnlyWorkingActions(kind: CloneFailureKind) async throws {
+        let rig = try await RedirectRig.make()
+        let project = try await rig.unfinishedProject(.failed)
+        let run = CloneRun(
+            projectID: project.id, repository: try RepositoryReference(owner: "mon-compte", name: "demo-ok"), name: project.name,
+            parentPath: "/Users/test/Developer", parentLabel: "~/Developer", folderName: "demo-ok")
+        await rig.projects.settleProblem(run, .failed(kind), wasSelected: true)
+        let card = rig.projects.content(for: project)
+        // Les actions que la vue du projet traite (`ProjectContentView`).
+        let handled: [CloneProblemContent.Action] = [.restart, .retry, .removeFromList, .close, .openGitHubSettings, .recheckService,
+                                                     .copyDiagnostic, .revealInFinder]
+        #expect(card.primary != nil && actions(of: card).allSatisfy(handled.contains), "\(actions(of: card))")
+        if kind == .notFoundOrPrivate { #expect(card.primary == .openGitHubSettings && card.secondary == [.close]) }
+    }
+
+    @Test("Carte portee par un projet : le texte ne demande jamais une action absente de ses boutons ; l'essai garde ses textes",
+          arguments: [false, true])
+    func projectCardTexts(hasToken: Bool) async throws {
+        let rig = try await RedirectRig.make()
+        if hasToken { try #require(await rig.saveToken()) }
+        let project = try await rig.unfinishedProject(.failed)
+        var run = CloneRun(
+            projectID: project.id, repository: try RepositoryReference(owner: "mon-compte", name: "demo-ok"), name: project.name,
+            parentPath: "/Users/test/Developer", parentLabel: "~/Developer", folderName: "demo-ok")
+        run.credential = CloneCredentialContext(usedStoredToken: hasToken, tokenRevision: rig.projects.gitHubTokenRevision)
+        let gone = ["Choisissez un autre nom", "choisissez un autre disque", "Vérifiez l’adresse"]
+        let context = CloneProblemContext(
+            repository: "mon-compte/demo-ok", folderName: "demo-ok", parentLabel: "~/Developer", hasAccount: hasToken)
+        let kinds: [CloneFailureKind] = [.notFoundOrPrivate, .destinationExists, .insufficientSpace, .other]
+        for kind in kinds {
+            await rig.projects.settleProblem(run, .failed(kind), wasSelected: true)
+            let card = rig.projects.content(for: project)
+            #expect(!gone.contains { card.message.contains($0) }, "\(kind) : \(card.message)")
+            let original = CloneProblemMessages.content(for: .failed(kind), context: context)
+            #expect(card.title == original.title && card.tone == original.tone)
+            #expect(gone.contains { original.message.contains($0) }, "feuille et essai local : texte inchange (\(kind))")
+            // Le texte ne nomme un bouton que s'il est la.
+            if card.message.contains("« Fermer »") { #expect(actions(of: card).contains(.close), "\(kind)") }
+            if card.message.contains("réessayez") { #expect(actions(of: card).contains(.retry), "\(kind)") }
+        }
+    }
+
+    @Test("Les nouveaux textes ont leur traduction anglaise dans l'app")
+    func englishStrings() throws {
+        let path = try #require(Bundle.main.path(forResource: "en", ofType: "lproj"))
+        let english = try #require(Bundle(path: path))
+        for key in ["Jeton GitHub enregistré, pas encore essayé",
+                    "Jeton GitHub enregistré. Vous pouvez relancer le clonage.",
+                    "Le clonage de « %@ » a échoué sans avoir essayé ce jeton. Réessayez : l’adresse, la destination et le nom du projet sont conservés.",
+                    "Ouverture de Réglages > GitHub pour ajouter un jeton. Activez le champ du jeton pour le saisir.",
+                    "Ouverture de Réglages > GitHub pour vérifier le jeton.",
+                    "Cliquez pour saisir le jeton", "Activez pour saisir le jeton.", "Réponse du fournisseur :",
+                    "%@ : requête refusée par le fournisseur, clé non enregistrée", "%@ : requête refusée par le fournisseur",
+                    "%@ : clé sans espace de travail", "Nouvelle clé enregistrée",
+                    "Une nouvelle clé d’API %@ est enregistrée. Réessayez pour obtenir la réponse. Votre message est conservé.",
+                    "GitHub ne trouve pas « %@ », ou votre compte GitHub n’y a pas accès. Vérifiez les droits du jeton sur ce dépôt. Si l’adresse est erronée, choisissez « Fermer », puis clonez de nouveau avec la bonne adresse.",
+                    "GitHub ne trouve pas « %@ », ou ce dépôt est privé et vous n’y avez pas accès. Aucun compte GitHub n’est configuré. Pour un dépôt privé, ajoutez un compte GitHub qui y a accès. Si l’adresse est erronée, choisissez « Fermer », puis clonez de nouveau avec la bonne adresse.",
+                    "Le dossier « %@ » existe déjà dans « %@ » et n’est pas vide. Luina Harness ne l’écrase jamais et ne l’a pas modifié. « Fermer » retire ce projet de la liste sans toucher aux fichiers ; vous pourrez ensuite cloner le dépôt dans un autre dossier.",
+                    "Il n’y a pas assez d’espace libre sur ce Mac pour copier ce dépôt. Libérez de l’espace, puis réessayez. Pour utiliser un autre disque, choisissez « Fermer », puis clonez de nouveau le dépôt.",
+                    "Une erreur inattendue est survenue. Vérifiez votre connexion, puis réessayez."] {
+            let value = english.localizedString(forKey: key, value: "absent", table: nil)
+            #expect(value != "absent" && value != key, "\(key)")
         }
     }
 }

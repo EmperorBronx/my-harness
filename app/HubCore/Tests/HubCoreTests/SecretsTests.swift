@@ -73,7 +73,7 @@ struct SecretsTests {
     @Test("Descriptions localisees des erreurs : sans detail technique")
     func errorDescriptions() {
         let errors: [AIError] = [.network("URLError -1009"), .rateLimited(retryAfter: 3), .quotaExceeded, .invalidAPIKey, .missingAPIKey,
-                                 .malformedResponse("x"), .serverError(status: 500, message: "boom"), .invalidRequest("y"), .cancelled]
+                                 .malformedResponse("x"), .serverError(status: 500, message: "boom"), .invalidRequest("y"), .keyNotScopedToWorkspace, .cancelled]
         for error in errors {
             let text = error.localizedDescription
             #expect(!text.isEmpty)

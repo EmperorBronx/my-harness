@@ -23,6 +23,45 @@ enum CloneProblem: Equatable {
     case unregistered
 }
 
+extension CloneProblem {
+    /// La cause TYPEE tient-elle a l'acces GitHub (depot introuvable ou prive, jeton refuse, requis ou illisible) ? Les causes sont
+    /// celles du service et de HubCore ; aucun texte n'est analyse. `switch` exhaustifs : une cause nouvelle doit etre classee ici.
+    var concernsGitHubAccess: Bool {
+        switch self {
+        case .failed(let kind, _):
+            switch kind {
+            case .notFoundOrPrivate, .tokenRejected: true
+            case .network, .destinationExists, .insufficientSpace, .cancelled, .other: false
+            }
+        case .tokenUnavailable: true
+        case .interruptedByServiceLoss, .interruptedByRestart, .toolsMissing, .serviceUnavailable, .unregistered: false
+        }
+    }
+}
+
+/// Redirection vers Reglages > GitHub apres un echec de clonage (addendum projets §6.4) : navigation seulement.
+enum GitHubSettingsRedirect: Equatable {
+    /// Aucun jeton enregistre : la saisie est ouverte.
+    case addToken
+    /// La carte GitHub est montree telle quelle : rien n'est force ni supprime.
+    case reviewToken
+
+    /// `nil` : la cause ne tient pas a l'acces GitHub, on ne redirige pas.
+    init?(problem: CloneProblem, hasStoredToken: Bool) {
+        guard problem.concernsGitHubAccess else { return nil }
+        if case .failed(.notFoundOrPrivate, _) = problem, !hasStoredToken { self = .addToken } else { self = .reviewToken }
+    }
+
+    /// Ajoute a l'annonce VoiceOver de l'echec.
+    var spokenNotice: String {
+        switch self {
+        // Le champ n'est pas focalise : l'annonce dit le geste a faire.
+        case .addToken: String(localized: "Ouverture de Réglages > GitHub pour ajouter un jeton. Activez le champ du jeton pour le saisir.")
+        case .reviewToken: String(localized: "Ouverture de Réglages > GitHub pour vérifier le jeton.")
+        }
+    }
+}
+
 /// Valeurs interpolees dans les messages. `repository` = « proprietaire/depot » ; `folderName` = nom du dossier du depot ;
 /// `parentLabel` = dossier parent ABREGE (« ~/Developer »), jamais le chemin complet.
 struct CloneProblemContext: Equatable {
@@ -30,6 +69,9 @@ struct CloneProblemContext: Equatable {
     var folderName: String
     var parentLabel: String
     var hasAccount: Bool
+    /// Carte d'un projet : elle n'a ni « Modifier l'adresse… », ni « Modifier la destination… », ni « Choisir un autre dossier… » ;
+    /// son texte ne les demande donc pas.
+    var onProjectCard = false
 }
 
 struct CloneProblemContent: Equatable {
@@ -96,6 +138,18 @@ enum CloneProblemMessages {
         }
     }
 
+    /// Meme echec, mais le jeton enregistre depuis n'a pas servi a ce clonage : la carte ne dit rien de ses droits et propose de
+    /// relancer. Les autres actions de la carte d'origine restent. `nil` : la cause ne tient pas au jeton, carte inchangee.
+    static func contentAwaitingRetry(for problem: CloneProblem, context c: CloneProblemContext) -> CloneProblemContent? {
+        guard problem.concernsGitHubAccess else { return nil }
+        let original = content(for: problem, context: c)
+        return .init(
+            title: String(localized: "Jeton GitHub enregistré, pas encore essayé"),
+            message: String(localized: "Le clonage de « \(c.repository) » a échoué sans avoir essayé ce jeton. Réessayez : l’adresse, la destination et le nom du projet sont conservés."),
+            tone: .information, primary: .retry,
+            secondary: ([original.primary].compactMap { $0 } + original.secondary).filter { $0 != .retry })
+    }
+
     /// Les 7 causes (9 messages avec les variantes), textes de l'addendum §6.1.
     /// Phrase finale des causes qui laissent un dossier partiel (reseau, espace, autre). « supprime » n'est ecrit que si le service
     /// d'assistance l'a CONFIRME (`CloneCleanup.confirmed`) ; sinon le texte dit ce qui est vrai et ou regarder.
@@ -111,9 +165,16 @@ enum CloneProblemMessages {
     static func failure(_ kind: CloneFailureKind, cleanup: CloneCleanup = .notConfirmed, context c: CloneProblemContext) -> CloneProblemContent {
         switch kind {
         case .notFoundOrPrivate:
-            let message = c.hasAccount
-                ? String(localized: "GitHub ne trouve pas « \(c.repository) », ou votre compte GitHub n’y a pas accès. Vérifiez l’adresse et les droits du jeton sur ce dépôt.")
-                : String(localized: "GitHub ne trouve pas « \(c.repository) », ou ce dépôt est privé et vous n’y avez pas accès. Aucun compte GitHub n’est configuré. Vérifiez l’adresse ; pour un dépôt privé, ajoutez un compte GitHub qui y a accès.")
+            let message = switch (c.onProjectCard, c.hasAccount) {
+            case (false, true):
+                String(localized: "GitHub ne trouve pas « \(c.repository) », ou votre compte GitHub n’y a pas accès. Vérifiez l’adresse et les droits du jeton sur ce dépôt.")
+            case (false, false):
+                String(localized: "GitHub ne trouve pas « \(c.repository) », ou ce dépôt est privé et vous n’y avez pas accès. Aucun compte GitHub n’est configuré. Vérifiez l’adresse ; pour un dépôt privé, ajoutez un compte GitHub qui y a accès.")
+            case (true, true):
+                String(localized: "GitHub ne trouve pas « \(c.repository) », ou votre compte GitHub n’y a pas accès. Vérifiez les droits du jeton sur ce dépôt. Si l’adresse est erronée, choisissez « Fermer », puis clonez de nouveau avec la bonne adresse.")
+            case (true, false):
+                String(localized: "GitHub ne trouve pas « \(c.repository) », ou ce dépôt est privé et vous n’y avez pas accès. Aucun compte GitHub n’est configuré. Pour un dépôt privé, ajoutez un compte GitHub qui y a accès. Si l’adresse est erronée, choisissez « Fermer », puis clonez de nouveau avec la bonne adresse.")
+            }
             return .init(title: String(localized: "Dépôt introuvable ou inaccessible"), message: message, tone: .error,
                          primary: .editAddress, secondary: [.openGitHubSettings, .close])
         case .tokenRejected:
@@ -129,12 +190,16 @@ enum CloneProblemMessages {
         case .destinationExists:
             return .init(
                 title: String(localized: "Le dossier de destination existe déjà"),
-                message: String(localized: "Le dossier « \(c.folderName) » existe déjà dans « \(c.parentLabel) » et n’est pas vide. Luina Harness ne l’écrase jamais et ne l’a pas modifié. Choisissez un autre nom ou un autre dossier."),
+                message: c.onProjectCard
+                    ? String(localized: "Le dossier « \(c.folderName) » existe déjà dans « \(c.parentLabel) » et n’est pas vide. Luina Harness ne l’écrase jamais et ne l’a pas modifié. « Fermer » retire ce projet de la liste sans toucher aux fichiers ; vous pourrez ensuite cloner le dépôt dans un autre dossier.")
+                    : String(localized: "Le dossier « \(c.folderName) » existe déjà dans « \(c.parentLabel) » et n’est pas vide. Luina Harness ne l’écrase jamais et ne l’a pas modifié. Choisissez un autre nom ou un autre dossier."),
                 tone: .error, primary: .editDestination, secondary: [.close])
         case .insufficientSpace:
             return .init(
                 title: String(localized: "Espace disque insuffisant"),
-                message: String(localized: "Il n’y a pas assez d’espace libre sur ce Mac pour copier ce dépôt. Libérez de l’espace ou choisissez un autre disque, puis réessayez.") + " " + cleanupSentence(cleanup, context: c),
+                message: (c.onProjectCard
+                    ? String(localized: "Il n’y a pas assez d’espace libre sur ce Mac pour copier ce dépôt. Libérez de l’espace, puis réessayez. Pour utiliser un autre disque, choisissez « Fermer », puis clonez de nouveau le dépôt.")
+                    : String(localized: "Il n’y a pas assez d’espace libre sur ce Mac pour copier ce dépôt. Libérez de l’espace ou choisissez un autre disque, puis réessayez.")) + " " + cleanupSentence(cleanup, context: c),
                 tone: .error, primary: .chooseOtherFolder, secondary: [.retry, .close])
         case .cancelled(let cleaned):
             if cleaned {
@@ -150,7 +215,9 @@ enum CloneProblemMessages {
         case .other:
             return .init(
                 title: String(localized: "Le clonage a échoué"),
-                message: String(localized: "Une erreur inattendue est survenue. Vérifiez l’adresse et votre connexion, puis réessayez.") + " " + cleanupSentence(cleanup, context: c) + " " + String(localized: "Si cela se reproduit, les détails sont enregistrés dans les journaux de Luina Harness, sans aucun jeton."),
+                message: (c.onProjectCard
+                    ? String(localized: "Une erreur inattendue est survenue. Vérifiez votre connexion, puis réessayez.")
+                    : String(localized: "Une erreur inattendue est survenue. Vérifiez l’adresse et votre connexion, puis réessayez.")) + " " + cleanupSentence(cleanup, context: c) + " " + String(localized: "Si cela se reproduit, les détails sont enregistrés dans les journaux de Luina Harness, sans aucun jeton."),
                 tone: .error, primary: .retry, secondary: [.close])
         }
     }

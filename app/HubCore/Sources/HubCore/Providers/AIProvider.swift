@@ -88,18 +88,83 @@ enum ProviderSupport {
         head.headers["retry-after"].flatMap { TimeInterval($0.trimmingCharacters(in: .whitespaces)) }
     }
 
-    /// Extrait `error.message` d'un corps JSON d'erreur, nettoye et tronque.
+    /// Borne d'un message de fournisseur conserve ou affiche (en points de code).
+    static let messageLimit = 300
+
+    /// Texte d'un fournisseur destine a etre montre ou conserve : NON FIABLE. Dans cet ordre : secrets connus masques meme coupes
+    /// (`maskingSplitSecrets`), caracteres de controle et de format (bidirectionnels, largeur nulle) retires, formes de secrets
+    /// masquees, borne a `messageLimit`. Le retrait vient AVANT le masquage par forme : une cle coupee par un caractere invisible
+    /// est ainsi reconstituee puis masquee. Vaut pour les erreurs HTTP comme pour les erreurs recues pendant le flux.
+    static func displayableMessage(_ text: String, secrets: [String]) -> String {
+        var flat = String.UnicodeScalarView()
+        for scalar in maskingSplitSecrets(text, secrets: secrets).unicodeScalars {
+            switch scalar.properties.generalCategory {
+            case .control, .format, .lineSeparator, .paragraphSeparator:
+                if scalar.properties.isWhitespace { flat.append(" ") } // retour a la ligne, tabulation : separent des mots
+            default:
+                flat.append(scalar)
+            }
+        }
+        let cleaned = SecretScrubber.scrub(String(flat), secrets: secrets).trimmingCharacters(in: .whitespaces)
+        return String(String.UnicodeScalarView(cleaned.unicodeScalars.prefix(messageLimit)))
+    }
+
+    /// Masque chaque secret connu meme coupe par des blancs, des retours a la ligne, des caracteres de controle ou de format, ou des
+    /// points de code sans rendu (une cle n'en contient aucun) : la recherche se fait sans eux, et tout le passage d'origine est
+    /// remplace. Sans cela, un retour a la ligne devient une espace avant le masquage et la cle reste lisible.
+    private static func maskingSplitSecrets(_ text: String, secrets: [String]) -> String {
+        func isFiller(_ scalar: Unicode.Scalar) -> Bool {
+            if scalar.properties.isWhitespace || scalar.properties.isDefaultIgnorableCodePoint { return true }
+            switch scalar.properties.generalCategory {
+            case .control, .format, .lineSeparator, .paragraphSeparator: return true
+            default: return false
+            }
+        }
+        var scalars = Array(text.unicodeScalars)
+        for secret in secrets {
+            let needle = secret.unicodeScalars.filter { !isFiller($0) }.map { $0 }
+            guard needle.count >= 4 else { continue }
+            let positions = scalars.indices.filter { !isFiller(scalars[$0]) }
+            var matches: [ClosedRange<Int>] = []
+            var start = 0
+            while start + needle.count <= positions.count {
+                if needle.indices.allSatisfy({ scalars[positions[start + $0]] == needle[$0] }) {
+                    matches.append(positions[start]...positions[start + needle.count - 1])
+                    start += needle.count
+                } else {
+                    start += 1
+                }
+            }
+            for match in matches.reversed() { scalars.replaceSubrange(match, with: SecretScrubber.placeholder.unicodeScalars) }
+        }
+        var result = String.UnicodeScalarView()
+        result.append(contentsOf: scalars)
+        return String(result)
+    }
+
+    /// Type d'erreur annonce par le fournisseur (`error.type` ; `error.status` chez Gemini), pour le journal : filtre par
+    /// `ProviderErrorType`.
+    static func errorType(from body: String) -> ProviderErrorType {
+        struct Envelope: Decodable {
+            struct Inner: Decodable {
+                let type: String?
+                let status: String?
+            }
+            let error: Inner?
+        }
+        let inner = (try? JSONDecoder().decode(Envelope.self, from: Data(body.utf8)))?.error
+        return ProviderErrorType(inner?.type ?? inner?.status)
+    }
+
+    /// Extrait `error.message` d'un corps JSON d'erreur, nettoye et tronque. Sans ce champ (page d'un mandataire, HTML, JSON d'une
+    /// autre forme), le resultat est VIDE : aucun extrait du corps n'est repris. Les classements qui lisent le corps le lisent
+    /// eux-memes.
     static func errorMessage(from body: String, secrets: [String]) -> String {
         struct Envelope: Decodable {
             struct Inner: Decodable { let message: String? }
             let error: Inner?
         }
-        var text = body.trimmingCharacters(in: .whitespacesAndNewlines)
-        if let data = body.data(using: .utf8), let env = try? JSONDecoder().decode(Envelope.self, from: data),
-           let message = env.error?.message {
-            text = message
-        }
-        let cleaned = SecretScrubber.scrub(text, secrets: secrets)
-        return String(cleaned.prefix(300))
+        let message = (try? JSONDecoder().decode(Envelope.self, from: Data(body.utf8)))?.error?.message
+        return displayableMessage(message ?? "", secrets: secrets)
     }
 }

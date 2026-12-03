@@ -99,10 +99,22 @@ final class ChatModel {
     var canStartConversation: Bool { !configuredProviders.isEmpty }
     var hasNoAccount: Bool { hasLoadedAccounts && configuredProviders.isEmpty }
 
-    func accountsChanged() async {
+    /// - Parameter provider: fournisseur dont la cle vient d'etre enregistree ou supprimee.
+    func accountsChanged(provider: ProviderID? = nil) async {
         await services.models.invalidate()
         await refreshAccounts()
+        if let provider, configuredProviders.contains(provider) { releaseKeyFailures(of: provider) }
         await refreshCatalog()
+    }
+
+    /// Une cle de `provider` vient d'etre enregistree (apres un test reussi) : les echecs qui demandaient de l'ajouter ou de la
+    /// remplacer proposent desormais « Reessayer ». L'echec n'est pas efface : la reponse manque toujours, et sans lui le bandeau
+    /// dirait « Connexion interrompue ».
+    private func releaseKeyFailures(of provider: ProviderID) {
+        for (id, failure) in failures where failure.kind.concernsKey {
+            guard conversations.first(where: { $0.id == id })?.providerID == provider else { continue }
+            failures[id] = Failure(kind: .keyUpdated, date: failure.date)
+        }
     }
 
     private func refreshAccounts() async {

@@ -18,6 +18,7 @@ struct HubCommands: Commands {
             // Pas de raccourci (addendum P5) : aucun conflit verifie ; atteignable par ce menu et par le bouton de Reglages.
             Button("Ajouter un modèle…") {
                 app.models.beginAdd()
+                app.settingsTab = .accounts
                 openSettings()
             }
             Divider()

@@ -34,7 +34,7 @@ public enum HubFont {
     /// Role typographique : famille, taille, graisse et reglages de composition.
     public struct Style: Sendable, Hashable {
         public let family: Family
-        public let size: CGFloat
+        public private(set) var size: CGFloat
         public private(set) var weight: Weight
         public private(set) var isItalic = false
         public private(set) var tracking: CGFloat = 0
@@ -60,6 +60,13 @@ public enum HubFont {
         public func weight(_ weight: Weight) -> Style {
             var copy = self
             copy.weight = weight
+            return copy
+        }
+
+        /// Meme role a une autre taille : pour les elements qui suivent un reglage de taille du systeme (barre latérale).
+        public func resized(_ size: CGFloat) -> Style {
+            var copy = self
+            copy.size = size
             return copy
         }
 
@@ -121,11 +128,29 @@ public enum HubFont {
     public static let codeMeta = Style(.mono, 11, .regular, relativeTo: .subheadline)
     /// « Informations », « Actions ».
     public static let sectionLabel = Style(.ui, 11, .semibold, relativeTo: .subheadline, tracking: 0.66, isUppercase: true)
+    /// Initiale d'une pastille de rail (selectionnee : `.weight(.bold)`).
+    public static let railInitial = Style(.ui, 14, .semibold, relativeTo: .body)
+    /// Chemin d'une ligne de liste (index.html : mono 11,5), sans ligatures comme toute la mono.
+    public static let rowPath = Style(.mono, 11.5, .regular, relativeTo: .subheadline)
     /// Bloc-marque : « Luina » (`.bold`) puis « Harness » (`.weight(.regular)`).
     public static let wordmark = Style(.display, 28, .bold, relativeTo: .largeTitle, tracking: -0.84)
 
     /// Rapport de la taille du code en ligne a la taille environnante.
     public static let inlineCodeRatio: CGFloat = 0.92
+
+    /// Texte mixte (nom et compteur) : chasse egale pour les SEULS chiffres. `tnum` pose sur tout le texte elargirait aussi le
+    /// trait d'union d'Inter (voir `Style.proportional`). Les autres caracteres gardent la police de la vue.
+    public static func tabularDigits(_ text: String, in style: Style, size: CGFloat? = nil) -> AttributedString {
+        var result = AttributedString(text)
+        let digits = font(style.tabular(), size: size)
+        var index = result.startIndex
+        while index < result.endIndex {
+            let next = result.characters.index(after: index)
+            if result.characters[index].isNumber { result[index..<next].font = digits }
+            index = next
+        }
+        return result
+    }
 
     /// Code en ligne : mono, 0,92 fois la taille du texte qui l'entoure.
     public static func inlineCode(surroundingSize: CGFloat, weight: Weight = .regular) -> Font {

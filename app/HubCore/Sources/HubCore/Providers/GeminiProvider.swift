@@ -99,10 +99,15 @@ public struct GeminiProvider: AIProvider {
                 let request = try makeRequest(path: "v1beta/models", query: query, key: apiKey)
                 let (data, head) = try await transport.data(for: request)
                 guard (200..<300).contains(head.status) else {
-                    throw classify(head: head, body: String(decoding: data, as: UTF8.self), key: apiKey)
+                    let errorBody = String(decoding: data, as: UTF8.self)
+                    logger.logModelsFailure(status: head.status, type: ProviderSupport.errorType(from: errorBody), secrets: [apiKey.reveal()])
+                    throw classify(head: head, body: errorBody, key: apiKey)
                 }
                 let page: Page
-                do { page = try JSONDecoder().decode(Page.self, from: data) } catch { throw AIError.malformedResponse("liste de modèles illisible") }
+                do { page = try JSONDecoder().decode(Page.self, from: data) } catch {
+                    logger.logModelsFailure(status: head.status, type: ProviderErrorType("malformed_response"), secrets: [apiKey.reveal()])
+                    throw AIError.malformedResponse("liste de modèles illisible")
+                }
                 for item in page.models ?? [] where item.supportedGenerationMethods?.contains("generateContent") ?? true {
                     let id = item.name.hasPrefix("models/") ? String(item.name.dropFirst(7)) : item.name
                     result.append(ModelInfo(id: id, displayName: item.displayName ?? id, providerID: descriptor.id))
@@ -173,7 +178,7 @@ public struct GeminiProvider: AIProvider {
                 throw mapped
             }
             if let blocked = chunk.promptFeedback?.blockReason {
-                throw AIError.invalidRequest("requête bloquée : \(SecretScrubber.scrub(blocked))")
+                throw AIError.invalidRequest("requête bloquée : \(ProviderSupport.displayableMessage(blocked, secrets: [key.reveal()]))")
             }
             if let tokens = chunk.usageMetadata?.candidatesTokenCount { outputTokens = tokens }
             for candidate in chunk.candidates ?? [] {
@@ -206,7 +211,7 @@ public struct GeminiProvider: AIProvider {
     // MARK: Classification des erreurs
 
     private func classifyChunkError(_ failure: Chunk.Failure, key: APIKey) -> AIError {
-        let message = String(SecretScrubber.scrub(failure.message ?? "", secrets: [key.reveal()]).prefix(300))
+        let message = ProviderSupport.displayableMessage(failure.message ?? "", secrets: [key.reveal()])
         return mapStatus(failure.code ?? 500, googleStatus: failure.status, message: message, retryAfter: nil, rawBody: failure.message ?? "")
     }
 

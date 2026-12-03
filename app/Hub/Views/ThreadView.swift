@@ -12,10 +12,9 @@ struct ThreadView: View {
         let live = chat.live[conversation.id]
         let modelName = chat.modelName(for: conversation.summary)
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 22) {
+            LazyVStack(alignment: .leading, spacing: HubSpace.s5) {
                 if conversation.messages.isEmpty && live == nil {
                     EmptyStateView(
-                        systemImage: "text.bubble",
                         title: "Par quoi commençons-nous ?",
                         message: "Écrivez votre premier message ci-dessous."
                     )
@@ -50,15 +49,16 @@ struct ThreadView: View {
                                 .accessibilityElement(children: .combine)
                         }
                         Button("Réessayer") { chat.retry() }
+                            .hubSecondary()
                             .accessibilityLabel("Réessayer la dernière réponse")
                             .accessibilityIdentifier("retry-after-stop")
                     }
                 }
             }
-            .frame(maxWidth: Theme.readingWidth, alignment: .leading)
+            .frame(maxWidth: HubMetrics.readingWidth, alignment: .leading)
             .frame(maxWidth: .infinity)
-            .padding(.horizontal, 24)
-            .padding(.vertical, 20)
+            .padding(.horizontal, HubSpace.s6)
+            .padding(.vertical, HubSpace.s5)
         }
         .defaultScrollAnchor(.bottom)
         .defaultScrollAnchor(.bottom, for: .sizeChanges)
@@ -84,7 +84,6 @@ struct MessageView: View {
     let providerID: ProviderID
     let live: ChatModel.Live?
     var unprocessedBy: String?
-    @ScaledMetric(relativeTo: .body) private var proseSize = Theme.proseSize
 
     var body: some View {
         switch message.role {
@@ -97,28 +96,11 @@ struct MessageView: View {
     private var time: String { message.createdAt.formatted(date: .omitted, time: .shortened) }
 
     private var userBubble: some View {
-        VStack(alignment: .trailing, spacing: 4) {
-            HStack {
-                Spacer(minLength: 60)
-                Text(message.text)
-                    .font(.system(size: proseSize))
-                    .lineSpacing(proseSize * 0.12)
-                    .foregroundStyle(Theme.onAccent)
-                    .textSelection(.enabled)
-                    .padding(.horizontal, 15)
-                    .padding(.vertical, 10)
-                    .background(
-                        Theme.userBubble,
-                        in: UnevenRoundedRectangle(
-                            topLeadingRadius: Theme.Radius.bubble, bottomLeadingRadius: Theme.Radius.bubble,
-                            bottomTrailingRadius: 5, topTrailingRadius: Theme.Radius.bubble
-                        )
-                    )
-            }
+        HubUserBubble(Text(message.text)) {
             if let unprocessedBy {
                 Label("Non traité par \(unprocessedBy)", systemImage: "info.circle")
                     .hubFont(HubFont.caption.proportional())
-                    .foregroundStyle(Theme.ink2)
+                    .foregroundStyle(HubColor.ink2)
                     .accessibilityIdentifier("message-unprocessed")
             }
         }
@@ -133,52 +115,39 @@ struct MessageView: View {
         if message.status == .failed && message.text.isEmpty {
             EmptyView()
         } else {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 7) {
-                    HubProviderAvatar(HubProviderKind(providerID), name: modelName, size: 18)
-                    Text(verbatim: modelName).font(.callout.weight(.semibold)).foregroundStyle(Theme.ink2)
-                    Text(time).font(.caption).monospacedDigit().foregroundStyle(Theme.ink3)
-                }
+            // Reponse terminee avec liens ou code : conteneur etiquete (meme libelle) dont les controles sont atteignables.
+            // Sinon, et pendant tout le flux, un seul element.
+            let hasControls = live == nil && MessageContentView.hasControls(message.text)
+            HubAssistantMessage(provider: HubProviderKind(providerID), name: modelName, time: time,
+                                isHeaderAccessibilityHidden: hasControls) {
                 if let live {
                     if live.text.isEmpty {
-                        HStack(spacing: 8) {
+                        HStack(spacing: HubSpace.s2) {
                             HubRunningDot()
-                            Text("\(modelName) prépare une réponse…").hubFont(HubFont.body).foregroundStyle(Theme.ink2)
+                            Text("\(modelName) prépare une réponse…").hubFont(HubFont.body).foregroundStyle(HubColor.ink2)
                         }
                     } else {
-                        // Pendant le streaming : texte brut + curseur ambre fixe (pas de clignotement, SPEC 8.3 : Reduce Motion par construction).
-                        // Le point « en cours » pulse, sauf sous « Reduire les animations » (porte par `HubRunningDot`).
-                        Text(streamingText(live.text))
-                            .font(.system(size: proseSize))
-                            .lineSpacing(proseSize * Theme.readingLineSpacing / Theme.proseSize)
-                            .foregroundStyle(Theme.ink)
-                            .textSelection(.enabled)
-                        HStack(spacing: 8) {
+                        // Pendant le streaming : texte brut + curseur ambre (clignotant, fixe sous « Reduire les animations » ; le
+                        // point « en cours » suit la meme regle).
+                        HubStreamingText(live.text)
+                        HStack(spacing: HubSpace.s2) {
                             HubRunningDot()
-                            Text("Génération en cours…").hubFont(HubFont.callout).foregroundStyle(Theme.ink2)
+                            Text("Génération en cours…").hubFont(HubFont.callout).foregroundStyle(HubColor.ink2)
                         }
                     }
                 } else {
-                    MessageContentView(text: message.text)
+                    MessageContentView(text: message.text, exposesOnlyControls: hasControls)
                     if message.status == .cancelled {
-                        HubStatusBadge(.stopped, label: Text("Arrêtée"))
+                        HubStatusBadge(.stopped, label: Text("Arrêtée")).accessibilityHidden(hasControls)
                     } else if message.status == .failed {
-                        HubStatusBadge(.interrupted, label: Text("Réponse incomplète"))
+                        HubStatusBadge(.interrupted, label: Text("Réponse incomplète")).accessibilityHidden(hasControls)
                     }
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .ignore)
+            .accessibilityElement(children: hasControls ? .contain : .ignore)
             .accessibilityLabel(accessibilityText)
             .accessibilityIdentifier("message-assistant")
         }
-    }
-
-    /// Texte en cours de flux suivi du curseur ambre (decoratif : l'etat est porte par « Génération en cours… »).
-    private func streamingText(_ text: String) -> AttributedString {
-        var caret = AttributedString("\u{258D}")
-        caret.foregroundColor = Theme.amber
-        return AttributedString(text) + caret
     }
 
     private var accessibilityText: Text {

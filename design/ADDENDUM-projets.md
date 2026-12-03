@@ -209,6 +209,29 @@ Règles : jamais de texte brut git ni de code HTTP à l'écran ; la mention « L
 - Détail : titre (retour à la ligne, jamais tronqué), nom, dépôt et chemin en entier avec coupure en n'importe quel point.
 - États portés par texte + icône (⚠ introuvable = avertissement ; ⊗ échec = erreur, PA-20 TRANCHÉ 2026-12-01 ; spinner clonage), jamais la couleur seule. Table des icônes : `ADDENDUM-agents.md` 0.4 (`exclamationmark.triangle`, `xmark.octagon`, `checkmark.circle.fill`).
 
+### 6.4 Redirection vers Réglages > GitHub **(ajouté le 2026-12-02, demande de l'utilisateur)**
+
+Quand l'accès GitHub empêche un clonage, la fenêtre Réglages s'ouvre sur l'onglet GitHub, **une fois par échec** :
+
+| Cause | Réglages > GitHub |
+|---|---|
+| Introuvable ou privé, **sans** jeton | saisie du jeton ouverte, **champ jamais focalisé** (voir ci-dessous) |
+| Introuvable ou privé **avec** jeton ; jeton refusé, requis ou illisible (depuis la feuille aussi) | carte telle quelle : aucune saisie forcée, rien de supprimé |
+| Toute autre cause | pas de redirection |
+
+Jamais au lancement, à la reprise d'un clonage interrompu ni à la resélection d'un échec ; rien si l'utilisateur a quitté la section Projets ; l'app n'est pas activée de force. La carte d'échec reste dans la fenêtre principale avec son bouton « Ouvrir Réglages > GitHub ».
+
+**(précisé le 2026-12-02, après vérification)** Rien non plus si la fenêtre principale est fermée ou l'app masquée (⌘H) : la demande est abandonnée, jamais rejouée. Rien si un jeton a été enregistré depuis le lancement de ce clonage, ou existe sans lui avoir servi (la carte propose « Réessayer »). Carte portée par un projet : ni « Modifier l'adresse… », ni « Modifier la destination… », ni « Choisir un autre dossier… » (la feuille refuserait le doublon) ; l'action suivante devient principale. Son texte ne demande pas ces actions : il propose « Fermer » puis un nouveau clonage (introuvable, destination, espace disque), ou seulement de vérifier la connexion (erreur inattendue). La feuille de clonage et l'essai local gardent leurs textes.
+
+**(précisé le 2026-12-02, audit de sécurité)** La redirection peut survenir pendant que l'utilisateur tape ou colle ailleurs : un texte destiné ailleurs ne doit jamais tomber dans le champ du jeton, ni être envoyé par Entrée.
+- Elle n'a lieu que si l'app est active et si la fenêtre clé est la fenêtre principale ou une feuille attachée à elle (feuille de clonage comprise). Sinon (Réglages ou autre fenêtre au premier plan, app inactive) : abandonnée, jamais différée ; la carte d'échec reste.
+- Après une redirection, **aucun champ de saisie n'est présenté** : à sa place, un emplacement à l'allure du champ, « Cliquez pour saisir le jeton » (VoiceOver : « Nouveau jeton d’accès », bouton, « Activez pour saisir le jeton. »). Cela vaut aussi au réaffichage, si une saisie était déjà ouverte (son contenu est conservé, montré par « •••••••• ») et jusqu'à un geste explicite : clic sur l'emplacement, « Ajouter un jeton… », « Modifier le jeton… » ou « Annuler ». Un champ secret en cours de saisie perd le clavier immédiatement. Tant que le champ n’est pas présenté, « Enregistrer et tester » est inactif.
+- Le geste au pointeur ou par VoiceOver présente le champ et le focalise ; une activation par une touche le présente sans le focaliser.
+
+Après l'enregistrement d'un jeton, une carte d'échec antérieure ne juge pas ce jeton : titre « Jeton GitHub enregistré, pas encore essayé », message « Le clonage de « {propriétaire}/{dépôt} » a échoué sans avoir essayé ce jeton. Réessayez : l'adresse, la destination et le nom du projet sont conservés. », information, « Réessayer » en action principale. Dans la feuille, le refus lié au jeton disparaît : « Cloner » suffit.
+
+Annonces VoiceOver : « Ouverture de Réglages > GitHub pour ajouter un jeton. Activez le champ du jeton pour le saisir. » / « Ouverture de Réglages > GitHub pour vérifier le jeton. » (à la suite du titre de l'échec) ; après enregistrement, « Jeton GitHub enregistré. Vous pouvez relancer le clonage. »
+
 ## 7. Menus et raccourcis
 
 Vérifié contre SPEC §7 et l'addendum modèles : aucun de ces raccourcis n'y figure. Les conflits avec des raccourcis système n'ont pas été testés (P7).

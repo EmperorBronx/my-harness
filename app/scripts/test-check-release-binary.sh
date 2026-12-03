@@ -1,13 +1,44 @@
 #!/bin/bash
 # Contre-epreuves de `check-release-binary.sh` : le script doit REUSSIR sur le build sain et ECHOUER (avec le bon message) sur chaque
 # cas simule. Usage : scripts/test-check-release-binary.sh "chemin/Luina Harness.app" (build Release signe avec equipe).
+# Les cas re-signent l'app : en session SSH (ou si le trousseau dedie existe), avec la SEULE identite du trousseau dedie, deverrouille
+# pour la duree de ce script puis reverrouille (scripts/signing-keychain.sh).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 SRC="${1:?usage : test-check-release-binary.sh <Luina Harness.app Release signe>}"
 SCRATCH="$(mktemp -d "${TMPDIR:-/tmp}/hub-check-tests.XXXXXX")"
-trap 'rm -rf "$SCRATCH"' EXIT
-IDENTITY="$(security find-identity -v -p codesigning | sed -n 's/.*"\(Apple Development: [^"]*\)".*/\1/p' | head -1)"
+# shellcheck source=signing-keychain.sh
+. scripts/signing-keychain.sh
+DONE=0
+on_exit() {
+  local rc=$?
+  hubsk_cleanup || rc=1
+  rm -rf "$SCRATCH"
+  # /bin/bash 3.2 : une variable non definie (`set -u`) arrive ici avec $? = 0. Sans fin normale, jamais de code de succes.
+  if [ "$DONE" != 1 ] && [ "$rc" -eq 0 ]; then rc=1; fi
+  exit "$rc"
+}
+trap on_exit EXIT
+hubsk_traps
+hubsk_paths || exit 2
+SIGNING="$(hubsk_mode)"
+if [ "$SIGNING" = "dedicated" ]; then
+  hubsk_begin || exit 2
+  hubsk_trial_sign || exit 2
+  IDENTITY="$HUBSK_IDENTITY"
+else
+  IDENTITY="$(security find-identity -v -p codesigning | sed -n 's/.*"\(Apple Development: [^"]*\)".*/\1/p' | head -1)"
+fi
 [ -n "$IDENTITY" ] || { echo "aucune identite Apple Development"; exit 2; }
+# `codesign` avec l'identite $1 : limite au trousseau dedie quand c'est lui qui signe ; "-" = ad hoc.
+sign_with() {
+  local identity="$1"; shift
+  if [ "$SIGNING" = "dedicated" ] && [ "$identity" != "-" ]; then
+    codesign -f -s "$identity" --keychain "$HUBSK_KEYCHAIN" "$@"
+  else
+    codesign -f -s "$identity" "$@"
+  fi
+}
 APP_ENT="$SCRATCH/app.ent"
 cat > "$APP_ENT" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -18,8 +49,8 @@ echo '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DT
 
 total=0; good=0
 H="Contents/XPCServices/HubHelper.xpc"
-sign_helper() { codesign -f -s "${2:-$IDENTITY}" ${3:--o runtime} --entitlements "${1:-$EMPTY_ENT}" "$WORK/$H" > /dev/null 2>&1; }
-sign_app()    { codesign -f -s "${2:-$IDENTITY}" -o runtime --entitlements "${1:-$APP_ENT}" "$WORK" > /dev/null 2>&1; }
+sign_helper() { sign_with "${2:-$IDENTITY}" ${3:--o runtime} --entitlements "${1:-$EMPTY_ENT}" "$WORK/$H" > /dev/null 2>&1; }
+sign_app()    { sign_with "${2:-$IDENTITY}" -o runtime --entitlements "${1:-$APP_ENT}" "$WORK" > /dev/null 2>&1; }
 
 # expect <nom> <motif attendu dans la sortie ; vide = succes attendu> <fonction de mutation>
 expect() {
@@ -95,4 +126,6 @@ expect "helper : ressources HubDesign" "ressources HubDesign embarquees dans le 
 expect "app : catalogue de composants" "catalogue des composants (HubComponentCatalog" m_catalog_in_app
 echo
 echo "$good/$total controles conformes"
+hubsk_end || exit 1
+DONE=1
 [ "$good" -eq "$total" ]

@@ -1,39 +1,108 @@
 import SwiftUI
 import AppKit
+import HubDesign
+
+/// Lien actif d'une reponse (deja filtre par `SafeMarkdown`), expose comme element a VoiceOver.
+struct ProseLink: Identifiable, Equatable {
+    let id: Int
+    let title: String
+    let url: URL
+
+    /// Hote lu apres le titre, quand celui-ci ne le montre pas.
+    var spokenDestination: String {
+        guard let host = url.host(percentEncoded: false), !title.localizedCaseInsensitiveContains(host) else { return "" }
+        return host
+    }
+}
 
 /// Corps d'une reponse terminee : prose de lecture (14 pt, interligne ~1,62) et blocs de code.
 struct MessageContentView: View {
     let text: String
-    @ScaledMetric(relativeTo: .body) private var proseSize = Theme.proseSize
+    /// Dans le fil, le conteneur de la reponse porte deja tout le texte : seuls les liens et les boutons « Copier » restent exposes
+    /// (aucune lecture en double).
+    var exposesOnlyControls = false
+    @ScaledMetric(relativeTo: .body) private var proseSize = HubFont.prose.size
 
     var body: some View {
         let blocks = MessageBlock.parse(text)
+        // 10 pt : marge d'un bloc de code (`.code-card`).
         VStack(alignment: .leading, spacing: 10) {
             ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
                 switch block {
                 case .prose(let value):
-                    Text(Self.styled(value))
-                        .font(.system(size: proseSize))
-                        .lineSpacing(proseSize * Theme.readingLineSpacing / Theme.proseSize)
-                        .foregroundStyle(Theme.ink)
+                    let styled = Self.styled(value, size: proseSize)
+                    Text(styled)
+                        .hubFont(HubFont.prose)
+                        .foregroundStyle(HubColor.ink)
+                        // Liens en `accentText` : `accent` en couleur de texte est illisible en sombre (R-C3).
+                        .tint(HubColor.accentText)
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .modifier(ProseAccessibility(links: Self.links(in: styled), exposesOnlyLinks: exposesOnlyControls))
                 case .code(let language, let code):
-                    CodeBlockView(language: language, code: code)
+                    CodeBlockView(language: language, code: code, exposesOnlyControls: exposesOnlyControls)
                 }
             }
         }
     }
 
-    /// Markdown sur (liens https seulement) puis style du code en ligne (`--bg-field-muted`, chasse fixe).
-    static func styled(_ markdown: String) -> AttributedString {
+    /// Markdown sur (liens https seulement), liens soulignes, puis style du code en ligne (`--bg-field-muted`, chasse fixe a 0,92
+    /// fois la prose).
+    static func styled(_ markdown: String, size: CGFloat = HubFont.prose.size) -> AttributedString {
         var attributed = SafeMarkdown.render(markdown)
         for run in attributed.runs {
-            guard run.inlinePresentationIntent?.contains(.code) == true else { continue }
-            attributed[run.range].backgroundColor = Theme.fieldMuted
-            attributed[run.range].foregroundColor = Theme.ink
+            // La teinte seule ne distingue pas un lien du texte (1,61:1 en sombre) : le soulignement le porte aussi.
+            if run.link != nil { attributed[run.range].underlineStyle = Text.LineStyle.single }
+            guard let intent = run.inlinePresentationIntent, intent.contains(.code) else { continue }
+            attributed[run.range].font = HubFont.inlineCode(
+                surroundingSize: size, weight: intent.contains(.stronglyEmphasized) ? .semibold : .regular)
+            attributed[run.range].backgroundColor = HubColor.fieldMuted
+            attributed[run.range].foregroundColor = HubColor.ink
         }
         return attributed
+    }
+
+    /// Liens encore actifs du texte rendu, dans l'ordre.
+    static func links(in attributed: AttributedString) -> [ProseLink] {
+        attributed.runs[\.link].compactMap { link, range in link.map { (url: $0, range: range) } }
+            .enumerated()
+            .map { index, found in ProseLink(id: index, title: String(attributed[found.range].characters), url: found.url) }
+    }
+
+    /// La reponse porte-t-elle un bloc de code ou un lien actif, donc un controle a rendre atteignable a VoiceOver ?
+    static func hasControls(_ text: String) -> Bool {
+        MessageBlock.parse(text).contains { block in
+            switch block {
+            case .code:
+                true
+            case .prose(let value):
+                // Seul un lien `https` reste actif : rendu inutile sans lui (« & » : schema ecrit en entites).
+                (value.range(of: "https", options: .caseInsensitive) != nil || value.contains("&"))
+                    && !links(in: SafeMarkdown.render(value)).isEmpty
+            }
+        }
+    }
+}
+
+private struct ProseAccessibility: ViewModifier {
+    let links: [ProseLink]
+    let exposesOnlyLinks: Bool
+
+    func body(content: Content) -> some View {
+        if !exposesOnlyLinks {
+            content
+        } else if links.isEmpty {
+            content.accessibilityHidden(true)
+        } else {
+            content.accessibilityRepresentation {
+                VStack {
+                    ForEach(links) { link in
+                        Link(destination: link.url) { Text(verbatim: link.title) }
+                            .accessibilityValue(Text(verbatim: link.spokenDestination))
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -41,44 +110,19 @@ struct MessageContentView: View {
 struct CodeBlockView: View {
     let language: String?
     let code: String
+    var exposesOnlyControls = false
     @State private var copied = false
-    @ScaledMetric(relativeTo: .body) private var codeSize = Theme.codeSize
+    @ScaledMetric(relativeTo: .body) private var codeSize = HubFont.code.size
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                if let language {
-                    Text(verbatim: language)
-                        .font(.system(.caption, design: .monospaced))
-                        .foregroundStyle(Theme.ink3)
-                } else {
-                    Text("Code")
-                        .font(.caption)
-                        .foregroundStyle(Theme.ink3)
-                }
-                Spacer()
-                copyButton
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 4)
-            .overlay(alignment: .bottom) { Rectangle().fill(Theme.separator).frame(height: 1) }
-
-            ScrollView(.horizontal) {
-                Text(CodeHighlighter.highlight(code, language: language))
-                    .font(.system(size: codeSize, design: .monospaced))
-                    .lineSpacing(codeSize * Theme.codeLineSpacing / Theme.codeSize)
-                    .foregroundStyle(Theme.ink)
-                    .textSelection(.enabled)
-                    .fixedSize(horizontal: true, vertical: false)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-            }
-            .scrollBounceBehavior(.basedOnSize)
+        HubCodeCard(
+            language: language.map { Text(verbatim: $0) } ?? Text("Code"),
+            code: CodeHighlighter.highlight(code, language: language, size: codeSize),
+            codeSize: codeSize,
+            isTextAccessibilityHidden: exposesOnlyControls
+        ) {
+            copyButton
         }
-        .background(Theme.listBackground, in: RoundedRectangle(cornerRadius: Theme.Radius.large))
-        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.large).strokeBorder(Theme.separator))
-        .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.large))
-        .accessibilityElement(children: .contain)
     }
 
     private var copyButton: some View {
@@ -90,15 +134,8 @@ struct CodeBlockView: View {
             } icon: {
                 Image(systemName: copied ? "checkmark" : "doc.on.doc")
             }
-            .font(.caption.weight(.medium))
-            .foregroundStyle(copied ? Theme.ok : Theme.ink2)
-            .padding(.horizontal, 8)
-            .frame(minHeight: 28)
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .background(Theme.elevated, in: RoundedRectangle(cornerRadius: Theme.Radius.small))
-        .overlay(RoundedRectangle(cornerRadius: Theme.Radius.small).strokeBorder(Theme.separator))
+        .buttonStyle(HubCodeCopyButtonStyle(isCopied: copied))
         .help("Copier le bloc de code")
         .accessibilityLabel(copied ? Text("Copié") : Text("Copier le bloc de code"))
         .accessibilityIdentifier("code-copy")

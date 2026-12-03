@@ -1,5 +1,6 @@
 import SwiftUI
 import HubCore
+import HubDesign
 
 /// Feuille « Ajouter un modele » / « Modifier le modele » (addendum 5.1 et ecran 19). Toute la validation est dans HubCore ;
 /// la feuille affiche les messages et garde le focus sur le champ en cause. Le bouton principal reste actif.
@@ -17,15 +18,14 @@ struct ModelFormSheet: View {
         let providers = models.providers
         let selected = providers.first { $0.id == form.providerID }
 
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: HubSpace.s3) {
             Text(editing ? "Modifier le modèle" : "Ajouter un modèle")
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(Theme.ink)
+                .hubFont(HubFont.title2)
+                .foregroundStyle(HubColor.ink)
                 .accessibilityAddTraits(.isHeader)
 
             // Fournisseur
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Fournisseur").font(.callout.weight(.medium))
+            HubFormField(Text("Fournisseur")) {
                 Picker("Fournisseur", selection: Binding(
                     get: { models.form?.providerID ?? form.providerID },
                     set: { models.form?.providerID = $0 }
@@ -42,47 +42,44 @@ struct ModelFormSheet: View {
                 .disabled(editing) // H5 : le fournisseur d'un modele existant n'est pas modifiable
                 .focused($focus, equals: .provider)
                 .accessibilityIdentifier("form-provider")
+            } message: {
                 if let selected, !selected.hasKey, !editing {
                     Label("Ce modèle n’apparaîtra dans le Chat qu’après l’ajout d’une clé.", systemImage: "info.circle")
-                        .font(.caption).foregroundStyle(Theme.ink3)
+                        .hubFont(HubFont.help).foregroundStyle(HubColor.ink3)
                 }
             }
 
             // Identifiant
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Identifiant du modèle").font(.callout.weight(.medium))
+            HubFormField(Text("Identifiant du modèle")) {
                 TextField("Identifiant exact", text: Binding(
                     get: { models.form?.modelID ?? "" },
                     set: { models.form?.modelID = $0; models.revalidate() }
                 ))
-                .font(.body.monospaced())
+                .hubFont(HubFont.code)
                 .textFieldStyle(.roundedBorder)
                 .autocorrectionDisabled()
                 .focused($focus, equals: .modelID)
                 .onSubmit { models.submit() }
-                .overlay { if form.error != nil { RoundedRectangle(cornerRadius: Theme.Radius.small).strokeBorder(Theme.err, lineWidth: 2) } }
+                .hubFieldInvalid(form.error != nil)
                 .accessibilityLabel("Identifiant du modèle, obligatoire")
                 // Erreur dans l'aide (et non dans la valeur, qui doit rester le texte saisi) ; annoncee au lecteur d'ecran.
-                .accessibilityHint(form.error.map { Text("invalide. \($0.localizedDescription)") } ?? Text(verbatim: ""))
+                .accessibilityHint(Text(verbatim: FieldErrorText.hint(errors: errors(form))))
                 .accessibilityIdentifier("form-model-id")
+            } message: {
                 if let error = form.error {
-                    Label(error.localizedDescription, systemImage: "xmark.octagon")
-                        .font(.callout).foregroundStyle(Theme.err)
-                        .fixedSize(horizontal: false, vertical: true)
+                    HubFieldError(Text(verbatim: error.localizedDescription))
                         .accessibilityIdentifier("form-error")
                 } else {
-                    Text("Aucune vérification n’est faite ici : si le fournisseur ne reconnaît pas l’identifiant, l’erreur s’affichera au premier envoi.")
-                        .font(.caption).foregroundStyle(Theme.ink3).fixedSize(horizontal: false, vertical: true)
+                    HubFieldHelp(Text("Aucune vérification n’est faite ici : si le fournisseur ne reconnaît pas l’identifiant, l’erreur s’affichera au premier envoi."))
                 }
                 if editing {
                     Label("Les conversations existantes gardent l’ancien identifiant.", systemImage: "info.circle")
-                        .font(.caption).foregroundStyle(Theme.ink3)
+                        .hubFont(HubFont.help).foregroundStyle(HubColor.ink3)
                 }
             }
 
             // Nom d'affichage
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Nom d’affichage (facultatif)").font(.callout.weight(.medium))
+            HubFormField(Text("Nom d’affichage (facultatif)")) {
                 TextField("Par défaut : l’identifiant", text: Binding(
                     get: { models.form?.displayName ?? "" },
                     set: {
@@ -95,23 +92,25 @@ struct ModelFormSheet: View {
                 .onSubmit { models.submit() }
                 .accessibilityLabel("Nom d’affichage, facultatif")
                 .accessibilityIdentifier("form-display-name")
+            } message: {
+                EmptyView()
             }
 
             HStack {
                 Spacer()
                 Button("Annuler") { models.cancelForm() }
+                    .hubSecondary()
                     .keyboardShortcut(.cancelAction)
                     .accessibilityIdentifier("form-cancel")
                 Button(editing ? "Enregistrer" : "Ajouter") { models.submit() }
                     .keyboardShortcut(.defaultAction)
-                    .buttonStyle(.borderedProminent)
+                    .hubPrimary()
                     .accessibilityIdentifier("form-submit")
             }
         }
-        .padding(22)
+        .padding(HubSpace.s6)
         .frame(width: 460)
-        .background(Theme.contentBackground)
-        .hubTint()
+        .background(HubColor.contentBackground)
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
         .onAppear { focus = initial.providerPreselected ? .modelID : .provider }
@@ -119,5 +118,10 @@ struct ModelFormSheet: View {
             // Le focus revient sur le champ en cause.
             if form.error != nil { focus = form.error == .nameTooLong ? .name : .modelID }
         }
+        .announcesFieldError(errors(form))
+    }
+
+    private func errors(_ form: ModelsModel.Form) -> [String] {
+        form.error.map { [$0.localizedDescription] } ?? []
     }
 }

@@ -1,10 +1,9 @@
 import SwiftUI
-import AppKit
 import HubCore
 import HubDesign
 
 /// Relais PROVISOIRE vers les jetons de `HubDesign` (charte design/charte, SPEC-SwiftUI §2.1) : les vues existantes gardent leurs noms
-/// pendant la migration par ecran, apres laquelle ce type disparaitra (SPEC §8.1). Aucune valeur n'est definie ici, sauf `shadowColor`.
+/// pendant la migration par ecran, apres laquelle ce type disparaitra (SPEC §8.1). Aucune valeur n'est definie ici.
 /// Le nouveau code utilise directement `HubColor`, `HubSpace`, `HubRadius`, `HubFont`.
 enum Theme {
     // MARK: Surfaces
@@ -57,14 +56,6 @@ enum Theme {
     static let warnBackground = HubColor.warnBackground
     static let err = HubColor.err
     static let errBackground = HubColor.errBackground
-
-    // MARK: Ombres
-    /// Ombre simplifiee d'origine : ne sert plus qu'au composer, qui passera a `HubShadow.glass` a sa migration.
-    static let shadowColor = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-            ? NSColor(srgbRed: 0, green: 0, blue: 0, alpha: 0.55)
-            : NSColor(srgbRed: 0x2A / 255, green: 0x1C / 255, blue: 0x2D / 255, alpha: 0.20)
-    })
 
     // MARK: Rayons
     enum Radius {

@@ -32,8 +32,33 @@ public typealias SecretStreamScrubber = HubShared.SecretStreamScrubber
 
 public enum HubLogLevel: Sendable { case debug, info, error }
 
+/// Type d'erreur d'un fournisseur, FILTRE a la construction (texte non fiable) : seul un identifiant court fait de lettres ASCII et
+/// de « _ » est repris (une cle, qui porte chiffres ou tirets, ne passe pas) ; sinon « unknown ». C'est le seul texte venu d'un
+/// serveur qui puisse etre ecrit en clair dans le journal systeme.
+public struct ProviderErrorType: Sendable, Hashable {
+    public let name: String
+
+    public static let unknown = ProviderErrorType(nil)
+
+    public init(_ raw: String?) {
+        guard let raw, (1...64).contains(raw.utf8.count), raw.allSatisfy({ $0.isASCII && ($0.isLetter || $0 == "_") }) else {
+            name = "unknown"
+            return
+        }
+        name = raw
+    }
+}
+
 public protocol HubLogSink: Sendable {
     func write(_ level: HubLogLevel, category: String, message: String)
+    /// Echec de la liste des modeles (donc du test d'une cle) : statut HTTP et type d'erreur filtre, RIEN d'autre.
+    func writeModelsFailure(category: String, status: Int, type: ProviderErrorType)
+}
+
+public extension HubLogSink {
+    func writeModelsFailure(category: String, status: Int, type: ProviderErrorType) {
+        write(.error, category: category, message: "models failed status=\(status) type=\(type.name)")
+    }
 }
 
 /// Journal `os.Logger`; les messages sont marques `private` (masques hors debug).
@@ -46,6 +71,11 @@ public struct OSLogSink: HubLogSink {
         case .info: logger.info("[\(category, privacy: .public)] \(message, privacy: .private)")
         case .error: logger.error("[\(category, privacy: .public)] \(message, privacy: .private)")
         }
+    }
+
+    /// Seule ligne dont des valeurs sont publiques : un entier et un identifiant filtre. Le puits general reste prive.
+    public func writeModelsFailure(category: String, status: Int, type: ProviderErrorType) {
+        logger.error("[\(category, privacy: .public)] models failed status=\(status, privacy: .public) type=\(type.name, privacy: .public)")
     }
 }
 
@@ -66,5 +96,11 @@ public struct HubLogger: Sendable {
 
     public func log(_ level: HubLogLevel, _ message: String, secrets: [String] = []) {
         sink.write(level, category: category, message: SecretScrubber.scrub(message, secrets: secrets))
+    }
+
+    /// Echec du test d'une cle. `secrets` : defense en profondeur, un « type » qui reprendrait un secret n'est pas ecrit.
+    func logModelsFailure(status: Int, type: ProviderErrorType, secrets: [String]) {
+        let safe = SecretScrubber.scrub(type.name, secrets: secrets) == type.name ? type : .unknown
+        sink.writeModelsFailure(category: category, status: status, type: safe)
     }
 }
